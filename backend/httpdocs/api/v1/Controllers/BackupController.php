@@ -96,7 +96,7 @@ final class BackupController
         $tables = [
             'cms_pages',
             'cms_seo_meta',
-            'cms_revisions',
+            'cms_page_revisions',
             'cms_patterns',
             'cms_redirects',
             'cms_media_usage',
@@ -200,6 +200,6 @@ final class BackupController
         if ($configured !== '') {
             return $configured;
         }
-        return dirname(__DIR__, 4) . '/private/backups';
+        return $this->config->privateDir() . '/backups';
     }
 }

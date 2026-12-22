@@ -98,7 +98,7 @@ $audit = new AuditLogger($pdo);
 $rateLimiter = new RateLimiter($pdo, $config->appSecret());
 $auth = new Auth($pdo, $config);
 
-$cacheDir = (string) $config->get('app.cache_dir', dirname(__DIR__, 3) . '/private/cache');
+$cacheDir = (string) $config->get('app.cache_dir', $config->privateDir() . '/cache');
 $cacheEnabled = (bool) $config->get('cms.page_cache_enabled', false);
 $cache = new CacheManager($cacheDir, $cacheEnabled);
 $mediaUsage = new MediaUsageTracker($pdo);

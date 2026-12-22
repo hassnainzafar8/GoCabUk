@@ -32,9 +32,12 @@ $runSeed = in_array('--seed', $args, true);
 $statusOnly = in_array('--status', $args, true);
 
 $configPath = dirname(__DIR__) . '/private/config.php';
+$expectDb = null;
 foreach ($args as $arg) {
     if (str_starts_with($arg, '--config=')) {
         $configPath = substr($arg, 9);
+    } elseif (str_starts_with($arg, '--expect-db=')) {
+        $expectDb = trim(substr($arg, 12));
     }
 }
 
@@ -73,6 +76,13 @@ $pdo = new PDO($dsn, $db['user'], $db['pass'], [
     PDO::ATTR_EMULATE_PREPARES => false,
     PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+00:00'",
 ]);
+
+$activeDb = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+if ($expectDb !== null && $expectDb !== '' && $activeDb !== $expectDb) {
+    fwrite(STDERR, "Error: Connected database '{$activeDb}' does not match --expect-db='{$expectDb}'. Aborting.\n");
+    exit(1);
+}
+$dbName = $activeDb !== '' ? $activeDb : $dbName;
 
 $serverVersion = (string) $pdo->query('SELECT VERSION()')->fetchColumn();
 $isMariaDb = stripos($serverVersion, 'mariadb') !== false;
@@ -351,6 +361,21 @@ if ($apply) {
         'now' => gmdate('Y-m-d H:i:s'),
         'notes' => 'Phase 5B CMS foundation enhancement',
     ]);
+
+    // Track 003_media_metadata separately since description/credit are applied idempotently above.
+    $migration003File = dirname(__DIR__) . '/database/migrations/003_media_metadata.sql';
+    if (
+        is_file($migration003File)
+        && $columnExists($pdo, $dbName, 'media_items', 'description')
+        && $columnExists($pdo, $dbName, 'media_items', 'credit')
+    ) {
+        $track->execute([
+            'ver' => '003_media_metadata',
+            'sum' => (string) hash_file('sha256', $migration003File),
+            'now' => gmdate('Y-m-d H:i:s'),
+            'notes' => 'Phase 5D extended media metadata (description, credit)',
+        ]);
+    }
 }
 
 fwrite(STDOUT, "Migration summary: {$pending} " . ($apply ? 'applied' : 'pending') . ", {$skipped} already present.\n");

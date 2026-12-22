@@ -514,7 +514,7 @@ final class MediaController
         if ($configured !== '') {
             return $configured;
         }
-        return dirname(__DIR__, 4) . '/httpdocs/uploads';
+        return dirname(__DIR__, 3) . '/uploads';
     }
 
     private function hasColumn(string $table, string $column): bool

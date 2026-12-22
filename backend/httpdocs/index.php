@@ -218,22 +218,52 @@ $knownCanonicalRoutes = [
 $config = null;
 $pdo = null;
 
-$configCandidates = [
-    dirname($httpdocsDir) . '/private/config.php',
-    dirname($httpdocsDir, 2) . '/private/config.php',
-];
+$hostHeader = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '')));
+$requestHost = explode(':', $hostHeader)[0];
+$isStagingRequest = strtolower(trim((string) getenv('GOCAB_ENV'))) === 'staging' || $requestHost === 'staging.gocabuk.co.uk';
+$envConfigPath = trim((string) getenv('GOCAB_CONFIG_PATH'));
+
+if ($envConfigPath !== '') {
+    $configCandidates = [$envConfigPath];
+} elseif ($isStagingRequest) {
+    // Staging MUST ONLY load staging-private/config.php (never fall back to production private/config.php).
+    $configCandidates = [
+        dirname($httpdocsDir) . '/staging-private/config.php',
+        dirname($httpdocsDir, 2) . '/staging-private/config.php',
+    ];
+} else {
+    $configCandidates = [
+        dirname($httpdocsDir) . '/private/config.php',
+        dirname($httpdocsDir, 2) . '/private/config.php',
+    ];
+}
+
+$loadedConfigDir = '';
 foreach ($configCandidates as $candidate) {
     if (@is_file($candidate) && @is_readable($candidate)) {
         $loaded = @require $candidate;
         if (is_array($loaded)) {
+            $candidateDb = (string) ($loaded['database']['name'] ?? '');
+            $candidateEnv = strtolower((string) ($loaded['app']['env'] ?? ''));
+            if ($isStagingRequest && ($candidateDb === 'gocabuk_cms' || $candidateEnv === 'production')) {
+                error_log('[GO CAB UK] Safety block: refusing to load production config or database on staging.');
+                $config = null;
+                break;
+            }
             $config = $loaded;
+            $loadedConfigDir = dirname($candidate);
         }
         break;
     }
 }
 
-$domain = rtrim((string) ($config['app']['url'] ?? 'https://gocabuk.co.uk'), '/');
-$defaultHost = strtolower((string) (parse_url($domain, PHP_URL_HOST) ?? 'gocabuk.co.uk'));
+$isStagingEnv = $isStagingRequest || strtolower((string) ($config['app']['env'] ?? '')) === 'staging';
+if ($isStagingEnv) {
+    header('X-Robots-Tag: noindex, nofollow, noarchive');
+}
+
+$domain = rtrim((string) ($config['app']['url'] ?? ($isStagingEnv ? 'https://staging.gocabuk.co.uk' : 'https://gocabuk.co.uk')), '/');
+$defaultHost = strtolower((string) (parse_url($domain, PHP_URL_HOST) ?? ($isStagingEnv ? 'staging.gocabuk.co.uk' : 'gocabuk.co.uk')));
 $configuredRedirectHosts = $config['app']['allowed_redirect_hosts'] ?? [$defaultHost];
 $allowedRedirectHosts = is_array($configuredRedirectHosts)
     ? array_values(array_map(static fn (mixed $h): string => strtolower(trim((string) $h)), $configuredRedirectHosts))
@@ -242,7 +272,10 @@ if (!in_array($defaultHost, $allowedRedirectHosts, true)) {
     $allowedRedirectHosts[] = $defaultHost;
 }
 
-$cacheDir = (string) ($config['app']['cache_dir'] ?? dirname($httpdocsDir) . '/private/cache');
+$defaultPrivateDir = $loadedConfigDir !== ''
+    ? $loadedConfigDir
+    : (dirname($httpdocsDir) . ($isStagingEnv ? '/staging-private' : '/private'));
+$cacheDir = (string) ($config['app']['cache_dir'] ?? ($defaultPrivateDir . '/cache'));
 $cacheEnabled = (bool) ($config['cms']['page_cache_enabled'] ?? false);
 $cacheMaxAge = max(30, (int) ($config['cms']['page_cache_max_age_seconds'] ?? 300));
 $cache = new CacheManager($cacheDir, $cacheEnabled);
@@ -522,8 +555,8 @@ if ($pdo !== null) {
                     'seo_title' => $page['seo_title'] ?? ($page['title'] . ' | GO CAB UK'),
                     'meta_description' => $page['meta_description'] ?? '',
                     'canonical_url' => $page['canonical_url'] ?? ($domain . $requestPath),
-                    'robots_index' => $isValidPreview ? 'noindex' : ($page['robots_index'] ?? 'index'),
-                    'robots_follow' => $isValidPreview ? 'nofollow' : ($page['robots_follow'] ?? 'follow'),
+                    'robots_index' => ($isValidPreview || $isStagingEnv) ? 'noindex' : ($page['robots_index'] ?? 'index'),
+                    'robots_follow' => ($isValidPreview || $isStagingEnv) ? 'nofollow' : ($page['robots_follow'] ?? 'follow'),
                     'og_title' => $page['og_title'] ?? '',
                     'og_description' => $page['og_description'] ?? '',
                     'og_image_url' => $page['og_image_url'] ?? '',
@@ -573,7 +606,7 @@ if ($pdo !== null) {
             if ($canonical === '' || str_starts_with($canonical, '/')) {
                 $canonical = $domain . ($canonical !== '' ? $canonical : $requestPath);
             }
-            $robots = $isValidPreview
+            $robots = ($isValidPreview || $isStagingEnv)
                 ? 'noindex, nofollow'
                 : sprintf('%s, %s', $page['robots_index'] ?? 'index', $page['robots_follow'] ?? 'follow');
             $ogTitle = (string) ($page['og_title'] ?: $seoTitle);

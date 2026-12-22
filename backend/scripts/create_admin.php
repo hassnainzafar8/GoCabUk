@@ -19,9 +19,19 @@ if (PHP_SAPI !== 'cli') {
 
 // Matches both Plesk layout (/var/www/vhosts/gocabuk.co.uk/scripts/create_admin.php)
 // and repository layout (backend/scripts/create_admin.php).
+$args = array_slice($argv, 1);
 $configPath = dirname(__DIR__) . '/private/config.php';
+$expectDb = null;
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--config=')) {
+        $configPath = substr($arg, 9);
+    } elseif (str_starts_with($arg, '--expect-db=')) {
+        $expectDb = trim(substr($arg, 12));
+    }
+}
 if (!is_file($configPath) || !is_readable($configPath)) {
-    fwrite(STDERR, "Error: Could not find readable private/config.php at {$configPath}.\n");
+    fwrite(STDERR, "Error: Could not find readable private config at {$configPath}.\n");
+    fwrite(STDERR, "Pass --config=/path/to/staging-private/config.php for staging.\n");
     exit(1);
 }
 
@@ -54,7 +64,13 @@ $pdo = new PDO($dsn, $db['user'], $db['pass'], [
     PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+00:00'",
 ]);
 
-fwrite(STDOUT, "=== GO CAB UK — Create Super Admin ===\n");
+$activeDb = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+if ($expectDb !== null && $expectDb !== '' && $activeDb !== $expectDb) {
+    fwrite(STDERR, "Error: Connected database '{$activeDb}' does not match --expect-db='{$expectDb}'. Aborting.\n");
+    exit(1);
+}
+
+fwrite(STDOUT, "=== GO CAB UK — Create Super Admin (DB: {$activeDb}) ===\n");
 fwrite(STDOUT, "Full name: ");
 $name = trim((string) fgets(STDIN));
 
@@ -94,7 +110,7 @@ $hash = password_hash($password, PASSWORD_DEFAULT);
 
 $pdo->beginTransaction();
 try {
-    $check = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+    $check = $pdo->prepare('SELECT id FROM users WHERE LOWER(TRIM(email)) = :email LIMIT 1');
     $check->execute(['email' => $email]);
     if ($check->fetch()) {
         throw new RuntimeException('A user with that email already exists.');

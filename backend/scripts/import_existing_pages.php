@@ -48,11 +48,17 @@ if ($noDb && $apply) {
 
 $manifestPath = dirname(__DIR__) . '/database/seeds/existing_45_pages_manifest.json';
 $configPath = dirname(__DIR__) . '/private/config.php';
+$expectDb = null;
+$explicitBaseUrl = null;
 foreach ($args as $arg) {
     if (str_starts_with($arg, '--manifest=')) {
         $manifestPath = substr($arg, 11);
     } elseif (str_starts_with($arg, '--config=')) {
         $configPath = substr($arg, 9);
+    } elseif (str_starts_with($arg, '--expect-db=')) {
+        $expectDb = trim(substr($arg, 12));
+    } elseif (str_starts_with($arg, '--base-url=')) {
+        $explicitBaseUrl = rtrim(trim(substr($arg, 11)), '/');
     }
 }
 
@@ -125,18 +131,42 @@ if (!$noDb) {
         PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+00:00'",
     ]);
 
+    $activeDb = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+    if ($expectDb !== null && $expectDb !== '' && $activeDb !== $expectDb) {
+        fwrite(STDERR, "Error: Connected database '{$activeDb}' does not match --expect-db='{$expectDb}'. Aborting.\n");
+        exit(1);
+    }
+
     // Verify Phase 5B columns exist before querying or writing
     $colCheck = $pdo->prepare(
         'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
          WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = \'cms_pages\'
            AND COLUMN_NAME IN (\'render_mode\', \'content_coverage\', \'content_verified_at\', \'source_checksum\', \'draft_blocks_json\')'
     );
-    $colCheck->execute(['schema' => $db['name']]);
+    $colCheck->execute(['schema' => $activeDb !== '' ? $activeDb : $db['name']]);
     if ((int) $colCheck->fetchColumn() < 5) {
         fwrite(STDERR, "Error: Migration 002 columns missing on `cms_pages`. Run `php backend/scripts/migrate.php --apply` first.\n");
         exit(1);
     }
+
+    if ($explicitBaseUrl === null && strtolower((string) ($config['app']['env'] ?? '')) === 'staging') {
+        $appUrl = rtrim(trim((string) ($config['app']['url'] ?? '')), '/');
+        if ($appUrl !== '' && filter_var($appUrl, FILTER_VALIDATE_URL)) {
+            $explicitBaseUrl = $appUrl;
+        }
+    }
 }
+
+$manifestDomain = rtrim((string) ($manifest['domain'] ?? 'https://gocabuk.co.uk'), '/');
+$rewriteBaseUrl = ($explicitBaseUrl !== null && $explicitBaseUrl !== '' && $explicitBaseUrl !== $manifestDomain)
+    ? $explicitBaseUrl
+    : null;
+$rewriteUrl = static function (string $val) use ($manifestDomain, $rewriteBaseUrl): string {
+    if ($rewriteBaseUrl === null || $val === '') {
+        return $val;
+    }
+    return str_replace($manifestDomain, $rewriteBaseUrl, $val);
+};
 
 $nowUtc = gmdate('Y-m-d H:i:s');
 $summary = [
@@ -231,12 +261,12 @@ try {
         $seo = is_array($entry['seo'] ?? null) ? $entry['seo'] : [];
         $seoTitle = mb_substr((string) ($seo['seo_title'] ?? $title), 0, 191, 'UTF-8');
         $metaDesc = mb_substr((string) ($seo['meta_description'] ?? ''), 0, 320, 'UTF-8');
-        $canonicalUrl = mb_substr((string) ($seo['canonical_url'] ?? ''), 0, 255, 'UTF-8');
+        $canonicalUrl = mb_substr($rewriteUrl((string) ($seo['canonical_url'] ?? '')), 0, 255, 'UTF-8');
         $robotsIndex = (($seo['robots_index'] ?? 'index') === 'noindex') ? 'noindex' : 'index';
         $robotsFollow = (($seo['robots_follow'] ?? 'follow') === 'nofollow') ? 'nofollow' : 'follow';
         $ogTitle = mb_substr((string) ($seo['og_title'] ?? $seoTitle), 0, 191, 'UTF-8');
         $ogDesc = mb_substr((string) ($seo['og_description'] ?? $metaDesc), 0, 320, 'UTF-8');
-        $ogImageUrl = mb_substr((string) ($seo['og_image_url'] ?? ''), 0, 255, 'UTF-8');
+        $ogImageUrl = mb_substr($rewriteUrl((string) ($seo['og_image_url'] ?? '')), 0, 255, 'UTF-8');
         $breadcrumbLabel = isset($seo['breadcrumb_label']) && is_string($seo['breadcrumb_label'])
             ? mb_substr($seo['breadcrumb_label'], 0, 120, 'UTF-8')
             : null;
@@ -249,7 +279,7 @@ try {
         if (isset($seo['schema_json']) && $seo['schema_json'] !== null) {
             $encodedSchema = json_encode($seo['schema_json'], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
             if ($encodedSchema !== false) {
-                $schemaJson = $encodedSchema;
+                $schemaJson = $rewriteUrl($encodedSchema);
             }
         }
         $internalLinksJson = json_encode(
