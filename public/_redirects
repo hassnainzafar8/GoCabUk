@@ -1,0 +1,24 @@
+# 301 Redirects from legacy airport URLs to canonical root-level SEO paths
+/airport-transfers/heathrow-airport   /heathrow-airport-transfers/     301!
+/airport-transfers/heathrow-airport/  /heathrow-airport-transfers/     301!
+/airport-transfers/gatwick-airport    /gatwick-airport-transfers/      301!
+/airport-transfers/gatwick-airport/   /gatwick-airport-transfers/      301!
+/airport-transfers/luton-airport      /luton-airport-transfers/        301!
+/airport-transfers/luton-airport/     /luton-airport-transfers/        301!
+/airport-transfers/stansted-airport   /stansted-airport-transfers/     301!
+/airport-transfers/stansted-airport/  /stansted-airport-transfers/     301!
+/airport-transfers/london-city-airport  /london-city-airport-transfers/ 301!
+/airport-transfers/london-city-airport/ /london-city-airport-transfers/ 301!
+/airport-transfers/manchester-airport  /manchester-airport-transfers/  301!
+/airport-transfers/manchester-airport/ /manchester-airport-transfers/  301!
+/airport-transfers/birmingham-airport  /birmingham-airport-transfers/  301!
+/airport-transfers/birmingham-airport/ /birmingham-airport-transfers/  301!
+/airport-transfers/bristol-airport     /bristol-airport-transfers/     301!
+/airport-transfers/bristol-airport/    /bristol-airport-transfers/     301!
+/airport-transfers/edinburgh-airport   /edinburgh-airport-transfers/   301!
+/airport-transfers/edinburgh-airport/  /edinburgh-airport-transfers/   301!
+/airport-transfers/glasgow-airport     /glasgow-airport-transfers/     301!
+/airport-transfers/glasgow-airport/    /glasgow-airport-transfers/     301!
+
+# SPA fallback (prerendered /path/index.html files are served directly first)
+/* /index.html 200

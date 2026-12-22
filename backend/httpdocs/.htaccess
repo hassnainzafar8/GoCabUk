@@ -1,0 +1,115 @@
+# =============================================================================
+# GO CAB UK — Plesk Apache Routing Configuration (Phase 2 Remediated)
+# =============================================================================
+# Deploy location: /var/www/vhosts/gocabuk.co.uk/httpdocs/.htaccess
+#
+# GOALS:
+#   1. Preserve mixed trailing-slash canonical URLs via index.php (DirectorySlash Off).
+#   2. Never expose sensitive files, dotfiles, SQL dumps, logs, or /private/.
+#   3. Exempt /.well-known/ so Plesk Let's Encrypt HTTP-01 renewals work cleanly.
+#   4. Pass /api/v1/* straight to PHP API front controller.
+#   5. Serve static assets, images, icons, sitemap.xml, and robots.txt directly.
+#   6. Route page HTML requests through index.php so canonical slash redirects,
+#      DB 301/302 redirects, and published CMS overrides take effect immediately.
+#   7. Return genuine HTTP 404 via /404.html for missing pages.
+#
+# IMPORTANT — PLESK PREFERRED DOMAIN & WWW REDIRECT:
+#   The www -> non-www 301 rule below IS ACTIVE. Before deploying, check Plesk
+#   "Hosting Settings -> Preferred domain":
+#     - Recommended: Set Plesk Preferred domain to "None" and let the rule below
+#       issue the single canonical 301 (https://www.gocabuk.co.uk -> https://gocabuk.co.uk).
+#     - Alternative: If Plesk already redirects www -> non-www, keep it on
+#       "gocabuk.co.uk" and comment out the www rule below to avoid duplicate redirects.
+#   SSL/HTTPS redirect is already handled by Plesk; do not duplicate it here.
+# =============================================================================
+
+Options -Indexes -MultiViews
+DirectorySlash Off
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.html
+
+# Block dotfiles and sensitive file extensions everywhere in httpdocs/
+# (Does not block files inside /.well-known/acme-challenge/ because their filenames do not start with '.')
+<FilesMatch "(^\.|\.(sql|log|bak|env|ini|sh|dist|lock|md|yml|yaml)$|\.example\.php$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Forward Authorization header to PHP-FPM (needed for Bearer tokens in future /app PWA)
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+    # Canonical non-www host (ACTIVE — verify Plesk Preferred Domain setting to avoid double redirect)
+    RewriteCond %{HTTP_HOST} ^www\.gocabuk\.co\.uk$ [NC]
+    RewriteRule ^ https://gocabuk.co.uk%{REQUEST_URI} [R=301,L]
+
+    # Allow Let's Encrypt / ACME HTTP-01 challenge files directly BEFORE PHP front controller
+    RewriteRule ^\.well-known/ - [L]
+
+    # Block direct web access to any accidental private/database/scripts/migrations/seeds paths
+    RewriteRule ^(?:private|database|scripts|migrations|seeds)(?:/|$) - [F,L,NC]
+
+    # 1. REST API v1 — always routed to api/v1/index.php
+    RewriteRule ^api/v1(?:/.*)?$ api/v1/index.php [QSA,L]
+
+    # 2. Static assets, images, favicons, sitemap, robots, and uploaded media served directly
+    #    Narrowed from broad `src/` to `src/assets/` to match Vite's copied image folder only.
+    RewriteRule ^(?:assets|src/assets|uploads)/(.*)$ - [L]
+    RewriteRule ^(?:favicon\.svg|favicon-32x32\.png|apple-touch-icon\.png|robots\.txt|sitemap\.xml|manifest\.webmanifest|sw\.js)$ - [L]
+
+    # 3. Companion Admin & PWA SPAs
+    #    - Staff Admin (`/admin` and `/admin/`): actively handled by `index.php` (below),
+    #      which serves a clean noindex/noarchive SPA shell built from the root Vite assets
+    #      without requiring a separate `httpdocs/admin/` build and without rewrite loops.
+    #      Do NOT uncomment the separate `httpdocs/admin/index.html` block unless a standalone
+    #      admin build is actually deployed there (otherwise Apache returns HTTP 500).
+    #
+    #    # Optional future standalone Admin build (keep commented unless httpdocs/admin/index.html exists):
+    #    # RewriteRule ^admin/index\.html$ - [L]
+    #    # RewriteCond %{REQUEST_URI} ^/admin(?:/|$)
+    #    # RewriteCond %{REQUEST_FILENAME} !-f
+    #    # RewriteCond %{REQUEST_FILENAME} !-d
+    #    # RewriteRule ^admin(?:/.*)?$ admin/index.html [L]
+    #
+    #    # Phase 5 PWA (enable ONLY after httpdocs/app/index.html exists):
+    #    # RewriteRule ^app/index\.html$ - [L]
+    #    # RewriteCond %{REQUEST_URI} ^/app(?:/|$)
+    #    # RewriteCond %{REQUEST_FILENAME} !-f
+    #    # RewriteCond %{REQUEST_FILENAME} !-d
+    #    # RewriteRule ^app(?:/.*)?$ app/index.html [L]
+
+    # 4. ALL public HTML page requests go through index.php so:
+    #    - cms_redirects 301/302 rules fire immediately
+    #    - canonical trailing-slash redirects return a single 301
+    #    - published CMS overrides replace static HTML immediately (never stale)
+    #    - untouched prerendered pages serve from exact canonical dist HTML
+    #    - missing URLs return true HTTP 404 with /404.html
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Security headers (HTML & static responses)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always unset X-Powered-By
+    # Long immutable cache for Vite hashed assets
+    <FilesMatch "\.(js|css|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(avif|webp|png|jpg|jpeg|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(html|xml|txt)$">
+        Header set Cache-Control "public, max-age=300"
+    </FilesMatch>
+</IfModule>
+
+# Gzip / Deflate compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>

@@ -1,0 +1,1 @@
+# Keeps backend/private/ tracked without committing secrets, logs, backups, or caches.

@@ -1,0 +1,419 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { buildBreadcrumbSchema, SeoHead } from '../components/SeoHead';
+import { SITE_CONFIG } from '../data/siteConfig';
+import { useRouter } from '../router/RouterContext';
+import { ApiError, submitContactEnquiry } from '../services/bookingService';
+import type { ContactEnquiryType } from '../types/booking';
+
+type FormErrors = Partial<Record<string, string>>;
+
+export default function ContactPage() {
+  const { search } = useRouter();
+  const submitLockRef = useRef(false);
+
+  const [enquiryType, setEnquiryType] = useState<ContactEnquiryType>('general');
+
+  useEffect(() => {
+    const rawType = new URLSearchParams(search).get('type');
+    if (rawType === 'corporate' || rawType === 'feedback') {
+      setEnquiryType(rawType);
+    } else if (rawType === 'general') {
+      setEnquiryType('general');
+    }
+  }, [search]);
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [organisation, setOrganisation] = useState('');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
+
+  const clearFieldError = (field: string) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (name.trim().length < 2) {
+      next.name = 'Please enter your full name.';
+    } else if (name.trim().length > 120) {
+      next.name = 'Name must be 120 characters or fewer.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      next.email = 'Please enter a valid email address.';
+    }
+    if (phone.trim() !== '') {
+      const digits = phone.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        next.phone = 'Please enter a valid phone number (7–15 digits) or leave this blank.';
+      }
+    }
+    if (organisation.trim().length > 150) {
+      next.organisation = 'Organisation name must be 150 characters or fewer.';
+    }
+    if (message.trim().length < 10) {
+      next.message = 'Please include a brief message (at least 10 characters).';
+    } else if (message.trim().length > 3000) {
+      next.message = 'Message must be 3,000 characters or fewer.';
+    }
+    return next;
+  };
+
+  const focusFirstError = (errs: FormErrors) => {
+    const map: Record<string, string> = {
+      name: 'contact-name',
+      email: 'contact-email',
+      phone: 'contact-phone',
+      organisation: 'contact-org',
+      message: 'contact-message',
+    };
+    const firstKey = Object.keys(errs)[0];
+    if (firstKey && map[firstKey]) {
+      document.getElementById(map[firstKey])?.focus();
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitLockRef.current) return;
+
+    setError('');
+    const errs = validate();
+    setFieldErrors(errs);
+    if (Object.keys(errs).length > 0) {
+      focusFirstError(errs);
+      return;
+    }
+
+    submitLockRef.current = true;
+    setSubmitting(true);
+    try {
+      const result = await submitContactEnquiry({
+        enquiryType,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim() || undefined,
+        organisation: organisation.trim() || undefined,
+        message: message.trim(),
+        website,
+      });
+      setSubmittedRef(result.reference);
+    } catch (err) {
+      if (err instanceof ApiError && Object.keys(err.fields).length > 0) {
+        setFieldErrors(err.fields);
+        focusFirstError(err.fields);
+        setError(err.message);
+      } else {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Could not submit your message right now. Please try again shortly.'
+        );
+      }
+    } finally {
+      setSubmitting(false);
+      submitLockRef.current = false;
+    }
+  };
+
+  const handleReset = () => {
+    setSubmittedRef('');
+    setName('');
+    setEmail('');
+    setPhone('');
+    setOrganisation('');
+    setMessage('');
+    setFieldErrors({});
+    setError('');
+  };
+
+  const getInputClass = (hasError: boolean) =>
+    `mt-1.5 block w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-[#202B38] focus:outline-none focus:ring-2 ${
+      hasError
+        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
+        : 'border-[#DCE3EA] focus:border-[#0F7E69] focus:ring-[#16A58A]/25'
+    }`;
+
+  return (
+    <>
+      <SeoHead
+        title="Contact Us – Direct Enquiries & Quotes | GO CAB UK"
+        description="Contact GO CAB UK directly with general questions, airport transfer enquiries, corporate travel requests, or passenger feedback."
+        canonicalPath="/contact-us"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Contact Us', path: '/contact-us' },
+            ]),
+          ],
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
+
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+          Contact GO CAB UK
+        </h1>
+        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">
+          Send a general message, airport transfer question, corporate travel enquiry, or genuine
+          customer feedback directly to our team.
+        </p>
+
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-lg bg-[#F3F6F8] p-6 space-y-4 text-sm">
+              <h2 className="text-lg font-semibold text-[#10243A]">
+                Contact Details (Pre-Launch Placeholders)
+              </h2>
+              <div>
+                <p className="font-medium text-[#10243A]">Booking &amp; General Email</p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`}
+                  className="text-[#0F7E69] hover:underline"
+                >
+                  {SITE_CONFIG.contactPlaceholders.email}
+                </a>
+              </div>
+              <div>
+                <p className="font-medium text-[#10243A]">Corporate Enquiries</p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactPlaceholders.corporateEmail}`}
+                  className="text-[#0F7E69] hover:underline"
+                >
+                  {SITE_CONFIG.contactPlaceholders.corporateEmail}
+                </a>
+              </div>
+              <div className="border-t border-[#DCE3EA] pt-4 text-xs text-[#506072] space-y-1.5">
+                <p>{SITE_CONFIG.contactPlaceholders.phoneNotice}</p>
+                <p>{SITE_CONFIG.contactPlaceholders.addressNotice}</p>
+                <p>{SITE_CONFIG.contactPlaceholders.hoursNotice}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            {submittedRef ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-lg border border-[#DCE3EA] bg-white p-6 sm:p-8"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="h-6 w-6 text-[#0F7E69] shrink-0" aria-hidden="true" />
+                  <div>
+                    <h2 className="text-xl font-semibold text-[#10243A]">Message Received</h2>
+                    <p className="mt-2 text-sm text-[#506072]">
+                      Your enquiry has been saved with reference{' '}
+                      <strong className="text-[#10243A] tabular-nums">{submittedRef}</strong>. Our
+                      team will review your message and respond directly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="mt-5 rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654]"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="rounded-lg border border-[#DCE3EA] bg-white p-6 space-y-4"
+              >
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave blank</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-type" className="block text-sm font-medium text-[#10243A]">
+                    Enquiry type
+                  </label>
+                  <select
+                    id="contact-type"
+                    value={enquiryType}
+                    onChange={(e) => setEnquiryType(e.target.value as ContactEnquiryType)}
+                    className={getInputClass(false)}
+                  >
+                    <option value="general">General enquiry</option>
+                    <option value="corporate">Corporate travel</option>
+                    <option value="feedback">Customer feedback</option>
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-[#10243A]">
+                      Full name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      maxLength={120}
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        clearFieldError('name');
+                      }}
+                      aria-invalid={!!fieldErrors.name}
+                      aria-describedby={fieldErrors.name ? 'contact-name-err' : undefined}
+                      className={getInputClass(!!fieldErrors.name)}
+                    />
+                    {fieldErrors.name && (
+                      <p id="contact-name-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                        {fieldErrors.name}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-[#10243A]">
+                      Email address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      maxLength={191}
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError('email');
+                      }}
+                      aria-invalid={!!fieldErrors.email}
+                      aria-describedby={fieldErrors.email ? 'contact-email-err' : undefined}
+                      className={getInputClass(!!fieldErrors.email)}
+                    />
+                    {fieldErrors.email && (
+                      <p id="contact-email-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                        {fieldErrors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#10243A]">
+                      Phone number (optional)
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      maxLength={40}
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        clearFieldError('phone');
+                      }}
+                      aria-invalid={!!fieldErrors.phone}
+                      aria-describedby={fieldErrors.phone ? 'contact-phone-err' : undefined}
+                      className={getInputClass(!!fieldErrors.phone)}
+                    />
+                    {fieldErrors.phone && (
+                      <p id="contact-phone-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                        {fieldErrors.phone}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label htmlFor="contact-org" className="block text-sm font-medium text-[#10243A]">
+                      Company / organisation (optional)
+                    </label>
+                    <input
+                      id="contact-org"
+                      type="text"
+                      maxLength={150}
+                      autoComplete="organization"
+                      value={organisation}
+                      onChange={(e) => {
+                        setOrganisation(e.target.value);
+                        clearFieldError('organisation');
+                      }}
+                      aria-invalid={!!fieldErrors.organisation}
+                      aria-describedby={fieldErrors.organisation ? 'contact-org-err' : undefined}
+                      className={getInputClass(!!fieldErrors.organisation)}
+                    />
+                    {fieldErrors.organisation && (
+                      <p id="contact-org-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                        {fieldErrors.organisation}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#10243A]">
+                    Message *
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    required
+                    maxLength={3000}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      clearFieldError('message');
+                    }}
+                    aria-invalid={!!fieldErrors.message}
+                    aria-describedby={fieldErrors.message ? 'contact-message-err' : undefined}
+                    className={getInputClass(!!fieldErrors.message)}
+                  />
+                  {fieldErrors.message && (
+                    <p id="contact-message-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                      {fieldErrors.message}
+                    </p>
+                  )}
+                </div>
+
+                {error && (
+                  <div
+                    role="alert"
+                    className="flex items-center gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="rounded-md bg-[#0F7E69] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0C6957] disabled:opacity-60 transition-colors"
+                >
+                  {submitting ? 'Sending message…' : 'Send Message'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

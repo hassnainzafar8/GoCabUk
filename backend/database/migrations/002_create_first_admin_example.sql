@@ -1,0 +1,15 @@
+-- =============================================================================
+-- GO CAB UK — Create First Super Admin Account (Instructions Only)
+-- =============================================================================
+-- Do NOT store plaintext passwords or default admin accounts in SQL files.
+--
+-- Instead, after importing 001_initial_schema.sql and 001_initial_seed.sql,
+-- and creating /var/www/vhosts/gocabuk.co.uk/private/config.php, run the
+-- CLI-only helper script over SSH:
+--
+--   php /path/to/backend/scripts/create_admin.php
+--
+-- The script enforces a minimum 10-character password, hashes it securely with
+-- PHP password_hash(..., PASSWORD_DEFAULT), inserts the user, and assigns the
+-- 'super_admin' role. Delete or lock down the scripts directory afterwards.
+-- =============================================================================

@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.backups/
+backend/private/config.php
+backend/private/backups/*
+backend/private/logs/*
+backend/private/cache/*
+!backend/private/.gitkeep

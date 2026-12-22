@@ -1,0 +1,6 @@
+{
+  "name": "GO CAB UK",
+  "description": "Affordable private hire taxi and airport transfer enquiries across the United Kingdom. Request manual quotes for UK airport pickups and long-distance journeys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
