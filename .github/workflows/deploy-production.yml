@@ -1,0 +1,684 @@
+name: Deploy to Production (Manual Approval Required)
+
+# Strictly manual dispatch ONLY — NEVER triggers on push to main.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_text:
+        description: 'Type exact phrase to proceed: DEPLOY PRODUCTION'
+        required: true
+        type: string
+      promotion_mode:
+        description: 'What to deploy to production'
+        required: true
+        type: choice
+        default: code_only
+        options:
+          - code_only
+          - code_plus_schema
+          - code_plus_schema_and_cms_data
+      dry_run:
+        description: 'Dry run (build, backup & schema check only — no live writes)'
+        required: true
+        type: boolean
+        default: true
+      rebuild_sitemap:
+        description: 'Rebuild production sitemap.xml after deploy/promotion'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Separate concurrency group from deploy-staging.yml so staging and production never interfere.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  PROD_URL: https://gocabuk.co.uk
+  PROD_WEBROOT: /var/www/vhosts/gocabuk.co.uk/httpdocs
+  PROD_PRIVATE_DIR: /var/www/vhosts/gocabuk.co.uk/private
+  PROD_PRIVATE_CONFIG: /var/www/vhosts/gocabuk.co.uk/private/config.php
+  PROD_BACKUPS_ROOT: /var/www/vhosts/gocabuk.co.uk/private/backups
+  PROD_SCRIPTS_DIR: /var/www/vhosts/gocabuk.co.uk/prod-scripts
+  STAGING_WEBROOT: /var/www/vhosts/gocabuk.co.uk/staging-site
+  STAGING_PRIVATE_CONFIG: /var/www/vhosts/gocabuk.co.uk/staging-private/config.php
+
+jobs:
+  build-and-verify:
+    name: Build & Verify Production Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Enforce main branch and explicit confirmation phrase
+        env:
+          CONFIRM_TEXT: ${{ inputs.confirm_text }}
+          PROMOTION_MODE: ${{ inputs.promotion_mode }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Production deployments are allowed ONLY from refs/heads/main (got ${GITHUB_REF})."
+            exit 1
+          fi
+          if [ "${CONFIRM_TEXT}" != "DEPLOY PRODUCTION" ]; then
+            echo "::error::Confirmation phrase did not match 'DEPLOY PRODUCTION'. Aborting."
+            exit 1
+          fi
+          echo "Manual confirmation verified for mode='${PROMOTION_MODE}' dry_run='${DRY_RUN}'."
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, mbstring, fileinfo, dom
+          coverage: none
+
+      - name: Verify PHP syntax
+        run: |
+          php -v
+          find backend/httpdocs backend/scripts -type f -name '*.php' -print0 | sort -z | xargs -0 -n1 php -l
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install frontend dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Type-check frontend
+        run: npm run lint
+
+      - name: Build production frontend bundle
+        run: npm run clean && npm run build
+
+      - name: Verify production frontend output
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          grep -qE '<script[^>]*type="module"[^>]*src="/assets/[^"]+"' dist/index.html
+          ROUTE_COUNT=$(find dist -name 'index.html' | wc -l)
+          echo "Prerendered route HTML files: ${ROUTE_COUNT}"
+          test "${ROUTE_COUNT}" -ge 45
+
+      - name: Assemble production-only deployment package
+        run: |
+          PKG="${RUNNER_TEMP}/production-package"
+          rm -rf "${PKG}"
+          mkdir -p "${PKG}/webroot" "${PKG}/scripts" "${PKG}/migrations" "${PKG}/seeds" "${PKG}/uploads-htaccess"
+
+          # 1. Copy compiled frontend (excluding Netlify/Cloudflare _redirects)
+          cp -a dist/. "${PKG}/webroot/"
+          rm -f "${PKG}/webroot/_redirects"
+
+          # 2. Overlay PHP front controller, .htaccess, and REST API v1
+          cp -a backend/httpdocs/index.php "${PKG}/webroot/index.php"
+          cp -a backend/httpdocs/.htaccess "${PKG}/webroot/.htaccess"
+          cp -a backend/httpdocs/api "${PKG}/webroot/api"
+
+          # 3. Ensure crawlable production robots.txt (never staging Disallow: /)
+          test -f public/robots.txt
+          cp -a public/robots.txt "${PKG}/webroot/robots.txt"
+          grep -q 'Allow: /' "${PKG}/webroot/robots.txt"
+          grep -q 'Sitemap: https://gocabuk.co.uk/sitemap.xml' "${PKG}/webroot/robots.txt"
+          if grep -qE '^Disallow:\s*/$' "${PKG}/webroot/robots.txt"; then
+            echo "::error::Production robots.txt must NOT contain global 'Disallow: /'."
+            exit 1
+          fi
+
+          # 4. Stage uploads/.htaccess separately so existing uploaded media is never touched
+          cp -a backend/httpdocs/uploads/.htaccess "${PKG}/uploads-htaccess/.htaccess"
+
+          # 5. Stage CLI maintenance scripts & migration SQL strictly OUTSIDE webroot
+          find backend/scripts -maxdepth 1 -type f \( -name '*.php' -o -name '*.mjs' \) -exec cp -a {} "${PKG}/scripts/" \;
+          find backend/database/migrations -maxdepth 1 -type f -name '*.sql' -exec cp -a {} "${PKG}/migrations/" \;
+          find backend/database/seeds -maxdepth 1 -type f \( -name '*.sql' -o -name '*.json' \) -exec cp -a {} "${PKG}/seeds/" \;
+
+          # 6. Verify required .htaccess protections exist
+          test -f "${PKG}/webroot/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Core/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Controllers/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Data/.htaccess"
+          test -f "${PKG}/uploads-htaccess/.htaccess"
+
+          # 7. Safety scan: NO secrets, private dirs, SQL, backups, logs, caches, or staging configs
+          FORBIDDEN=$(find "${PKG}/webroot" \
+            \( -name 'config.php' -o -name '*.example.php' -o -name '.env*' -o -name '*.sql' \
+               -o -name '*.tar.gz' -o -name '*.zip' -o -name '*.log' -o -name '*.bak' \
+               -o -path '*/private/*' -o -path '*/staging-private/*' -o -path '*/uploads/*' \
+               -o -path '*/backups/*' -o -path '*/cache/*' -o -path '*/logs/*' \))
+          if [ -n "${FORBIDDEN}" ]; then
+            echo "::error::Forbidden files detected inside production webroot package:"
+            echo "${FORBIDDEN}"
+            exit 1
+          fi
+
+          FORBIDDEN_SCRIPTS=$(find "${PKG}/scripts" \
+            \( -name 'config.php' -o -name '*.example.php' -o -name '.env*' -o -name '*.sql' -o -name '*.log' \))
+          if [ -n "${FORBIDDEN_SCRIPTS}" ]; then
+            echo "::error::Forbidden files detected inside production scripts package:"
+            echo "${FORBIDDEN_SCRIPTS}"
+            exit 1
+          fi
+
+          echo "Production package verified cleanly (no secrets, no SQL in webroot, no staging leaks)."
+
+      - name: Upload verified production package
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-package
+          path: ${{ runner.temp }}/production-package
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy-production:
+    name: Deploy to gocabuk.co.uk (Approval Gate)
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    # GitHub Environment MUST have Required Reviewers enabled for manual approval.
+    environment:
+      name: production
+      url: https://gocabuk.co.uk
+
+    steps:
+      - name: Enforce strict production-only destination guards
+        run: |
+          if [ "${PROD_WEBROOT}" != "/var/www/vhosts/gocabuk.co.uk/httpdocs" ]; then
+            echo "::error::Unexpected PROD_WEBROOT (${PROD_WEBROOT}). Aborting."
+            exit 1
+          fi
+          if [ "${PROD_PRIVATE_CONFIG}" != "/var/www/vhosts/gocabuk.co.uk/private/config.php" ]; then
+            echo "::error::Unexpected PROD_PRIVATE_CONFIG (${PROD_PRIVATE_CONFIG}). Aborting."
+            exit 1
+          fi
+          for target in "${PROD_WEBROOT}" "${PROD_PRIVATE_DIR}" "${PROD_SCRIPTS_DIR}" "${PROD_BACKUPS_ROOT}"; do
+            case "${target}" in
+              *staging*)
+                echo "::error::Refusing to run: staging path detected in production write target (${target})."
+                exit 1
+                ;;
+            esac
+          done
+          echo "Production write targets verified strictly isolated from staging."
+
+      - name: Validate required production secrets
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          PROD_SSH_KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          PROD_EXPECTED_DB_NAME: ${{ secrets.PROD_EXPECTED_DB_NAME }}
+          STAGING_EXPECTED_DB_NAME: ${{ secrets.STAGING_EXPECTED_DB_NAME }}
+          PROMOTION_MODE: ${{ inputs.promotion_mode }}
+        run: |
+          MISSING=""
+          [ -z "${PROD_SSH_HOST}" ] && MISSING="${MISSING} PROD_SSH_HOST"
+          [ -z "${PROD_SSH_USER}" ] && MISSING="${MISSING} PROD_SSH_USER"
+          [ -z "${PROD_SSH_PRIVATE_KEY}" ] && MISSING="${MISSING} PROD_SSH_PRIVATE_KEY"
+          [ -z "${PROD_SSH_KNOWN_HOSTS}" ] && MISSING="${MISSING} PROD_SSH_KNOWN_HOSTS"
+          [ -z "${PROD_EXPECTED_DB_NAME}" ] && MISSING="${MISSING} PROD_EXPECTED_DB_NAME"
+          if [ "${PROMOTION_MODE}" = "code_plus_schema_and_cms_data" ] && [ -z "${STAGING_EXPECTED_DB_NAME}" ]; then
+            MISSING="${MISSING} STAGING_EXPECTED_DB_NAME"
+          fi
+          if [ -n "${MISSING}" ]; then
+            echo "::error::Missing required GitHub Secrets in 'production' environment:${MISSING}"
+            exit 1
+          fi
+          if [ -n "${STAGING_EXPECTED_DB_NAME}" ] && [ "${PROD_EXPECTED_DB_NAME}" = "${STAGING_EXPECTED_DB_NAME}" ]; then
+            echo "::error::PROD_EXPECTED_DB_NAME and STAGING_EXPECTED_DB_NAME MUST be different databases."
+            exit 1
+          fi
+          PORT="${PROD_SSH_PORT:-22}"
+          if ! printf '%s' "${PORT}" | grep -qE '^[0-9]+$'; then
+            echo "::error::PROD_SSH_PORT must be numeric."
+            exit 1
+          fi
+          echo "All required production secrets validated."
+
+      - name: Download verified production package
+        uses: actions/download-artifact@v4
+        with:
+          name: production-package
+          path: ${{ runner.temp }}/production-package
+
+      - name: Configure SSH client (strict host-key verification)
+        env:
+          PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          PROD_SSH_KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p "${HOME}/.ssh"
+          chmod 700 "${HOME}/.ssh"
+          printf '%s\n' "${PROD_SSH_PRIVATE_KEY}" > "${HOME}/.ssh/id_prod_deploy"
+          printf '%s\n' "${PROD_SSH_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
+          chmod 600 "${HOME}/.ssh/id_prod_deploy" "${HOME}/.ssh/known_hosts"
+
+      - name: Verify remote paths & create timestamped production backup
+        id: backup
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          PROD_EXPECTED_DB_NAME: ${{ secrets.PROD_EXPECTED_DB_NAME }}
+          PROD_MIGRATION_DB_USER: ${{ secrets.PROD_MIGRATION_DB_USER }}
+          PROD_MIGRATION_DB_PASS: ${{ secrets.PROD_MIGRATION_DB_PASS }}
+        run: |
+          TIMESTAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          BACKUP_DIR="${PROD_BACKUPS_ROOT}/deploy-${TIMESTAMP}"
+          echo "backup_dir=${BACKUP_DIR}" >> "${GITHUB_OUTPUT}"
+          PORT="${PROD_SSH_PORT:-22}"
+          SSH_OPTS="-i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+
+          B64_PROD_DB_USER=$(printf '%s' "${PROD_MIGRATION_DB_USER}" | base64 -w0)
+          B64_PROD_DB_PASS=$(printf '%s' "${PROD_MIGRATION_DB_PASS}" | base64 -w0)
+
+          CONFIG_HASH=$( {
+            cat <<EOF_VARS
+          export PROD_WEBROOT='${PROD_WEBROOT}'
+          export PROD_PRIVATE_CONFIG='${PROD_PRIVATE_CONFIG}'
+          export PROD_SCRIPTS_DIR='${PROD_SCRIPTS_DIR}'
+          export BACKUP_DIR='${BACKUP_DIR}'
+          export PROD_EXPECTED_DB_NAME='${PROD_EXPECTED_DB_NAME}'
+          export PROD_MIGRATION_DB_USER="\$(printf '%s' '${B64_PROD_DB_USER}' | base64 -d)"
+          export PROD_MIGRATION_DB_PASS="\$(printf '%s' '${B64_PROD_DB_PASS}' | base64 -d)"
+          EOF_VARS
+            cat <<'EOF_SCRIPT'
+          set -euo pipefail
+
+          # 1. Verify production webroot & private config exist (never modified)
+          test -d "${PROD_WEBROOT}"
+          test -f "${PROD_PRIVATE_CONFIG}"
+          mkdir -p "${BACKUP_DIR}" "${PROD_WEBROOT}/uploads" "${PROD_SCRIPTS_DIR}"
+          chmod 700 "${BACKUP_DIR}"
+
+          # Record checksum of private/config.php to confirm zero modification after deploy
+          CFG_SHA=$(sha256sum "${PROD_PRIVATE_CONFIG}" | awk '{print $1}')
+
+          # 2. Backup existing production webroot files (excluding uploads/ & .well-known/)
+          tar -czf "${BACKUP_DIR}/httpdocs-files.tar.gz" \
+            --exclude='./uploads' \
+            --exclude='./.well-known' \
+            -C "${PROD_WEBROOT}" .
+
+          # Record manifest of existing uploads/ media without duplicating gigabytes
+          find "${PROD_WEBROOT}/uploads" -maxdepth 4 -type f | sort > "${BACKUP_DIR}/uploads-manifest.txt" || true
+
+          # 3. Backup production MySQL database using a chmod 600 temp options file
+          PHP_BIN="/opt/plesk/php/8.3/bin/php"
+          [ -x "${PHP_BIN}" ] || PHP_BIN="$(command -v php)"
+
+          MY_CNF=$(mktemp)
+          trap 'rm -f "${MY_CNF}"' EXIT
+          chmod 600 "${MY_CNF}"
+
+          DB_META=$("${PHP_BIN}" -r '
+            $c = require getenv("PROD_PRIVATE_CONFIG");
+            if (!is_array($c) || !isset($c["database"])) { exit(1); }
+            $d = $c["database"];
+            $exp = getenv("PROD_EXPECTED_DB_NAME");
+            if (($d["name"] ?? "") !== $exp) {
+              fwrite(STDERR, "Production config database does not match PROD_EXPECTED_DB_NAME.\n");
+              exit(2);
+            }
+            if (strtolower((string)($c["app"]["env"] ?? "")) !== "production") {
+              fwrite(STDERR, "Production config app.env is not production.\n");
+              exit(3);
+            }
+            $u = getenv("PROD_MIGRATION_DB_USER") !== "" ? getenv("PROD_MIGRATION_DB_USER") : ($d["user"] ?? "");
+            $p = getenv("PROD_MIGRATION_DB_USER") !== "" ? getenv("PROD_MIGRATION_DB_PASS") : ($d["pass"] ?? "");
+            echo json_encode([
+              "host" => $d["host"] ?? "127.0.0.1",
+              "port" => (string)($d["port"] ?? 3306),
+              "name" => $d["name"] ?? "",
+              "user" => $u,
+              "pass" => $p,
+            ]);
+          ')
+
+          "${PHP_BIN}" -r '
+            $m = json_decode(stream_get_contents(STDIN), true);
+            $esc = fn(string $v): string => "\"" . str_replace(["\\", "\""], ["\\\\", "\\\""], $v) . "\"";
+            $txt = "[client]\n"
+                 . "host=" . $esc($m["host"]) . "\n"
+                 . "port=" . $m["port"] . "\n"
+                 . "user=" . $esc($m["user"]) . "\n"
+                 . "password=" . $esc($m["pass"]) . "\n";
+            file_put_contents($argv[1], $txt);
+          ' "${MY_CNF}" <<< "${DB_META}"
+          unset DB_META PROD_MIGRATION_DB_PASS
+
+          mysqldump --defaults-extra-file="${MY_CNF}" \
+            --single-transaction --quick --routines --triggers --no-tablespaces \
+            "${PROD_EXPECTED_DB_NAME}" | gzip -c > "${BACKUP_DIR}/prod-db.sql.gz"
+          test -s "${BACKUP_DIR}/prod-db.sql.gz"
+
+          (cd "${BACKUP_DIR}" && sha256sum httpdocs-files.tar.gz prod-db.sql.gz uploads-manifest.txt > checksums.sha256)
+          chmod 600 "${BACKUP_DIR}"/*
+
+          echo "${CFG_SHA}"
+          EOF_SCRIPT
+          } | ssh ${SSH_OPTS} "${PROD_SSH_USER}@${PROD_SSH_HOST}" bash -s
+          )
+          echo "config_sha=${CONFIG_HASH}" >> "${GITHUB_OUTPUT}"
+          echo "Pre-deploy backup completed cleanly at: ${BACKUP_DIR}"
+
+      - name: Upload CLI scripts & migration files outside webroot (staging-safe)
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+        run: |
+          PKG="${RUNNER_TEMP}/production-package"
+          PORT="${PROD_SSH_PORT:-22}"
+          RSH="ssh -i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+
+          ssh -i "${HOME}/.ssh/id_prod_deploy" -p "${PORT}" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="${HOME}/.ssh/known_hosts" \
+            "${PROD_SSH_USER}@${PROD_SSH_HOST}" \
+            "mkdir -p '${PROD_SCRIPTS_DIR}/scripts' '${PROD_SCRIPTS_DIR}/database/migrations' '${PROD_SCRIPTS_DIR}/database/seeds'"
+
+          rsync -az --delete --no-owner --no-group --chmod=Fu=rw,Fg=r,Fo=r \
+            -e "${RSH}" "${PKG}/scripts/" "${PROD_SSH_USER}@${PROD_SSH_HOST}:${PROD_SCRIPTS_DIR}/scripts/"
+          rsync -az --delete --no-owner --no-group --chmod=Fu=rw,Fg=r,Fo=r \
+            -e "${RSH}" "${PKG}/migrations/" "${PROD_SSH_USER}@${PROD_SSH_HOST}:${PROD_SCRIPTS_DIR}/database/migrations/"
+          rsync -az --delete --no-owner --no-group --chmod=Fu=rw,Fg=r,Fo=r \
+            -e "${RSH}" "${PKG}/seeds/" "${PROD_SSH_USER}@${PROD_SSH_HOST}:${PROD_SCRIPTS_DIR}/database/seeds/"
+
+      - name: Verify database schema compatibility (dry-run before any writes)
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          PROD_EXPECTED_DB_NAME: ${{ secrets.PROD_EXPECTED_DB_NAME }}
+          STAGING_EXPECTED_DB_NAME: ${{ secrets.STAGING_EXPECTED_DB_NAME }}
+          PROD_MIGRATION_DB_USER: ${{ secrets.PROD_MIGRATION_DB_USER }}
+          PROD_MIGRATION_DB_PASS: ${{ secrets.PROD_MIGRATION_DB_PASS }}
+          STAGING_DUMP_DB_USER: ${{ secrets.STAGING_DUMP_DB_USER }}
+          STAGING_DUMP_DB_PASS: ${{ secrets.STAGING_DUMP_DB_PASS }}
+          PROMOTION_MODE: ${{ inputs.promotion_mode }}
+        run: |
+          PORT="${PROD_SSH_PORT:-22}"
+          SSH_OPTS="-i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+          B64_PROD_DB_USER=$(printf '%s' "${PROD_MIGRATION_DB_USER}" | base64 -w0)
+          B64_PROD_DB_PASS=$(printf '%s' "${PROD_MIGRATION_DB_PASS}" | base64 -w0)
+          B64_STG_DB_USER=$(printf '%s' "${STAGING_DUMP_DB_USER}" | base64 -w0)
+          B64_STG_DB_PASS=$(printf '%s' "${STAGING_DUMP_DB_PASS}" | base64 -w0)
+
+          {
+            cat <<EOF_VARS
+          export PROD_SCRIPTS_DIR='${PROD_SCRIPTS_DIR}'
+          export PROD_PRIVATE_CONFIG='${PROD_PRIVATE_CONFIG}'
+          export STAGING_PRIVATE_CONFIG='${STAGING_PRIVATE_CONFIG}'
+          export PROD_EXPECTED_DB_NAME='${PROD_EXPECTED_DB_NAME}'
+          export STAGING_EXPECTED_DB_NAME='${STAGING_EXPECTED_DB_NAME}'
+          export PROMOTION_MODE='${PROMOTION_MODE}'
+          export PROD_MIGRATION_DB_USER="\$(printf '%s' '${B64_PROD_DB_USER}' | base64 -d)"
+          export PROD_MIGRATION_DB_PASS="\$(printf '%s' '${B64_PROD_DB_PASS}' | base64 -d)"
+          export STAGING_DUMP_DB_USER="\$(printf '%s' '${B64_STG_DB_USER}' | base64 -d)"
+          export STAGING_DUMP_DB_PASS="\$(printf '%s' '${B64_STG_DB_PASS}' | base64 -d)"
+          EOF_VARS
+            cat <<'EOF_SCRIPT'
+          set -euo pipefail
+          PHP_BIN="/opt/plesk/php/8.3/bin/php"
+          [ -x "${PHP_BIN}" ] || PHP_BIN="$(command -v php)"
+
+          # Always run migration runner in DRY-RUN mode first
+          "${PHP_BIN}" "${PROD_SCRIPTS_DIR}/scripts/migrate.php" \
+            --config="${PROD_PRIVATE_CONFIG}" \
+            --expect-db="${PROD_EXPECTED_DB_NAME}"
+
+          # When promoting CMS data, verify full column/type/ENUM compatibility first
+          if [ "${PROMOTION_MODE}" = "code_plus_schema_and_cms_data" ]; then
+            "${PHP_BIN}" "${PROD_SCRIPTS_DIR}/scripts/promote_cms_to_production.php" \
+              --staging-config="${STAGING_PRIVATE_CONFIG}" \
+              --prod-config="${PROD_PRIVATE_CONFIG}" \
+              --expect-staging-db="${STAGING_EXPECTED_DB_NAME}" \
+              --expect-prod-db="${PROD_EXPECTED_DB_NAME}" \
+              --mode=check-only
+          fi
+          EOF_SCRIPT
+          } | ssh ${SSH_OPTS} "${PROD_SSH_USER}@${PROD_SSH_HOST}" bash -s
+
+      - name: Apply schema migrations & optional CMS data promotion (skipped on dry_run)
+        if: ${{ !inputs.dry_run && inputs.promotion_mode != 'code_only' }}
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          PROD_EXPECTED_DB_NAME: ${{ secrets.PROD_EXPECTED_DB_NAME }}
+          STAGING_EXPECTED_DB_NAME: ${{ secrets.STAGING_EXPECTED_DB_NAME }}
+          PROD_MIGRATION_DB_USER: ${{ secrets.PROD_MIGRATION_DB_USER }}
+          PROD_MIGRATION_DB_PASS: ${{ secrets.PROD_MIGRATION_DB_PASS }}
+          STAGING_DUMP_DB_USER: ${{ secrets.STAGING_DUMP_DB_USER }}
+          STAGING_DUMP_DB_PASS: ${{ secrets.STAGING_DUMP_DB_PASS }}
+          PROMOTION_MODE: ${{ inputs.promotion_mode }}
+        run: |
+          PORT="${PROD_SSH_PORT:-22}"
+          SSH_OPTS="-i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+          B64_PROD_DB_USER=$(printf '%s' "${PROD_MIGRATION_DB_USER}" | base64 -w0)
+          B64_PROD_DB_PASS=$(printf '%s' "${PROD_MIGRATION_DB_PASS}" | base64 -w0)
+          B64_STG_DB_USER=$(printf '%s' "${STAGING_DUMP_DB_USER}" | base64 -w0)
+          B64_STG_DB_PASS=$(printf '%s' "${STAGING_DUMP_DB_PASS}" | base64 -w0)
+
+          {
+            cat <<EOF_VARS
+          export PROD_SCRIPTS_DIR='${PROD_SCRIPTS_DIR}'
+          export PROD_WEBROOT='${PROD_WEBROOT}'
+          export STAGING_WEBROOT='${STAGING_WEBROOT}'
+          export PROD_PRIVATE_CONFIG='${PROD_PRIVATE_CONFIG}'
+          export STAGING_PRIVATE_CONFIG='${STAGING_PRIVATE_CONFIG}'
+          export PROD_EXPECTED_DB_NAME='${PROD_EXPECTED_DB_NAME}'
+          export STAGING_EXPECTED_DB_NAME='${STAGING_EXPECTED_DB_NAME}'
+          export PROMOTION_MODE='${PROMOTION_MODE}'
+          export PROD_MIGRATION_DB_USER="\$(printf '%s' '${B64_PROD_DB_USER}' | base64 -d)"
+          export PROD_MIGRATION_DB_PASS="\$(printf '%s' '${B64_PROD_DB_PASS}' | base64 -d)"
+          export STAGING_DUMP_DB_USER="\$(printf '%s' '${B64_STG_DB_USER}' | base64 -d)"
+          export STAGING_DUMP_DB_PASS="\$(printf '%s' '${B64_STG_DB_PASS}' | base64 -d)"
+          EOF_VARS
+            cat <<'EOF_SCRIPT'
+          set -euo pipefail
+          PHP_BIN="/opt/plesk/php/8.3/bin/php"
+          [ -x "${PHP_BIN}" ] || PHP_BIN="$(command -v php)"
+
+          # Apply pending idempotent schema migrations (strict DB guard)
+          "${PHP_BIN}" "${PROD_SCRIPTS_DIR}/scripts/migrate.php" \
+            --config="${PROD_PRIVATE_CONFIG}" \
+            --expect-db="${PROD_EXPECTED_DB_NAME}" \
+            --apply --seed
+
+          # Promote allow-listed CMS tables only (with URL rewrite & FK-safe ordering)
+          if [ "${PROMOTION_MODE}" = "code_plus_schema_and_cms_data" ]; then
+            "${PHP_BIN}" "${PROD_SCRIPTS_DIR}/scripts/promote_cms_to_production.php" \
+              --staging-config="${STAGING_PRIVATE_CONFIG}" \
+              --prod-config="${PROD_PRIVATE_CONFIG}" \
+              --expect-staging-db="${STAGING_EXPECTED_DB_NAME}" \
+              --expect-prod-db="${PROD_EXPECTED_DB_NAME}" \
+              --prod-httpdocs="${PROD_WEBROOT}" \
+              --mode=promote --apply
+
+            # Additively copy missing uploaded media from staging (never deletes production media)
+            if [ -d "${STAGING_WEBROOT}/uploads" ]; then
+              rsync -az --ignore-existing --no-owner --no-group \
+                --exclude='/.htaccess' \
+                "${STAGING_WEBROOT}/uploads/" "${PROD_WEBROOT}/uploads/"
+            fi
+          fi
+          EOF_SCRIPT
+          } | ssh ${SSH_OPTS} "${PROD_SSH_USER}@${PROD_SSH_HOST}" bash -s
+
+      - name: Sync production webroot & API (skipped on dry_run)
+        if: ${{ !inputs.dry_run }}
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          EXPECTED_CFG_SHA: ${{ steps.backup.outputs.config_sha }}
+          REBUILD_SITEMAP: ${{ inputs.rebuild_sitemap }}
+        run: |
+          PKG="${RUNNER_TEMP}/production-package"
+          PORT="${PROD_SSH_PORT:-22}"
+          RSH="ssh -i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+          SSH_OPTS="-i ${HOME}/.ssh/id_prod_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+
+          # Sync compiled frontend + PHP front controller + api/v1
+          # Preserves existing uploads/, .well-known/, and sitemap.xml
+          rsync -az --delete \
+            --no-owner --no-group \
+            --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+            --exclude='/uploads/' \
+            --exclude='/.well-known/' \
+            --exclude='/sitemap.xml' \
+            --filter='P /uploads/' \
+            --filter='P /.well-known/' \
+            --filter='P /sitemap.xml' \
+            -e "${RSH}" \
+            "${PKG}/webroot/" \
+            "${PROD_SSH_USER}@${PROD_SSH_HOST}:${PROD_WEBROOT}/"
+
+          # Place uploads/.htaccess only if missing
+          rsync -az --ignore-existing \
+            --no-owner --no-group \
+            --chmod=Fu=rw,Fg=r,Fo=r \
+            -e "${RSH}" \
+            "${PKG}/uploads-htaccess/.htaccess" \
+            "${PROD_SSH_USER}@${PROD_SSH_HOST}:${PROD_WEBROOT}/uploads/.htaccess"
+
+          # Verify private/config.php checksum unchanged, clear CMS cache, run remote PHP lint
+          ssh ${SSH_OPTS} "${PROD_SSH_USER}@${PROD_SSH_HOST}" \
+            PROD_WEBROOT="${PROD_WEBROOT}" \
+            PROD_PRIVATE_DIR="${PROD_PRIVATE_DIR}" \
+            PROD_PRIVATE_CONFIG="${PROD_PRIVATE_CONFIG}" \
+            PROD_SCRIPTS_DIR="${PROD_SCRIPTS_DIR}" \
+            EXPECTED_CFG_SHA="${EXPECTED_CFG_SHA}" \
+            REBUILD_SITEMAP="${REBUILD_SITEMAP}" \
+            bash -s <<'EOF'
+          set -euo pipefail
+          ACTUAL_CFG_SHA=$(sha256sum "${PROD_PRIVATE_CONFIG}" | awk '{print $1}')
+          if [ "${ACTUAL_CFG_SHA}" != "${EXPECTED_CFG_SHA}" ]; then
+            echo "::error::private/config.php checksum changed unexpectedly!"
+            exit 1
+          fi
+          echo "Confirmed private/config.php is completely untouched."
+
+          # Clear CMS page cache if present
+          if [ -d "${PROD_PRIVATE_DIR}/cache" ]; then
+            find "${PROD_PRIVATE_DIR}/cache" -type f -delete || true
+          fi
+
+          PHP_BIN="/opt/plesk/php/8.3/bin/php"
+          [ -x "${PHP_BIN}" ] || PHP_BIN="$(command -v php || true)"
+          if [ -n "${PHP_BIN}" ]; then
+            find "${PROD_WEBROOT}/index.php" "${PROD_WEBROOT}/api" "${PROD_SCRIPTS_DIR}/scripts" \
+              -type f -name '*.php' -print0 | xargs -0 -n1 "${PHP_BIN}" -l
+
+            if [ "${REBUILD_SITEMAP}" = "true" ]; then
+              "${PHP_BIN}" -r '
+                $cfg = require getenv("PROD_PRIVATE_CONFIG");
+                require_once getenv("PROD_WEBROOT") . "/api/v1/Core/BlockSanitizer.php";
+                require_once getenv("PROD_WEBROOT") . "/api/v1/Core/SitemapGenerator.php";
+                $d = $cfg["database"];
+                $pdo = new PDO(
+                  sprintf("mysql:host=%s;port=%d;dbname=%s;charset=%s", $d["host"], (int)($d["port"] ?? 3306), $d["name"], $d["charset"] ?? "utf8mb4"),
+                  $d["user"],
+                  $d["pass"],
+                  [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]
+                );
+                $gen = new \GoCab\Core\SitemapGenerator($pdo, "https://gocabuk.co.uk");
+                $res = $gen->writeAtomic((string) getenv("PROD_WEBROOT"));
+                echo "Rebuilt production sitemap.xml (" . $res["url_count"] . " URLs).\n";
+              '
+            fi
+          fi
+          EOF
+
+      - name: Verify live production endpoints & SEO headers (skipped on dry_run)
+        if: ${{ !inputs.dry_run }}
+        run: |
+          check_url() {
+            local path="$1"
+            local expected="$2"
+            local body="${RUNNER_TEMP}/prod_body.txt"
+            local hdr="${RUNNER_TEMP}/prod_hdr.txt"
+            local code
+            code=$(curl -sS -m 15 -D "${hdr}" -o "${body}" -w '%{http_code}' "${PROD_URL}${path}")
+            echo "${path} -> HTTP ${code}"
+            if [ "${code}" != "${expected}" ]; then
+              echo "::error::Expected HTTP ${expected} from ${path}, got ${code}"
+              exit 1
+            fi
+          }
+
+          # 1. API health (DB connected, NOT noindex)
+          check_url "/api/v1/health" "200"
+          grep -qi '"database":"connected"' "${RUNNER_TEMP}/prod_body.txt"
+          if grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
+            echo "::error::Production /api/v1/health unexpectedly returned X-Robots-Tag: noindex!"
+            exit 1
+          fi
+
+          # 2. Homepage (200, canonical gocabuk.co.uk, NOT noindex)
+          check_url "/" "200"
+          grep -qi 'https://gocabuk.co.uk/' "${RUNNER_TEMP}/prod_body.txt"
+          if grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
+            echo "::error::Production homepage unexpectedly returned X-Robots-Tag: noindex!"
+            exit 1
+          fi
+
+          # 3. Production robots.txt allows indexing
+          check_url "/robots.txt" "200"
+          grep -qi 'Allow: /' "${RUNNER_TEMP}/prod_body.txt"
+          grep -qi 'Sitemap: https://gocabuk.co.uk/sitemap.xml' "${RUNNER_TEMP}/prod_body.txt"
+
+          # 4. Admin SPA remains noindex
+          check_url "/admin" "200"
+          grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"
+
+          # 5. Auth endpoint remains locked
+          check_url "/api/v1/auth/me" "401"
+
+          # 6. Internal PHP & manifest JSON stay blocked (403/404)
+          for blocked in "/api/v1/Core/Config.php" "/api/v1/Data/existing_45_pages_manifest.json"; do
+            BCODE=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' "${PROD_URL}${blocked}")
+            echo "${blocked} -> HTTP ${BCODE}"
+            if [ "${BCODE}" != "403" ] && [ "${BCODE}" != "404" ]; then
+              echo "::error::Sensitive internal file ${blocked} returned HTTP ${BCODE}"
+              exit 1
+            fi
+          done
+
+          # 7. www -> non-www 301 redirect check
+          WWW_CODE=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' "https://www.gocabuk.co.uk/")
+          echo "https://www.gocabuk.co.uk/ -> HTTP ${WWW_CODE}"
+          if [ "${WWW_CODE}" != "301" ] && [ "${WWW_CODE}" != "308" ]; then
+            echo "::warning::Expected 301 redirect from www.gocabuk.co.uk, got ${WWW_CODE}"
+          fi
+
+          rm -f "${RUNNER_TEMP}/prod_body.txt" "${RUNNER_TEMP}/prod_hdr.txt"
+          echo "All production smoke checks passed."
+
+      - name: Print backup path & rollback reference
+        if: always()
+        env:
+          PROMOTION_MODE: ${{ inputs.promotion_mode }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          BACKUP_DIR: ${{ steps.backup.outputs.backup_dir }}
+        run: |
+          echo "================================================================"
+          echo "Mode:       ${PROMOTION_MODE} (dry_run=${DRY_RUN})"
+          echo "Backup dir: ${BACKUP_DIR}"
+          echo "Rollback guide: backend/PRODUCTION_DEPLOYMENT.md"
+          echo "================================================================"
+
+      - name: Clean up temporary SSH key
+        if: always()
+        run: rm -rf "${HOME}/.ssh/id_prod_deploy" "${HOME}/.ssh/known_hosts"
