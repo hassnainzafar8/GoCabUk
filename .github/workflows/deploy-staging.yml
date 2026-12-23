@@ -1,0 +1,339 @@
+name: Deploy to Staging (Plesk)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
+      - 'staging-deploy-*.tar.gz'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+env:
+  STAGING_URL: https://staging.gocabuk.co.uk
+  REMOTE_WEBROOT: /var/www/vhosts/gocabuk.co.uk/staging-site
+  REMOTE_SCRIPTS: /var/www/vhosts/gocabuk.co.uk/staging/backend/scripts
+  REMOTE_PRIVATE_CONFIG: /var/www/vhosts/gocabuk.co.uk/staging-private/config.php
+
+jobs:
+  build-and-verify:
+    name: Verify PHP & Build Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, mbstring, fileinfo, dom
+          coverage: none
+
+      - name: Verify PHP syntax
+        run: |
+          php -v
+          find backend/httpdocs backend/scripts -type f -name '*.php' -print0 | sort -z | xargs -0 -n1 php -l
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install frontend dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Type-check frontend
+        run: npm run lint
+
+      - name: Build production frontend bundle
+        run: npm run clean && npm run build
+
+      - name: Verify frontend build output
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          grep -qE '<script[^>]*type="module"[^>]*src="/assets/[^"]+"' dist/index.html
+          ROUTE_COUNT=$(find dist -name 'index.html' | wc -l)
+          echo "Prerendered route HTML files: ${ROUTE_COUNT}"
+          test "${ROUTE_COUNT}" -ge 45
+
+      - name: Assemble staging-only deployment package
+        run: |
+          PKG="${RUNNER_TEMP}/staging-package"
+          rm -rf "${PKG}"
+          mkdir -p "${PKG}/webroot" "${PKG}/scripts" "${PKG}/uploads-htaccess"
+
+          # 1. Copy compiled frontend (excluding Netlify/Cloudflare _redirects)
+          cp -a dist/. "${PKG}/webroot/"
+          rm -f "${PKG}/webroot/_redirects"
+
+          # 2. Overlay PHP front controller, .htaccess, and REST API v1
+          #    Preserves dist/index.html, dist/assets/, dist/src/assets/, and prerendered routes.
+          cp -a backend/httpdocs/index.php "${PKG}/webroot/index.php"
+          cp -a backend/httpdocs/.htaccess "${PKG}/webroot/.htaccess"
+          cp -a backend/httpdocs/api "${PKG}/webroot/api"
+
+          # 3. Stage uploads/.htaccess separately so existing uploaded media is never touched
+          cp -a backend/httpdocs/uploads/.htaccess "${PKG}/uploads-htaccess/.htaccess"
+
+          # 4. Write staging-safe robots.txt so staging is never indexed
+          printf 'User-agent: *\nDisallow: /\n' > "${PKG}/webroot/robots.txt"
+
+          # 5. Copy CLI maintenance scripts (kept outside public webroot)
+          find backend/scripts -maxdepth 1 -type f \( -name '*.php' -o -name '*.mjs' \) -exec cp -a {} "${PKG}/scripts/" \;
+
+          # 6. Safety checks: verify required .htaccess files exist and NO secrets/SQL/archives leaked in
+          test -f "${PKG}/webroot/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Core/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Controllers/.htaccess"
+          test -f "${PKG}/uploads-htaccess/.htaccess"
+
+          FORBIDDEN=$(find "${PKG}/webroot" \
+            \( -name 'config.php' -o -name '*.example.php' -o -name '.env*' -o -name '*.sql' -o -name '*.tar.gz' -o -name '*.zip' -o -path '*/private/*' -o -path '*/uploads/*' \))
+          if [ -n "${FORBIDDEN}" ]; then
+            echo "::error::Forbidden files detected inside staging webroot package:"
+            echo "${FORBIDDEN}"
+            exit 1
+          fi
+
+          FORBIDDEN_SCRIPTS=$(find "${PKG}/scripts" \
+            \( -name 'config.php' -o -name '*.example.php' -o -name '.env*' -o -name '*.sql' \))
+          if [ -n "${FORBIDDEN_SCRIPTS}" ]; then
+            echo "::error::Forbidden files detected inside staging scripts package:"
+            echo "${FORBIDDEN_SCRIPTS}"
+            exit 1
+          fi
+
+          echo "Staging package verified cleanly (no secrets, no SQL, no uploads overwrite)."
+
+      - name: Upload verified staging package
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-package
+          path: ${{ runner.temp }}/staging-package
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy-staging:
+    name: Deploy to staging.gocabuk.co.uk
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.gocabuk.co.uk
+
+    steps:
+      - name: Enforce staging-only path guard
+        run: |
+          for target in "${REMOTE_WEBROOT}" "${REMOTE_SCRIPTS}" "${REMOTE_PRIVATE_CONFIG}"; do
+            case "${target}" in
+              */httpdocs*|*/gocabuk.co.uk/private/*)
+                echo "::error::Refusing to run: production path detected in target (${target})."
+                exit 1
+                ;;
+              *staging*)
+                ;;
+              *)
+                echo "::error::Refusing to run: target path does not look like staging (${target})."
+                exit 1
+                ;;
+            esac
+          done
+          echo "Staging-only target paths verified."
+
+      - name: Download verified staging package
+        uses: actions/download-artifact@v4
+        with:
+          name: staging-package
+          path: ${{ runner.temp }}/staging-package
+
+      - name: Validate required SSH secrets
+        env:
+          STAGING_SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          STAGING_SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          STAGING_SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          STAGING_SSH_KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+          STAGING_SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+        run: |
+          MISSING=""
+          [ -z "${STAGING_SSH_HOST}" ] && MISSING="${MISSING} STAGING_SSH_HOST"
+          [ -z "${STAGING_SSH_USER}" ] && MISSING="${MISSING} STAGING_SSH_USER"
+          [ -z "${STAGING_SSH_PRIVATE_KEY}" ] && MISSING="${MISSING} STAGING_SSH_PRIVATE_KEY"
+          [ -z "${STAGING_SSH_KNOWN_HOSTS}" ] && MISSING="${MISSING} STAGING_SSH_KNOWN_HOSTS"
+          if [ -n "${MISSING}" ]; then
+            echo "::error::Missing required GitHub Secrets:${MISSING}"
+            echo "Add them in GitHub -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          PORT="${STAGING_SSH_PORT:-22}"
+          if ! printf '%s' "${PORT}" | grep -qE '^[0-9]+$'; then
+            echo "::error::STAGING_SSH_PORT must be a numeric port."
+            exit 1
+          fi
+          echo "All required staging SSH secrets are present."
+
+      - name: Configure SSH client (strict host-key verification)
+        env:
+          STAGING_SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          STAGING_SSH_KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p "${HOME}/.ssh"
+          chmod 700 "${HOME}/.ssh"
+          printf '%s\n' "${STAGING_SSH_PRIVATE_KEY}" > "${HOME}/.ssh/id_deploy"
+          printf '%s\n' "${STAGING_SSH_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
+          chmod 600 "${HOME}/.ssh/id_deploy" "${HOME}/.ssh/known_hosts"
+
+      - name: Verify remote staging directories (without modifying production)
+        env:
+          STAGING_SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          STAGING_SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          STAGING_SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+        run: |
+          PORT="${STAGING_SSH_PORT:-22}"
+          SSH_OPTS="-i ${HOME}/.ssh/id_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+          ssh ${SSH_OPTS} "${STAGING_SSH_USER}@${STAGING_SSH_HOST}" \
+            "test -d '${REMOTE_WEBROOT}' && test -f '${REMOTE_PRIVATE_CONFIG}' && mkdir -p '${REMOTE_WEBROOT}/uploads' '${REMOTE_SCRIPTS}'"
+          echo "Remote staging webroot and staging-private/config.php confirmed present (config untouched)."
+
+      - name: Sync staging webroot & API (preserve uploads/ and .well-known/)
+        env:
+          STAGING_SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          STAGING_SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          STAGING_SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+        run: |
+          PKG="${RUNNER_TEMP}/staging-package"
+          PORT="${STAGING_SSH_PORT:-22}"
+          RSH="ssh -i ${HOME}/.ssh/id_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+
+          test -f "${PKG}/webroot/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Core/.htaccess"
+          test -f "${PKG}/webroot/api/v1/Controllers/.htaccess"
+          test -f "${PKG}/uploads-htaccess/.htaccess"
+
+          # Deploy webroot (dist + PHP front controller + api/v1)
+          # Never deletes or overwrites /uploads/ or /.well-known/
+          rsync -az --delete \
+            --no-owner --no-group \
+            --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \
+            --exclude='/uploads/' \
+            --exclude='/.well-known/' \
+            --filter='P /uploads/' \
+            --filter='P /.well-known/' \
+            -e "${RSH}" \
+            "${PKG}/webroot/" \
+            "${STAGING_SSH_USER}@${STAGING_SSH_HOST}:${REMOTE_WEBROOT}/"
+
+          # Only place uploads/.htaccess if not already present on staging
+          rsync -az --ignore-existing \
+            --no-owner --no-group \
+            --chmod=Fu=rw,Fg=r,Fo=r \
+            -e "${RSH}" \
+            "${PKG}/uploads-htaccess/.htaccess" \
+            "${STAGING_SSH_USER}@${STAGING_SSH_HOST}:${REMOTE_WEBROOT}/uploads/.htaccess"
+
+          # Deploy CLI scripts outside public webroot
+          rsync -az --delete \
+            --no-owner --no-group \
+            --chmod=Fu=rw,Fg=r,Fo=r \
+            --include='*.php' --include='*.mjs' --exclude='*' \
+            -e "${RSH}" \
+            "${PKG}/scripts/" \
+            "${STAGING_SSH_USER}@${STAGING_SSH_HOST}:${REMOTE_SCRIPTS}/"
+
+      - name: Run remote PHP syntax check on staging
+        env:
+          STAGING_SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          STAGING_SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          STAGING_SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+        run: |
+          PORT="${STAGING_SSH_PORT:-22}"
+          SSH_OPTS="-i ${HOME}/.ssh/id_deploy -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts"
+          ssh ${SSH_OPTS} "${STAGING_SSH_USER}@${STAGING_SSH_HOST}" bash -s <<'EOF'
+          set -e
+          PHP_BIN="/opt/plesk/php/8.3/bin/php"
+          if [ ! -x "${PHP_BIN}" ]; then
+            PHP_BIN="$(command -v php || true)"
+          fi
+          if [ -z "${PHP_BIN}" ]; then
+            echo "Warning: PHP CLI not found on remote host; syntax was already verified on CI runner."
+            exit 0
+          fi
+          "${PHP_BIN}" -v
+          find /var/www/vhosts/gocabuk.co.uk/staging-site/index.php \
+               /var/www/vhosts/gocabuk.co.uk/staging-site/api \
+               /var/www/vhosts/gocabuk.co.uk/staging/backend/scripts \
+               -type f -name '*.php' -print0 | xargs -0 -n1 "${PHP_BIN}" -l
+          EOF
+
+      - name: Smoke-test live staging endpoints
+        env:
+          STAGING_BASIC_AUTH: ${{ secrets.STAGING_BASIC_AUTH }}
+        run: |
+          AUTH_ARGS=()
+          if [ -n "${STAGING_BASIC_AUTH}" ]; then
+            AUTH_ARGS=(-u "${STAGING_BASIC_AUTH}")
+          fi
+
+          check_endpoint() {
+            local path="$1"
+            local expected_code="$2"
+            local body_file="${RUNNER_TEMP}/resp_body.txt"
+            local hdr_file="${RUNNER_TEMP}/resp_hdr.txt"
+            local code
+            code=$(curl -sS -m 15 "${AUTH_ARGS[@]}" -D "${hdr_file}" -o "${body_file}" -w '%{http_code}' "${STAGING_URL}${path}")
+            echo "${path} -> HTTP ${code}"
+            if [ "${code}" != "${expected_code}" ]; then
+              echo "::error::Expected HTTP ${expected_code} from ${path}, got ${code}"
+              exit 1
+            fi
+          }
+
+          # 1. API health & database connectivity
+          check_endpoint "/api/v1/health" "200"
+          grep -qi '"database":"connected"' "${RUNNER_TEMP}/resp_body.txt"
+          grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/resp_hdr.txt"
+
+          # 2. Admin SPA shell & noindex header
+          check_endpoint "/admin" "200"
+          grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/resp_hdr.txt"
+
+          # 3. Unauthenticated session endpoint stays locked (401)
+          check_endpoint "/api/v1/auth/me" "401"
+
+          # 4. Homepage returns 200 with staging noindex header
+          check_endpoint "/" "200"
+          grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/resp_hdr.txt"
+
+          # 5. Staging robots.txt blocks indexing
+          check_endpoint "/robots.txt" "200"
+          grep -qi 'Disallow: /' "${RUNNER_TEMP}/resp_body.txt"
+
+          # 6. Internal PHP files remain blocked (403 or 404)
+          INTERNAL_CODE=$(curl -sS -m 15 "${AUTH_ARGS[@]}" -o /dev/null -w '%{http_code}' "${STAGING_URL}/api/v1/Core/Config.php")
+          echo "/api/v1/Core/Config.php -> HTTP ${INTERNAL_CODE}"
+          if [ "${INTERNAL_CODE}" != "403" ] && [ "${INTERNAL_CODE}" != "404" ]; then
+            echo "::error::Internal PHP file returned unexpected HTTP ${INTERNAL_CODE}"
+            exit 1
+          fi
+
+          rm -f "${RUNNER_TEMP}/resp_body.txt" "${RUNNER_TEMP}/resp_hdr.txt"
+          echo "All staging smoke tests passed."
+
+      - name: Clean up temporary SSH key
+        if: always()
+        run: rm -rf "${HOME}/.ssh/id_deploy" "${HOME}/.ssh/known_hosts"
