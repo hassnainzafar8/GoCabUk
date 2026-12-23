@@ -56,20 +56,41 @@ final class CmsPageController
     {
         $user = $this->auth->requireAuth();
         $canViewCms = in_array('cms.view', $user['permissions'], true);
+        $canViewSeo = in_array('seo.view', $user['permissions'], true);
         $canViewBookings = in_array('bookings.view', $user['permissions'], true);
         $canViewMedia = in_array('media.view', $user['permissions'], true);
 
         $data = [
-            'pages' => null,
-            'media_count' => null,
+            'pages' => [
+                'total' => 0,
+                'published' => 0,
+                'drafts' => 0,
+                'scheduled' => 0,
+                'unpublished' => 0,
+                'trashed' => 0,
+                'prerender_static' => 0,
+                'seo_overlay_static' => 0,
+                'cms_blocks' => 0,
+            ],
+            'media_count' => 0,
+            'media_total' => 0,
+            'patterns_total' => 0,
+            'redirects_active' => 0,
+            'bookings' => [
+                'total' => 0,
+                'new_enquiries' => 0,
+            ],
+            'bookings_new' => 0,
+            'contacts_new' => 0,
+            'recent_pages' => [],
             'recent_edits' => [],
-            'bookings' => null,
-            'contacts_new' => null,
             'recent_bookings' => [],
             'recent_contacts' => [],
             'health' => [
+                'cache_enabled' => $this->cache->isEnabled(),
                 'page_cache_enabled' => $this->cache->isEnabled(),
                 'sitemap_auto_rebuild' => (bool) $this->config->get('cms.sitemap_auto_rebuild', false),
+                'mail_enabled' => (bool) $this->config->get('mail.enabled', false),
                 'smtp_enabled' => (bool) $this->config->get('mail.enabled', false),
                 'gd_available' => extension_loaded('gd'),
                 'imagick_available' => extension_loaded('imagick'),
@@ -80,6 +101,7 @@ final class CmsPageController
         if ($canViewCms) {
             $counts = $this->pdo->query(
                 "SELECT
+                    SUM(CASE WHEN deleted_at IS NULL AND status <> 'trashed' THEN 1 ELSE 0 END) AS total,
                     SUM(CASE WHEN status = 'published' AND deleted_at IS NULL THEN 1 ELSE 0 END) AS published,
                     SUM(CASE WHEN status = 'draft' AND deleted_at IS NULL THEN 1 ELSE 0 END) AS drafts,
                     SUM(CASE WHEN status = 'scheduled' AND deleted_at IS NULL THEN 1 ELSE 0 END) AS scheduled,
@@ -92,6 +114,7 @@ final class CmsPageController
             )->fetch() ?: [];
 
             $data['pages'] = [
+                'total' => (int) ($counts['total'] ?? 0),
                 'published' => (int) ($counts['published'] ?? 0),
                 'drafts' => (int) ($counts['drafts'] ?? 0),
                 'scheduled' => (int) ($counts['scheduled'] ?? 0),
@@ -109,11 +132,25 @@ final class CmsPageController
                  ORDER BY p.updated_at DESC
                  LIMIT 8'
             )->fetchAll();
-            $data['recent_edits'] = $recent;
+            $recentList = is_array($recent) ? $recent : [];
+            $data['recent_pages'] = $recentList;
+            $data['recent_edits'] = $recentList;
+
+            $data['patterns_total'] = (int) $this->pdo->query(
+                "SELECT COUNT(*) FROM cms_patterns WHERE status = 'active'"
+            )->fetchColumn();
+        }
+
+        if ($canViewSeo) {
+            $data['redirects_active'] = (int) $this->pdo->query(
+                'SELECT COUNT(*) FROM cms_redirects WHERE is_active = 1'
+            )->fetchColumn();
         }
 
         if ($canViewMedia) {
-            $data['media_count'] = (int) $this->pdo->query('SELECT COUNT(*) FROM media_items')->fetchColumn();
+            $mediaCount = (int) $this->pdo->query('SELECT COUNT(*) FROM media_items')->fetchColumn();
+            $data['media_count'] = $mediaCount;
+            $data['media_total'] = $mediaCount;
         }
 
         if ($canViewBookings) {
@@ -123,23 +160,28 @@ final class CmsPageController
                     SUM(CASE WHEN status = 'enquiry_received' THEN 1 ELSE 0 END) AS new_enquiries
                  FROM bookings"
             )->fetch() ?: [];
+            $newEnquiries = (int) ($bCounts['new_enquiries'] ?? 0);
             $data['bookings'] = [
                 'total' => (int) ($bCounts['total'] ?? 0),
-                'new_enquiries' => (int) ($bCounts['new_enquiries'] ?? 0),
+                'new_enquiries' => $newEnquiries,
             ];
+            $data['bookings_new'] = $newEnquiries;
             $data['contacts_new'] = (int) $this->pdo->query(
                 "SELECT COUNT(*) FROM contact_enquiries WHERE status = 'new'"
             )->fetchColumn();
 
-            $data['recent_bookings'] = $this->pdo->query(
-                'SELECT id, reference, customer_name_snapshot AS customer_name, pickup_location, destination,
-                        pickup_date, status, created_at
+            $recentBookings = $this->pdo->query(
+                'SELECT id, reference, customer_name_snapshot, customer_name_snapshot AS customer_name,
+                        pickup_location, destination, pickup_date, status, created_at
                  FROM bookings ORDER BY id DESC LIMIT 5'
             )->fetchAll();
-            $data['recent_contacts'] = $this->pdo->query(
+            $data['recent_bookings'] = is_array($recentBookings) ? $recentBookings : [];
+
+            $recentContacts = $this->pdo->query(
                 'SELECT id, reference, name, enquiry_type, status, created_at
                  FROM contact_enquiries ORDER BY id DESC LIMIT 5'
             )->fetchAll();
+            $data['recent_contacts'] = is_array($recentContacts) ? $recentContacts : [];
         }
 
         Response::ok($data);

@@ -22,6 +22,55 @@ interface DashboardHomeProps {
   onAuthFailure: (err: unknown) => boolean;
 }
 
+type DashboardApiResponse = Partial<CmsDashboardData> & {
+  recent_edits?: CmsDashboardData['recent_pages'];
+  media_count?: number | null;
+  bookings?: { total?: number; new_enquiries?: number } | null;
+};
+
+function normalizeDashboardData(raw: DashboardApiResponse): CmsDashboardData {
+  const pages = raw.pages;
+  const recentPages = Array.isArray(raw.recent_pages)
+    ? raw.recent_pages
+    : Array.isArray(raw.recent_edits)
+      ? raw.recent_edits
+      : [];
+  const recentBookings = Array.isArray(raw.recent_bookings) ? raw.recent_bookings : [];
+  const recentContacts = Array.isArray(raw.recent_contacts) ? raw.recent_contacts : [];
+
+  return {
+    pages: {
+      total: typeof pages?.total === 'number' ? pages.total : 0,
+      published: typeof pages?.published === 'number' ? pages.published : 0,
+      drafts: typeof pages?.drafts === 'number' ? pages.drafts : 0,
+      scheduled: typeof pages?.scheduled === 'number' ? pages.scheduled : 0,
+      trashed: typeof pages?.trashed === 'number' ? pages.trashed : 0,
+      prerender_static: typeof pages?.prerender_static === 'number' ? pages.prerender_static : 0,
+      seo_overlay_static: typeof pages?.seo_overlay_static === 'number' ? pages.seo_overlay_static : 0,
+      cms_blocks: typeof pages?.cms_blocks === 'number' ? pages.cms_blocks : 0,
+    },
+    media_total:
+      typeof raw.media_total === 'number'
+        ? raw.media_total
+        : typeof raw.media_count === 'number'
+          ? raw.media_count
+          : 0,
+    patterns_total: typeof raw.patterns_total === 'number' ? raw.patterns_total : 0,
+    redirects_active: typeof raw.redirects_active === 'number' ? raw.redirects_active : 0,
+    bookings_new:
+      typeof raw.bookings_new === 'number'
+        ? raw.bookings_new
+        : typeof raw.bookings?.new_enquiries === 'number'
+          ? raw.bookings.new_enquiries
+          : 0,
+    contacts_new: typeof raw.contacts_new === 'number' ? raw.contacts_new : 0,
+    recent_pages: recentPages,
+    recent_bookings: recentBookings,
+    recent_contacts: recentContacts,
+    health: raw.health,
+  };
+}
+
 export function DashboardHome({
   user,
   onNavigate,
@@ -37,7 +86,7 @@ export function DashboardHome({
     setError('');
     try {
       const res = await fetchCmsDashboard();
-      setData(res);
+      setData(normalizeDashboardData(res as DashboardApiResponse));
     } catch (err) {
       if (!onAuthFailure(err)) {
         setError(err instanceof Error ? err.message : 'Unable to load dashboard summary.');
