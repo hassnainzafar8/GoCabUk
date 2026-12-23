@@ -35,6 +35,7 @@ $expectStagingDb = '';
 $expectProdDb = '';
 $mode = 'check-only';
 $apply = false;
+$allowOverwriteProdCms = false;
 $rebuildSitemap = false;
 $prodHttpdocs = '/var/www/vhosts/gocabuk.co.uk/httpdocs';
 
@@ -53,10 +54,12 @@ foreach ($args as $arg) {
         $prodHttpdocs = rtrim(trim(substr($arg, 16)), '/');
     } elseif ($arg === '--apply') {
         $apply = true;
+    } elseif ($arg === '--allow-overwrite-prod-cms') {
+        $allowOverwriteProdCms = true;
     } elseif ($arg === '--rebuild-sitemap') {
         $rebuildSitemap = true;
     } elseif ($arg === '--help') {
-        fwrite(STDOUT, "Usage: php promote_cms_to_production.php [--mode=check-only|promote] [--apply] [--rebuild-sitemap] --expect-staging-db=DB --expect-prod-db=DB\n");
+        fwrite(STDOUT, "Usage: php promote_cms_to_production.php [--mode=check-only|promote] [--apply] [--allow-overwrite-prod-cms] [--rebuild-sitemap] --expect-staging-db=DB --expect-prod-db=DB\n");
         exit(0);
     } else {
         fwrite(STDERR, "Error: Unknown argument: {$arg}\n");
@@ -369,6 +372,7 @@ foreach ($stagingMigrations as $ver => $sum) {
 
 // 2. Compare every allow-listed table's columns & types strictly
 $tableColumns = [];
+$existingProdCmsCounts = [];
 foreach (ALLOWED_CMS_TABLES as $table) {
     $stCols = fetchTableColumns($stagingPdo, $activeStagingDb, $table);
     $prCols = fetchTableColumns($prodPdo, $activeProdDb, $table);
@@ -396,11 +400,12 @@ foreach (ALLOWED_CMS_TABLES as $table) {
     $tableColumns[$table] = array_keys($stCols);
     $stCount = countRows($stagingPdo, $table);
     $prCount = countRows($prodPdo, $table);
+    $existingProdCmsCounts[$table] = $prCount;
     fwrite(STDOUT, sprintf("  [TABLE] %-22s staging=%-5d prod=%-5d cols=%d\n", $table, $stCount, $prCount, count($stCols)));
 }
 
 // Report operational table counts read-only (never modified by this script)
-foreach (['bookings', 'contact_enquiries', 'customers', 'users'] as $opTable) {
+foreach (['bookings', 'contact_enquiries', 'customers', 'users', 'user_roles'] as $opTable) {
     $prCols = fetchTableColumns($prodPdo, $activeProdDb, $opTable);
     if ($prCols !== []) {
         fwrite(STDOUT, sprintf("  [PROTECTED - READ ONLY] %-20s prod_rows=%d\n", $opTable, countRows($prodPdo, $opTable)));
@@ -419,9 +424,31 @@ if ($schemaErrors !== []) {
 }
 fwrite(STDOUT, "[OK] Schema compatibility verified across all " . count(ALLOWED_CMS_TABLES) . " allow-listed CMS tables.\n");
 
+$nonEmptyProdTables = array_filter(
+    $existingProdCmsCounts ?? [],
+    static fn (int $cnt): bool => $cnt > 0
+);
+$totalExistingProdCmsRows = array_sum($existingProdCmsCounts ?? []);
+if ($nonEmptyProdTables !== []) {
+    fwrite(STDOUT, "[NOTICE] CMS promotion REPLACES all rows in the 10 allow-listed CMS tables (not a merge).\n");
+    fwrite(STDOUT, "[NOTICE] Existing production CMS rows detected ({$totalExistingProdCmsRows} total across " . count($nonEmptyProdTables) . " table(s)):\n");
+    foreach ($nonEmptyProdTables as $tbl => $cnt) {
+        fwrite(STDOUT, sprintf("  - %s: %d row(s)\n", $tbl, $cnt));
+    }
+}
+
 if ($mode === 'check-only') {
+    if ($nonEmptyProdTables !== []) {
+        fwrite(STDOUT, "[NOTICE] Running --mode=promote --apply requires explicit --allow-overwrite-prod-cms confirmation.\n");
+    }
     fwrite(STDOUT, "Check-only complete. Zero changes written to production.\n");
     exit(0);
+}
+
+if ($nonEmptyProdTables !== [] && !$allowOverwriteProdCms) {
+    fwrite(STDERR, "Refusing to promote CMS data: production already contains {$totalExistingProdCmsRows} row(s) across " . count($nonEmptyProdTables) . " allow-listed CMS table(s).\n");
+    fwrite(STDERR, "Re-run with explicit --allow-overwrite-prod-cms (or enable allow_overwrite_prod_cms_data in GitHub Actions) only if you intend to REPLACE those rows.\n");
+    exit(1);
 }
 
 // 3. Read valid production user IDs so missing staging *_by references map cleanly to NULL

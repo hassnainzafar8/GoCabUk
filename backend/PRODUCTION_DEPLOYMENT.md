@@ -2,6 +2,8 @@
 
 This guide covers the **separate, approval-gated** production deployment workflow (`.github/workflows/deploy-production.yml`). The existing staging workflow (`.github/workflows/deploy-staging.yml`) remains completely untouched.
 
+> **PHP Runtime Requirement:** Both GitHub Actions CI and the remote Plesk production server must run **PHP 8.4** (`/opt/plesk/php/8.4/bin/php`). Every remote workflow step strictly verifies the PHP binary path and `8.4` major.minor version and aborts safely (no fallback to another PHP version) if PHP 8.4 is missing or mismatched.
+
 ---
 
 ## 1. One-Time GitHub Setup
@@ -26,7 +28,7 @@ This guide covers the **separate, approval-gated** production deployment workflo
 | `STAGING_DUMP_DB_USER` | Optional* | Read-only MySQL user for exporting staging CMS tables |
 | `STAGING_DUMP_DB_PASS` | Optional* | Password for `STAGING_DUMP_DB_USER` |
 
-*\*If omitted, the remote backup and promotion scripts read credentials locally from `/var/www/vhosts/gocabuk.co.uk/private/config.php` and `/var/www/vhosts/gocabuk.co.uk/staging-private/config.php` without printing, copying, or exposing them.*
+*\*If omitted, remote backup and inspection steps read credentials locally from `/var/www/vhosts/gocabuk.co.uk/private/config.php` and `/var/www/vhosts/gocabuk.co.uk/staging-private/config.php` without printing, copying, or exposing them.*
 
 ---
 
@@ -46,31 +48,43 @@ The deployment workflow **never overwrites or deletes** `/var/www/vhosts/gocabuk
 
 ---
 
-## 3. Running a Production Deployment
+## 3. Exactly What Dry-Run vs. Live Deployment Modifies
 
-Go to **GitHub → Actions → Deploy to Production (Manual Approval Required) → Run workflow**:
+### Dry-Run (`dry_run: true`, default `create_backup_during_dry_run: false`)
+- **Zero writes on production.** Does NOT create directories, upload scripts, write backups, modify files, clear caches, or write to any database.
+- Performs read-only checks only: verifies paths and config isolation, verifies active DB names, records the read-only SHA-256 checksum of `private/config.php`, checks column/type compatibility across the 10 allow-listed CMS tables, reports row counts (including protected operational tables), and flags if existing production CMS content would be replaced.
+- Setting `create_backup_during_dry_run: true` explicitly opts in to creating a verified backup directory under `/var/www/vhosts/gocabuk.co.uk/private/backups/deploy-<UTC-TIMESTAMP>/` while still making zero live file or DB changes.
 
-1. **Always run a dry run first**:
-   - Branch: `main`
-   - `confirm_text`: `DEPLOY PRODUCTION`
-   - `promotion_mode`: `code_only`, `code_plus_schema`, or `code_plus_schema_and_cms_data`
-   - `dry_run`: **`true`**
-   - Review the backup path and schema compatibility output in the workflow log.
-2. **Approve the real release** once dry-run checks pass:
-   - Re-run with the same mode and `dry_run`: **`false`**.
-   - Click **Review deployments** → approve **`production`**.
+### Live Deployment (`dry_run: false`)
+All live runs **first create and verify** a timestamped backup (`tar -tzf`, `gzip -t`, SQL `CREATE TABLE` + `Dump completed` markers, and `sha256sum -c checksums.sha256`) before any write occurs:
 
-### What `code_plus_schema_and_cms_data` promotes vs. protects
-- **Promoted (with automatic `staging.gocabuk.co.uk` → `gocabuk.co.uk` URL rewriting):**
-  `media_items`, `cms_pages`, `cms_page_revisions`, `cms_seo_meta`, `cms_patterns`, `cms_redirects`, `cms_media_usage`, `navigation_menus`, `site_settings`, `vehicle_categories`.
-- **Always excluded & protected on production:**
-  `bookings`, `booking_quotes`, `contact_enquiries`, `customers`, `drivers`, `journeys`, `driver_payouts`, `receipts`, `users`, `user_roles`, `user_sessions`, `password_resets`, `rate_limits`, `cms_page_preview_tokens`, `audit_logs`, `backup_logs`.
+- **`code_only`**:
+  - Deploys CLI scripts/migrations to `/var/www/vhosts/gocabuk.co.uk/prod-scripts/` (outside `httpdocs/` and `private/`).
+  - Syncs compiled frontend, `index.php`, `.htaccess`, crawlable `robots.txt`, and `api/` to `/var/www/vhosts/gocabuk.co.uk/httpdocs/` (preserving `/uploads/`, `/.well-known/`, and `/sitemap.xml`).
+  - Clears `/var/www/vhosts/gocabuk.co.uk/private/cache/`.
+  - Makes **zero database changes**.
+- **`code_plus_schema`**:
+  - Everything in `code_only`, plus runs `migrate.php --apply` (schema DDL only — **does NOT seed roles/permissions** unless `apply_roles_seed: true` is explicitly checked).
+  - Existing production staff accounts (`users`, `user_roles`) and permissions remain untouched by default.
+- **`code_plus_schema_and_cms_data`**:
+  - Everything in `code_plus_schema`, plus **REPLACES ALL ROWS** (delete and re-insert, **not** a merge) in these **10 allow-listed CMS tables**:
+    `media_items`, `cms_pages`, `cms_page_revisions`, `cms_seo_meta`, `cms_patterns`, `cms_redirects`, `cms_media_usage`, `navigation_menus`, `site_settings`, `vehicle_categories`.
+  - Automatically rewrites `staging.gocabuk.co.uk` URLs → `gocabuk.co.uk` and maps unknown staging `*_by` user IDs to `NULL`.
+  - **Refuses to run** if production already has any rows in those 10 tables unless `allow_overwrite_prod_cms_data: true` is explicitly enabled.
+  - Additively copies missing files from staging `uploads/` (`--ignore-existing`, never deletes production media).
+  - **Always excluded & protected on production:** `bookings`, `booking_quotes`, `contact_enquiries`, `customers`, `drivers`, `journeys`, `driver_payouts`, `receipts`, `users`, `user_roles`, `user_sessions`, `password_resets`, `rate_limits`, `cms_page_preview_tokens`, `audit_logs`, `backup_logs`.
+
+### Optional Explicit Flags (all default `false`)
+- `create_backup_during_dry_run` — opt-in backup creation during dry-run.
+- `apply_roles_seed` — opt-in execution of `002_cms_roles_permissions.sql` (adds CMS roles/permissions only; review before enabling if production roles are customized).
+- `allow_overwrite_prod_cms_data` — opt-in confirmation required to replace existing rows in the 10 allow-listed CMS tables.
+- `rebuild_sitemap` — atomically rebuilds `/var/www/vhosts/gocabuk.co.uk/httpdocs/sitemap.xml` for `https://gocabuk.co.uk`.
 
 ---
 
 ## 4. Rollback Procedure
 
-Every run creates a timestamped backup directory printed in the workflow summary:
+Every live run outputs its verified backup directory:
 `/var/www/vhosts/gocabuk.co.uk/private/backups/deploy-<UTC-TIMESTAMP>/`
 
 To roll back over SSH:
@@ -79,23 +93,36 @@ To roll back over SSH:
 BACKUP_DIR="/var/www/vhosts/gocabuk.co.uk/private/backups/deploy-<UTC-TIMESTAMP>"
 cd "${BACKUP_DIR}"
 sha256sum -c checksums.sha256
+tar -tzf httpdocs-files.tar.gz >/dev/null
+gzip -t prod-db.sql.gz
 
-# 1. Restore webroot files (preserves uploads/, .well-known/, and private/config.php)
+# 1. Record current private/config.php checksum (must remain unchanged)
+BEFORE_CFG_SHA=$(sha256sum /var/www/vhosts/gocabuk.co.uk/private/config.php | awk '{print $1}')
+
+# 2. Extract and verify webroot archive, then restore (preserving uploads/ and .well-known/)
 TMP_RESTORE=$(mktemp -d)
 tar -xzf httpdocs-files.tar.gz -C "${TMP_RESTORE}"
-rsync -a --delete --exclude='/uploads/' --exclude='/.well-known/' \
+test -f "${TMP_RESTORE}/index.php" && test -d "${TMP_RESTORE}/api/v1"
+rsync -a --delete \
+  --exclude='/uploads/' \
+  --exclude='/.well-known/' \
+  --filter='P /uploads/' \
+  --filter='P /.well-known/' \
   "${TMP_RESTORE}/" /var/www/vhosts/gocabuk.co.uk/httpdocs/
 rm -rf "${TMP_RESTORE}"
 
-# 2. Restore production database (only if migrations or CMS data promotion ran)
+# 3. Restore production database (ONLY if migrations or CMS data replacement ran)
 # Create a chmod 600 temporary MySQL options file with your production DB credentials, then:
-# gunzip -c prod-db.sql.gz | mysql --defaults-extra-file=/path/to/tmp.cnf <PROD_DB_NAME>
+# gunzip -c prod-db.sql.gz | mysql --defaults-extra-file=/path/to/tmp.cnf <PROD_EXPECTED_DB_NAME>
 # rm -f /path/to/tmp.cnf
 
-# 3. Clear CMS cache
+# 4. Verify private/config.php was untouched & clear CMS cache
+AFTER_CFG_SHA=$(sha256sum /var/www/vhosts/gocabuk.co.uk/private/config.php | awk '{print $1}')
+test "${BEFORE_CFG_SHA}" = "${AFTER_CFG_SHA}"
 find /var/www/vhosts/gocabuk.co.uk/private/cache -type f -delete 2>/dev/null || true
 
-# 4. Verify live health
+# 5. Re-verify live production endpoints
 curl -i https://gocabuk.co.uk/api/v1/health
 curl -i https://gocabuk.co.uk/robots.txt
+curl -s -o /dev/null -w "%{http_code}\n" https://gocabuk.co.uk/api/v1/auth/me
 ```
