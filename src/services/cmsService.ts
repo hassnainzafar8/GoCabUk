@@ -125,6 +125,8 @@ export async function fetchCmsPages(filters: PageListFilters = {}): Promise<{
   total: number;
   page: number;
   per_page: number;
+  db_count?: number;
+  manifest_unimported_count?: number;
 }> {
   const params = new URLSearchParams();
   if (filters.search) params.set('search', filters.search);
@@ -134,6 +136,11 @@ export async function fetchCmsPages(filters: PageListFilters = {}): Promise<{
   if (filters.per_page) params.set('per_page', String(filters.per_page));
   const qs = params.toString();
   return cmsRequest(`/admin/cms/pages${qs ? `?${qs}` : ''}`);
+}
+
+export async function fetchStaticManifestPage(path: string): Promise<{ page: CmsPageDetail }> {
+  const params = new URLSearchParams({ path });
+  return cmsRequest(`/admin/cms/static-page?${params.toString()}`);
 }
 
 export async function fetchCmsPage(id: number): Promise<{ page: CmsPageDetail }> {
@@ -209,6 +216,46 @@ export async function importStaticContent(
   return cmsRequest(`/admin/cms/pages/${id}/import-static-content`, {
     method: 'POST',
     body: { overwrite_draft },
+  });
+}
+
+export async function importStaticPageDraft(
+  path: string,
+  overwrite_draft = false
+): Promise<{
+  page: CmsPageDetail;
+  created_record?: boolean;
+  extracted: {
+    h1: string;
+    block_count: number;
+    image_count: number;
+    faq_count: number;
+  };
+}> {
+  return cmsRequest('/admin/cms/static-page/import-draft', {
+    method: 'POST',
+    body: { path, overwrite_draft },
+  });
+}
+
+export async function saveStaticPageDraft(input: {
+  path: string;
+  title?: string;
+  h1?: string;
+  excerpt?: string;
+  featured_media_id?: number | null;
+  blocks_json?: CmsBlock[];
+  seo?: Partial<CmsSeoMeta>;
+  change_note?: string;
+}): Promise<{
+  id: number;
+  lock_version: number;
+  draft_saved: boolean;
+  page: CmsPageDetail;
+}> {
+  return cmsRequest('/admin/cms/static-page/save-draft', {
+    method: 'POST',
+    body: input,
   });
 }
 

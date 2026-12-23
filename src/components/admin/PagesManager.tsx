@@ -29,9 +29,12 @@ import {
   fetchCmsPage,
   fetchCmsPages,
   fetchPatterns,
+  fetchStaticManifestPage,
   importStaticContent,
+  importStaticPageDraft,
   publishCmsPage,
   restoreCmsPage,
+  saveStaticPageDraft,
   switchCmsPageMode,
   trashCmsPage,
   unpublishCmsPage,
@@ -125,6 +128,10 @@ export function PagesManager({
   // List view state
   const [pages, setPages] = useState<CmsPageSummary[]>([]);
   const [total, setTotal] = useState(0);
+  const [dbCount, setDbCount] = useState(0);
+  const [manifestUnimportedCount, setManifestUnimportedCount] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(50);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<CmsPageStatus | 'all'>('all');
@@ -237,10 +244,13 @@ export function PagesManager({
         search: search || undefined,
         status: statusFilter,
         render_mode: modeFilter,
-        per_page: 100,
+        page: currentPage,
+        per_page: perPage,
       });
-      setPages(res.pages);
-      setTotal(res.total);
+      setPages(Array.isArray(res.pages) ? res.pages : []);
+      setTotal(res.total ?? 0);
+      setDbCount(res.db_count ?? 0);
+      setManifestUnimportedCount(res.manifest_unimported_count ?? 0);
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Unable to load pages.');
@@ -248,7 +258,7 @@ export function PagesManager({
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter, modeFilter, onAuthFailure, onNotify]);
+  }, [search, statusFilter, modeFilter, currentPage, perPage, onAuthFailure, onNotify]);
 
   useEffect(() => {
     void loadList();
@@ -278,11 +288,15 @@ export function PagesManager({
     setSeoDraft({ ...EMPTY_SEO, ...p.seo });
   };
 
-  const openEditor = async (id: number) => {
+  const openEditor = async (pageRef: { id: number; path: string; is_manifest_only?: boolean }) => {
     setLoading(true);
     try {
+      const pagePromise =
+        pageRef.id > 0 && !pageRef.is_manifest_only
+          ? fetchCmsPage(pageRef.id)
+          : fetchStaticManifestPage(pageRef.path);
       const [pageRes, patRes] = await Promise.all([
-        fetchCmsPage(id),
+        pagePromise,
         fetchPatterns().catch(() => ({ patterns: [] })),
       ]);
       const p = pageRes.page;
@@ -334,7 +348,7 @@ export function PagesManager({
       setNewSlugEdited(false);
       onNotify('success', 'New draft page created.');
       await loadList();
-      await openEditor(res.id);
+      await openEditor({ id: res.id, path: res.path });
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Could not create page.');
@@ -348,7 +362,10 @@ export function PagesManager({
     if (!activePage || !canManage) return;
     setImportingContent(true);
     try {
-      const res = await importStaticContent(activePage.id, overwriteDraft);
+      const isManifestOnly = activePage.id === 0 || Boolean(activePage.is_manifest_only);
+      const res = isManifestOnly
+        ? await importStaticPageDraft(activePage.path, overwriteDraft)
+        : await importStaticContent(activePage.id, overwriteDraft);
       applyPageToEditor(res.page);
       setConfirmReloadStatic(false);
       setEditorTab('content');
@@ -367,25 +384,49 @@ export function PagesManager({
     }
   };
 
-  const handleSave = async (asDraft: boolean): Promise<boolean> => {
-    if (!activePage) return false;
+  const handleSave = async (asDraft: boolean): Promise<CmsPageDetail | null> => {
+    if (!activePage) return null;
     const normalizedSlug = slugify(slugDraft);
     if (!activePage.is_locked_system_route && normalizedSlug !== activePage.slug) {
       if (!normalizedSlug) {
         onNotify('error', 'URL slug cannot be empty.');
-        return false;
+        return null;
       }
       if (slugCheck && !slugCheck.checking && !slugCheck.available) {
         onNotify('error', 'URL slug is already used by another page.');
-        return false;
+        return null;
       }
     }
 
     setSaving(true);
     try {
+      const isManifestOnly = activePage.id === 0 || Boolean(activePage.is_manifest_only);
       const hasContentBlocksToSave =
         activePage.render_mode === 'cms_blocks' || blocksDraft.length > 0;
       let latestPage: CmsPageDetail | undefined;
+
+      if (isManifestOnly) {
+        const res = await saveStaticPageDraft({
+          path: activePage.path,
+          ...(canManage
+            ? {
+                title: titleDraft,
+                h1: h1Draft,
+                excerpt: excerptDraft,
+                featured_media_id: featuredMediaIdDraft,
+                ...(blocksDraft.length > 0 ? { blocks_json: blocksDraft } : {}),
+              }
+            : {}),
+          ...(canEditSeo ? { seo: seoDraft } : {}),
+          change_note: changeNote || undefined,
+        });
+        latestPage = res.page;
+        applyPageToEditor(res.page);
+        setChangeNote('');
+        onNotify('success', 'Draft and SEO settings saved. Your live page remains unchanged.');
+        await loadList();
+        return res.page;
+      }
 
       if (canManage) {
         const res = await updateCmsPage(activePage.id, {
@@ -413,32 +454,31 @@ export function PagesManager({
         }
       }
 
+      let resolvedPage: CmsPageDetail = activePage;
       if (latestPage) {
         applyPageToEditor(latestPage);
+        resolvedPage = latestPage;
       } else {
-        setActivePage((prev) =>
-          prev
-            ? {
-                ...prev,
-                title: titleDraft,
-                h1: h1Draft,
-                excerpt: excerptDraft,
-                featured_media_id: featuredMediaIdDraft,
-                featured_media_url: featuredMediaUrlDraft,
-              }
-            : prev
-        );
+        resolvedPage = {
+          ...activePage,
+          title: titleDraft,
+          h1: h1Draft,
+          excerpt: excerptDraft,
+          featured_media_id: featuredMediaIdDraft,
+          featured_media_url: featuredMediaUrlDraft,
+        };
+        setActivePage(resolvedPage);
       }
 
       setChangeNote('');
       onNotify('success', asDraft ? 'Draft and SEO settings saved.' : 'Changes saved.');
       await loadList();
-      return true;
+      return resolvedPage;
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Save failed.');
       }
-      return false;
+      return null;
     } finally {
       setSaving(false);
     }
@@ -451,10 +491,10 @@ export function PagesManager({
     if (!activePage || !canPublish) return;
     setBusyAction(true);
     try {
-      const saved = await handleSave(false);
-      if (!saved) return;
+      const savedPage = await handleSave(false);
+      if (!savedPage || savedPage.id <= 0) return;
 
-      const res = await publishCmsPage(activePage.id, {
+      const res = await publishCmsPage(savedPage.id, {
         change_note: changeNote || (options.confirm_content_live ? 'Published edited content live' : 'Published via CMS'),
         publish_mode: options.publish_mode ?? 'keep',
         confirm_content_live: options.confirm_content_live ?? false,
@@ -463,7 +503,7 @@ export function PagesManager({
       if (res.page) {
         applyPageToEditor(res.page);
       } else {
-        await openEditor(activePage.id);
+        await openEditor({ id: savedPage.id, path: savedPage.path });
       }
       onNotify(
         'success',
@@ -485,6 +525,14 @@ export function PagesManager({
 
   const handlePreview = async () => {
     if (!activePage) return;
+    if (activePage.id === 0 || activePage.is_manifest_only) {
+      setPreviewUrl(activePage.path);
+      onNotify(
+        'info',
+        'Showing the current live public page. Load existing content or save a draft to generate a private draft preview link.'
+      );
+      return;
+    }
     try {
       const target =
         blocksDraft.length > 0
@@ -506,13 +554,24 @@ export function PagesManager({
     if (!activePage || !confirmModeSwitch) return;
     setBusyAction(true);
     try {
-      const res = await switchCmsPageMode(activePage.id, confirmModeSwitch, true);
+      let targetPageId = activePage.id;
+      let targetPagePath = activePage.path;
+      if (targetPageId === 0 || activePage.is_manifest_only) {
+        const saved = await handleSave(true);
+        if (!saved || saved.id <= 0) {
+          setConfirmModeSwitch(null);
+          return;
+        }
+        targetPageId = saved.id;
+        targetPagePath = saved.path;
+      }
+      const res = await switchCmsPageMode(targetPageId, confirmModeSwitch, true);
       onNotify('success', `Render mode updated to ${MODE_LABELS[confirmModeSwitch]}.`);
       setConfirmModeSwitch(null);
       if (res.page) {
         applyPageToEditor(res.page);
       } else {
-        await openEditor(activePage.id);
+        await openEditor({ id: targetPageId, path: targetPagePath });
       }
       await loadList();
     } catch (err) {
@@ -532,7 +591,7 @@ export function PagesManager({
       onNotify('info', 'Page unpublished. All content and SEO metadata were preserved.');
       if (activePage?.id === pageId) {
         if (res.page) applyPageToEditor(res.page);
-        else await openEditor(pageId);
+        else await openEditor({ id: pageId, path: activePage.path });
       }
       await loadList();
     } catch (err) {
@@ -565,10 +624,13 @@ export function PagesManager({
 
   /* ---------------- Editor View ---------------- */
   if (activePage) {
+    const isManifestOnly = activePage.id === 0 || Boolean(activePage.is_manifest_only);
     const isProtectedStatic = activePage.render_mode !== 'cms_blocks';
     const hasLoadedBlocks = blocksDraft.length > 0;
     const canUnpublishThis =
-      activePage.status === 'published' && (!activePage.is_locked_system_route || isAdminRole);
+      !isManifestOnly &&
+      activePage.status === 'published' &&
+      (!activePage.is_locked_system_route || isAdminRole);
 
     return (
       <div className="space-y-5">
@@ -603,21 +665,23 @@ export function PagesManager({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setRevisionsOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
-            >
-              <History className="h-3.5 w-3.5" />
-              Revisions
-            </button>
+            {!isManifestOnly && (
+              <button
+                type="button"
+                onClick={() => setRevisionsOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
+              >
+                <History className="h-3.5 w-3.5" />
+                Revisions
+              </button>
+            )}
             <button
               type="button"
               onClick={() => void handlePreview()}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
             >
               <Eye className="h-3.5 w-3.5" />
-              Preview
+              {isManifestOnly ? 'View Live' : 'Preview'}
             </button>
             {(canManage || canEditSeo) && (
               <button
@@ -986,7 +1050,7 @@ export function PagesManager({
                       const res = await archiveCmsPage(activePage.id);
                       onNotify('info', 'Page archived.');
                       if (res.page) applyPageToEditor(res.page);
-                      else await openEditor(activePage.id);
+                      else await openEditor({ id: activePage.id, path: activePage.path });
                       await loadList();
                     }}
                     className="inline-flex items-center gap-1 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
@@ -1019,17 +1083,19 @@ export function PagesManager({
           </div>
         )}
 
-        <RevisionDrawer
-          open={revisionsOpen}
-          pageId={activePage.id}
-          currentTitle={titleDraft}
-          currentBlockCount={blocksDraft.length}
-          canRestore={canPublish}
-          onClose={() => setRevisionsOpen(false)}
-          onRestored={() => void openEditor(activePage.id)}
-          onNotify={onNotify}
-          onAuthFailure={onAuthFailure}
-        />
+        {!isManifestOnly && (
+          <RevisionDrawer
+            open={revisionsOpen}
+            pageId={activePage.id}
+            currentTitle={titleDraft}
+            currentBlockCount={blocksDraft.length}
+            canRestore={canPublish}
+            onClose={() => setRevisionsOpen(false)}
+            onRestored={() => void openEditor({ id: activePage.id, path: activePage.path })}
+            onNotify={onNotify}
+            onAuthFailure={onAuthFailure}
+          />
+        )}
 
         <MediaPickerModal
           open={pickerCb !== null}
@@ -1095,13 +1161,23 @@ export function PagesManager({
   }
 
   /* ---------------- List View ---------------- */
+  const totalPagesCount = Math.max(1, Math.ceil(total / perPage));
+  const rangeStart = total === 0 ? 0 : (currentPage - 1) * perPage + 1;
+  const rangeEnd = Math.min(total, currentPage * perPage);
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#10243A]">Pages</h1>
           <p className="mt-1 text-sm text-[#506072]">
-            {total} total page{total === 1 ? '' : 's'}. Existing 45 public pages remain protected until you choose SEO Overlay or create new block pages.
+            {total} total page{total === 1 ? '' : 's'}
+            {manifestUnimportedCount > 0
+              ? ` · ${manifestUnimportedCount} live static page${manifestUnimportedCount === 1 ? '' : 's'} ready to import into drafts`
+              : dbCount > 0
+                ? ` · All ${dbCount} database record${dbCount === 1 ? '' : 's'} synced`
+                : ''}
+            . Existing public pages remain protected until you explicitly publish edited content.
           </p>
         </div>
         {canManage && (
@@ -1123,14 +1199,20 @@ export function PagesManager({
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             placeholder="Search by title, slug, or path…"
             className="w-full rounded-md border border-[#DCE3EA] py-1.5 pl-9 pr-3 text-sm focus:border-[#16A58A] focus:outline-none"
           />
         </div>
         <select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as CmsPageStatus | 'all')}
+          onChange={(e) => {
+            setStatusFilter(e.target.value as CmsPageStatus | 'all');
+            setCurrentPage(1);
+          }}
           className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1.5 text-sm"
           aria-label="Filter by status"
         >
@@ -1144,7 +1226,10 @@ export function PagesManager({
         </select>
         <select
           value={modeFilter}
-          onChange={(e) => setModeFilter(e.target.value as CmsRenderMode | 'all')}
+          onChange={(e) => {
+            setModeFilter(e.target.value as CmsRenderMode | 'all');
+            setCurrentPage(1);
+          }}
           className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1.5 text-sm"
           aria-label="Filter by render mode"
         >
@@ -1190,12 +1275,14 @@ export function PagesManager({
                 </td>
               </tr>
             ) : (
-              pages.map((p) => (
-                <tr key={p.id} className="hover:bg-[#FAFBFD]">
+              pages.map((p) => {
+                const isRowManifestOnly = p.id === 0 || Boolean(p.is_manifest_only);
+                return (
+                <tr key={`${p.id || 'm'}:${p.path}`} className="hover:bg-[#FAFBFD]">
                   <td className="px-4 py-3">
                     <button
                       type="button"
-                      onClick={() => void openEditor(p.id)}
+                      onClick={() => void openEditor({ id: p.id, path: p.path, is_manifest_only: isRowManifestOnly })}
                       className="text-left font-semibold text-[#10243A] hover:text-[#0F7E69]"
                     >
                       {p.title}
@@ -1214,6 +1301,9 @@ export function PagesManager({
                     {p.has_draft && (
                       <p className="mt-1 text-[10px] font-semibold text-[#854D0E]">Draft edits</p>
                     )}
+                    {isRowManifestOnly && (
+                      <p className="mt-1 text-[10px] font-medium text-[#506072]">Static · Ready to import</p>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-xs text-[#344252]">
                     {MODE_LABELS[p.render_mode]}
@@ -1225,12 +1315,12 @@ export function PagesManager({
                     <div className="inline-flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => void openEditor(p.id)}
+                        onClick={() => void openEditor({ id: p.id, path: p.path, is_manifest_only: isRowManifestOnly })}
                         className="rounded border border-[#DCE3EA] px-2.5 py-1 text-xs font-semibold text-[#10243A] hover:bg-[#F3F6F8]"
                       >
                         Edit
                       </button>
-                      {canPublish && p.status === 'published' && (!p.is_locked_system_route || isAdminRole) && (
+                      {!isRowManifestOnly && canPublish && p.status === 'published' && (!p.is_locked_system_route || isAdminRole) && (
                         <button
                           type="button"
                           onClick={() => void handleUnpublish(p.id)}
@@ -1240,7 +1330,7 @@ export function PagesManager({
                           Unpublish
                         </button>
                       )}
-                      {canManage && !p.is_locked_system_route && (
+                      {!isRowManifestOnly && canManage && !p.is_locked_system_route && (
                         <button
                           type="button"
                           onClick={async () => {
@@ -1261,7 +1351,7 @@ export function PagesManager({
                           <Copy className="h-3.5 w-3.5" />
                         </button>
                       )}
-                      {p.status === 'trashed' && canPublish && (
+                      {!isRowManifestOnly && p.status === 'trashed' && canPublish && (
                         <button
                           type="button"
                           onClick={async () => {
@@ -1278,11 +1368,56 @@ export function PagesManager({
                     </div>
                   </td>
                 </tr>
-              ))
+                );
+              })
             )}
           </tbody>
         </table>
       </div>
+
+      {/* Pagination */}
+      {total > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE3EA] bg-white px-4 py-2.5 text-xs text-[#506072]">
+          <span>
+            Showing <strong className="text-[#10243A]">{rangeStart}–{rangeEnd}</strong> of{' '}
+            <strong className="text-[#10243A]">{total}</strong> page{total === 1 ? '' : 's'}
+          </span>
+          <div className="flex items-center gap-2">
+            <select
+              value={perPage}
+              onChange={(e) => {
+                setPerPage(Number(e.target.value));
+                setCurrentPage(1);
+              }}
+              aria-label="Pages per screen"
+              className="rounded border border-[#DCE3EA] bg-white px-2 py-1 text-xs text-[#344252]"
+            >
+              <option value={25}>25 / page</option>
+              <option value={50}>50 / page</option>
+              <option value={100}>100 / page</option>
+            </select>
+            <button
+              type="button"
+              disabled={currentPage <= 1 || loading}
+              onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+              className="rounded border border-[#DCE3EA] px-2.5 py-1 font-medium text-[#10243A] hover:bg-[#F3F6F8] disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <span className="px-1 font-medium text-[#10243A]">
+              Page {currentPage} of {totalPagesCount}
+            </span>
+            <button
+              type="button"
+              disabled={currentPage >= totalPagesCount || loading}
+              onClick={() => setCurrentPage((prev) => Math.min(totalPagesCount, prev + 1))}
+              className="rounded border border-[#DCE3EA] px-2.5 py-1 font-medium text-[#10243A] hover:bg-[#F3F6F8] disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Create New Page Modal */}
       {createOpen && (

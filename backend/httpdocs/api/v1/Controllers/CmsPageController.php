@@ -14,6 +14,7 @@ use GoCab\Core\PreviewTokenManager;
 use GoCab\Core\Response;
 use GoCab\Core\SitemapGenerator;
 use GoCab\Core\StaticContentExtractor;
+use GoCab\Core\StaticPageManifest;
 use PDO;
 
 /**
@@ -206,8 +207,14 @@ final class CmsPageController
         $params = [];
 
         if ($q !== '') {
-            $where[] = '(p.title LIKE :q OR p.slug LIKE :q OR p.path LIKE :q OR p.h1 LIKE :q OR s.seo_title LIKE :q)';
-            $params['q'] = '%' . $q . '%';
+            // Use unique placeholders for native PDO prepared statements (EMULATE_PREPARES = false)
+            $like = '%' . $q . '%';
+            $where[] = '(p.title LIKE :q1 OR p.slug LIKE :q2 OR p.path LIKE :q3 OR p.h1 LIKE :q4 OR s.seo_title LIKE :q5)';
+            $params['q1'] = $like;
+            $params['q2'] = $like;
+            $params['q3'] = $like;
+            $params['q4'] = $like;
+            $params['q5'] = $like;
         }
         if ($status !== '' && in_array($status, self::ALLOWED_STATUSES, true)) {
             $where[] = 'p.status = :status';
@@ -224,45 +231,130 @@ final class CmsPageController
 
         $whereSql = $where !== [] ? 'WHERE ' . implode(' AND ', $where) : '';
 
-        $countStmt = $this->pdo->prepare(
-            "SELECT COUNT(*) FROM cms_pages p LEFT JOIN cms_seo_meta s ON s.page_id = p.id {$whereSql}"
-        );
-        $countStmt->execute($params);
-        $total = (int) $countStmt->fetchColumn();
-
-        $sql = "SELECT p.id, p.parent_id, p.slug, p.path, p.page_type, p.title, p.h1, p.excerpt, p.template,
-                       p.render_mode, p.content_coverage, p.content_verified_at,
-                       p.status, p.publish_at, p.deleted_at, p.is_locked_system_route, p.is_homepage,
-                       p.lock_version, (p.draft_blocks_json IS NOT NULL) AS has_unpublished_draft,
-                       p.created_at, p.updated_at, p.published_at, u.name AS updated_by_name,
-                       s.seo_title, s.meta_description, s.robots_index, s.sitemap_include, s.focus_keyphrase
-                FROM cms_pages p
-                LEFT JOIN cms_seo_meta s ON s.page_id = p.id
-                LEFT JOIN users u ON u.id = p.updated_by
-                {$whereSql}
-                ORDER BY p.is_homepage DESC, p.path ASC
-                LIMIT :limit OFFSET :offset";
-        $stmt = $this->pdo->prepare($sql);
-        foreach ($params as $k => $v) {
-            $stmt->bindValue(':' . $k, $v);
+        // Load all existing DB canonical paths so manifest-backed rows never duplicate DB records
+        $existingPathsRaw = $this->pdo->query('SELECT path FROM cms_pages')->fetchAll(PDO::FETCH_COLUMN);
+        $existingPathsExact = [];
+        $existingPathsNorm = [];
+        $dbTotalCount = 0;
+        foreach ($existingPathsRaw ?: [] as $ep) {
+            $epStr = (string) $ep;
+            $existingPathsExact[$epStr] = true;
+            $existingPathsNorm[$epStr === '/' ? '/' : rtrim($epStr, '/')] = true;
+            $dbTotalCount++;
         }
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
 
-        $rows = array_map(static function (array $row): array {
+        $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
+        $manifestUnimported = [];
+        $manifestUnimportedTotal = 0;
+        $qLower = $q !== '' ? mb_strtolower($q, 'UTF-8') : '';
+
+        foreach (StaticPageManifest::loadPages() as $entry) {
+            $entryPath = (string) ($entry['path'] ?? '');
+            $entryNorm = $entryPath === '/' ? '/' : rtrim($entryPath, '/');
+            if ($entryPath === '' || isset($existingPathsExact[$entryPath]) || isset($existingPathsNorm[$entryNorm])) {
+                continue;
+            }
+            $manifestUnimportedTotal++;
+
+            $row = StaticPageManifest::toSummaryRow($entry, $httpdocsDir);
+            if ($status !== '' && in_array($status, self::ALLOWED_STATUSES, true) && $row['status'] !== $status) {
+                continue;
+            }
+            if ($renderMode !== '' && in_array($renderMode, self::ALLOWED_RENDER_MODES, true) && $row['render_mode'] !== $renderMode) {
+                continue;
+            }
+            if ($pageType !== '' && in_array($pageType, self::ALLOWED_PAGE_TYPES, true) && $row['page_type'] !== $pageType) {
+                continue;
+            }
+            if ($qLower !== '') {
+                $haystack = mb_strtolower(
+                    implode(' ', [
+                        (string) $row['title'],
+                        (string) $row['slug'],
+                        (string) $row['path'],
+                        (string) $row['h1'],
+                        (string) ($row['seo_title'] ?? ''),
+                    ]),
+                    'UTF-8'
+                );
+                if (!str_contains($haystack, $qLower)) {
+                    continue;
+                }
+            }
+            $manifestUnimported[] = $row;
+        }
+
+        $formatDbRow = static function (array $row): array {
             $hasDraft = (bool) ($row['has_unpublished_draft'] ?? false);
             $row['id'] = (int) $row['id'];
             $row['parent_id'] = $row['parent_id'] !== null ? (int) $row['parent_id'] : null;
             $row['excerpt'] = $row['excerpt'] !== null ? (string) $row['excerpt'] : '';
             $row['is_locked_system_route'] = (bool) $row['is_locked_system_route'];
             $row['is_homepage'] = (bool) $row['is_homepage'];
+            $row['is_manifest_only'] = false;
             $row['has_draft'] = $hasDraft;
             $row['has_unpublished_draft'] = $hasDraft;
             $row['lock_version'] = (int) $row['lock_version'];
             $row['sitemap_include'] = $row['sitemap_include'] !== null ? (bool) $row['sitemap_include'] : true;
             return $row;
-        }, $stmt->fetchAll());
+        };
+
+        $selectCols = "p.id, p.parent_id, p.slug, p.path, p.page_type, p.title, p.h1, p.excerpt, p.template,
+                       p.render_mode, p.content_coverage, p.content_verified_at,
+                       p.status, p.publish_at, p.deleted_at, p.is_locked_system_route, p.is_homepage,
+                       p.lock_version, (p.draft_blocks_json IS NOT NULL) AS has_unpublished_draft,
+                       p.created_at, p.updated_at, p.published_at, u.name AS updated_by_name,
+                       s.seo_title, s.meta_description, s.robots_index, s.sitemap_include, s.focus_keyphrase";
+
+        if ($manifestUnimported === []) {
+            // Fast pure-SQL pagination once all matching manifest pages are already in DB or filtered out
+            $countStmt = $this->pdo->prepare(
+                "SELECT COUNT(*) FROM cms_pages p LEFT JOIN cms_seo_meta s ON s.page_id = p.id {$whereSql}"
+            );
+            $countStmt->execute($params);
+            $total = (int) $countStmt->fetchColumn();
+
+            $sql = "SELECT {$selectCols}
+                    FROM cms_pages p
+                    LEFT JOIN cms_seo_meta s ON s.page_id = p.id
+                    LEFT JOIN users u ON u.id = p.updated_by
+                    {$whereSql}
+                    ORDER BY p.is_homepage DESC, p.path ASC
+                    LIMIT :limit OFFSET :offset";
+            $stmt = $this->pdo->prepare($sql);
+            foreach ($params as $k => $v) {
+                $stmt->bindValue(':' . $k, $v);
+            }
+            $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+            $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+            $stmt->execute();
+            $rows = array_map($formatDbRow, $stmt->fetchAll());
+        } else {
+            // Merge matching DB rows with unimported manifest entries, sort, and paginate accurately
+            $sql = "SELECT {$selectCols}
+                    FROM cms_pages p
+                    LEFT JOIN cms_seo_meta s ON s.page_id = p.id
+                    LEFT JOIN users u ON u.id = p.updated_by
+                    {$whereSql}
+                    ORDER BY p.is_homepage DESC, p.path ASC";
+            $stmt = $this->pdo->prepare($sql);
+            foreach ($params as $k => $v) {
+                $stmt->bindValue(':' . $k, $v);
+            }
+            $stmt->execute();
+            $dbRows = array_map($formatDbRow, $stmt->fetchAll());
+
+            $merged = array_merge($dbRows, $manifestUnimported);
+            usort($merged, static function (array $a, array $b): int {
+                $homeCmp = ((int) $b['is_homepage']) <=> ((int) $a['is_homepage']);
+                if ($homeCmp !== 0) {
+                    return $homeCmp;
+                }
+                return strcmp((string) $a['path'], (string) $b['path']);
+            });
+            $total = count($merged);
+            $rows = array_slice($merged, $offset, $limit);
+        }
 
         Response::ok([
             'pages' => $rows,
@@ -271,7 +363,321 @@ final class CmsPageController
             'per_page' => $limit,
             'limit' => $limit,
             'offset' => $offset,
+            'db_count' => $dbTotalCount,
+            'manifest_unimported_count' => $manifestUnimportedTotal,
         ]);
+    }
+
+    /**
+     * Read-only lookup for one of the 45 existing public pages by canonical path.
+     * Returns the persisted DB row if it exists, or a synthetic read-only manifest payload (no DB write).
+     */
+    public function showStaticPage(): never
+    {
+        $this->auth->requirePermission('cms.view');
+        $rawPath = trim((string) ($_GET['path'] ?? ''));
+        $entry = StaticPageManifest::findByPath($rawPath);
+        if ($entry === null) {
+            Response::error('not_found', 'Existing static page not found in manifest.', 404);
+        }
+
+        $canonicalPath = (string) $entry['path'];
+        $existingId = $this->findPageIdByPath($canonicalPath);
+        if ($existingId !== null) {
+            Response::ok(['page' => $this->fetchFullPage($existingId)]);
+        }
+
+        $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
+        $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
+        Response::ok(['page' => StaticPageManifest::toDetailPayload($entry, $httpdocsDir, $domain)]);
+    }
+
+    /**
+     * Safely imports one existing static public page's prerendered HTML into `draft_blocks_json`.
+     * Creates ONLY that single page's `prerender_static` DB row if missing — live HTML stays untouched.
+     */
+    public function importStaticPageDraft(): never
+    {
+        $user = $this->auth->requirePermission('cms.manage');
+        $body = Response::readJsonBody();
+        $rawPath = trim((string) ($body['path'] ?? ''));
+        $overwriteDraft = !empty($body['overwrite_draft']);
+
+        $entry = StaticPageManifest::findByPath($rawPath);
+        if ($entry === null) {
+            Response::error('not_found', 'Existing static page not found in manifest.', 404);
+        }
+
+        $canonicalPath = (string) $entry['path'];
+        $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
+        $extracted = StaticContentExtractor::extractFromRoute($httpdocsDir, $canonicalPath);
+        if ($extracted['blocks'] === []) {
+            Response::error(
+                'extraction_empty',
+                'Could not find editable content inside the prerendered HTML file for this route.',
+                404
+            );
+        }
+
+        $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
+        $blocksJson = json_encode($extracted['blocks'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $nowUtc = gmdate('Y-m-d H:i:s');
+        $createdRecord = false;
+
+        $this->pdo->beginTransaction();
+        try {
+            $existing = $this->findRawPageByPathForUpdate($canonicalPath);
+            if ($existing !== null) {
+                $pageId = (int) $existing['id'];
+                if (!$overwriteDraft && $existing['draft_blocks_json'] !== null && (string) $existing['draft_blocks_json'] !== '[]') {
+                    $this->pdo->rollBack();
+                    Response::error(
+                        'draft_exists',
+                        'This page already has draft content loaded. Confirm reload to replace the draft only.',
+                        409
+                    );
+                }
+                $h1 = $extracted['h1'] !== '' ? $extracted['h1'] : (string) $existing['h1'];
+                $upd = $this->pdo->prepare(
+                    "UPDATE cms_pages
+                     SET draft_blocks_json = :draft_blocks,
+                         draft_updated_at = :now,
+                         draft_updated_by = :uid,
+                         h1 = :h1,
+                         content_coverage = 'full_blocks',
+                         lock_version = lock_version + 1,
+                         last_edited_note = 'Imported existing page content into draft',
+                         updated_by = :uid2
+                     WHERE id = :id"
+                );
+                $upd->execute([
+                    'draft_blocks' => $blocksJson,
+                    'now' => $nowUtc,
+                    'uid' => (int) $user['id'],
+                    'h1' => $h1,
+                    'uid2' => (int) $user['id'],
+                    'id' => $pageId,
+                ]);
+                $title = (string) $existing['title'];
+                $featuredMediaId = $existing['featured_media_id'] !== null ? (int) $existing['featured_media_id'] : null;
+                $liveBlocks = json_decode((string) ($existing['blocks_json'] ?? '[]'), true) ?: [];
+                $this->syncInternalLinksOnly($pageId, BlockSanitizer::extractInternalLinks($extracted['blocks']));
+            } else {
+                $title = BlockSanitizer::sanitizePlainText($entry['title'] ?? $canonicalPath, 191);
+                $h1 = $extracted['h1'] !== ''
+                    ? $extracted['h1']
+                    : BlockSanitizer::sanitizePlainText($entry['h1'] ?? $title, 191);
+                $pageId = $this->insertManifestStaticRecord(
+                    $entry,
+                    $domain,
+                    $title,
+                    $h1,
+                    $blocksJson,
+                    $nowUtc,
+                    (int) $user['id'],
+                    BlockSanitizer::extractInternalLinks($extracted['blocks'])
+                );
+                $createdRecord = true;
+                $featuredMediaId = null;
+                $liveBlocks = [];
+            }
+
+            $this->mediaUsage->syncPage($pageId, false, $featuredMediaId, $liveBlocks, $extracted['blocks']);
+            $this->recordRevision(
+                $pageId,
+                $title,
+                $h1,
+                $extracted['blocks'],
+                $this->fetchSeoRow($pageId),
+                'Imported existing page content into draft',
+                (int) $user['id']
+            );
+
+            $this->pdo->commit();
+            $this->audit->log((int) $user['id'], 'cms.static_content_imported', 'cms_page', (string) $pageId, null, [
+                'path' => $canonicalPath,
+                'created_record' => $createdRecord,
+                'block_count' => count($extracted['blocks']),
+                'image_count' => $extracted['image_count'],
+                'faq_count' => $extracted['faq_count'],
+            ]);
+
+            Response::ok([
+                'page' => $this->fetchFullPage($pageId),
+                'created_record' => $createdRecord,
+                'extracted' => [
+                    'h1' => $h1,
+                    'block_count' => count($extracted['blocks']),
+                    'image_count' => $extracted['image_count'],
+                    'faq_count' => $extracted['faq_count'],
+                ],
+            ]);
+        } catch (\PDOException $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            if ((string) $e->getCode() === '23000') {
+                Response::error('conflict', 'This page was just imported by another session. Reload to edit it.', 409);
+            }
+            $this->config->logError('Static draft import failed', $e);
+            Response::error('server_error', 'Could not import existing page content.', 500);
+        } catch (\Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            $this->config->logError('Static draft import failed', $e);
+            Response::error('server_error', 'Could not import existing page content.', 500);
+        }
+    }
+
+    /**
+     * Saves draft metadata/SEO edits for a manifest-only existing page (creates ONLY that single
+     * `prerender_static` DB record if absent; live public HTML stays untouched until explicit Publish).
+     */
+    public function saveStaticPageDraft(): never
+    {
+        $user = $this->auth->requireAuth();
+        $canManage = in_array('cms.manage', $user['permissions'], true);
+        $canEditSeo = in_array('seo.manage', $user['permissions'], true) || $canManage;
+        if (!$canManage && !$canEditSeo) {
+            Response::error('forbidden', 'You do not have permission to edit pages or SEO metadata.', 403);
+        }
+
+        $body = Response::readJsonBody(524288);
+        $rawPath = trim((string) ($body['path'] ?? ''));
+        $entry = StaticPageManifest::findByPath($rawPath);
+        if ($entry === null) {
+            Response::error('not_found', 'Existing static page not found in manifest.', 404);
+        }
+
+        $canonicalPath = (string) $entry['path'];
+        $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
+        $nowUtc = gmdate('Y-m-d H:i:s');
+
+        $title = array_key_exists('title', $body) && $canManage
+            ? BlockSanitizer::sanitizePlainText($body['title'], 191)
+            : BlockSanitizer::sanitizePlainText($entry['title'] ?? $canonicalPath, 191);
+        if ($title === '') {
+            Response::error('validation_error', 'Page title cannot be empty.', 422, ['title' => 'Required.']);
+        }
+        $h1 = array_key_exists('h1', $body) && $canManage
+            ? BlockSanitizer::sanitizePlainText($body['h1'], 191)
+            : BlockSanitizer::sanitizePlainText($entry['h1'] ?? $title, 191);
+        $excerpt = array_key_exists('excerpt', $body) && $canManage
+            ? BlockSanitizer::sanitizePlainText($body['excerpt'], 1000)
+            : '';
+        $featuredMediaId = (array_key_exists('featured_media_id', $body) && $canManage && is_numeric($body['featured_media_id']) && (int) $body['featured_media_id'] > 0)
+            ? (int) $body['featured_media_id']
+            : null;
+        $changeNote = BlockSanitizer::sanitizePlainText($body['change_note'] ?? 'Draft saved', 255);
+
+        $draftBlocks = null;
+        $draftBlocksJson = null;
+        $internalLinks = [];
+        if ($canManage && array_key_exists('blocks_json', $body) && is_array($body['blocks_json']) && $body['blocks_json'] !== []) {
+            $sanitized = BlockSanitizer::sanitizeBlocks($body['blocks_json']);
+            $draftBlocks = $sanitized['blocks'];
+            $draftBlocksJson = json_encode($draftBlocks, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+            $internalLinks = BlockSanitizer::extractInternalLinks($draftBlocks);
+        }
+
+        $this->pdo->beginTransaction();
+        try {
+            $existing = $this->findRawPageByPathForUpdate($canonicalPath);
+            if ($existing !== null) {
+                $pageId = (int) $existing['id'];
+                if ($canManage) {
+                    $sets = [
+                        'title = :title',
+                        'h1 = :h1',
+                        'excerpt = :excerpt',
+                        'featured_media_id = :featured_media_id',
+                        'lock_version = lock_version + 1',
+                        'last_edited_note = :note',
+                        'updated_by = :uid',
+                    ];
+                    $execParams = [
+                        'title' => $title,
+                        'h1' => $h1 !== '' ? $h1 : $title,
+                        'excerpt' => $excerpt !== '' ? $excerpt : null,
+                        'featured_media_id' => $featuredMediaId,
+                        'note' => $changeNote,
+                        'uid' => (int) $user['id'],
+                        'id' => $pageId,
+                    ];
+                    if ($draftBlocksJson !== null) {
+                        $sets[] = 'draft_blocks_json = :draft_blocks';
+                        $sets[] = 'draft_updated_at = :draft_at';
+                        $sets[] = 'draft_updated_by = :draft_uid';
+                        $execParams['draft_blocks'] = $draftBlocksJson;
+                        $execParams['draft_at'] = $nowUtc;
+                        $execParams['draft_uid'] = (int) $user['id'];
+                    }
+                    $upd = $this->pdo->prepare('UPDATE cms_pages SET ' . implode(', ', $sets) . ' WHERE id = :id');
+                    $upd->execute($execParams);
+                }
+            } else {
+                $pageId = $this->insertManifestStaticRecord(
+                    $entry,
+                    $domain,
+                    $title,
+                    $h1 !== '' ? $h1 : $title,
+                    $draftBlocksJson,
+                    $nowUtc,
+                    (int) $user['id'],
+                    $internalLinks,
+                    $excerpt,
+                    $featuredMediaId
+                );
+            }
+
+            if ($canEditSeo && isset($body['seo']) && is_array($body['seo'])) {
+                $seoPayload = $body['seo'];
+                if ($internalLinks !== []) {
+                    $seoPayload['internal_links'] = $internalLinks;
+                }
+                $this->upsertSeoMeta($pageId, $title, $canonicalPath, $domain, $seoPayload, false);
+            }
+
+            $this->recordRevision(
+                $pageId,
+                $title,
+                $h1 !== '' ? $h1 : $title,
+                $draftBlocks ?? [],
+                $this->fetchSeoRow($pageId),
+                $changeNote !== '' ? $changeNote : 'Draft saved',
+                (int) $user['id']
+            );
+
+            $this->pdo->commit();
+            $this->audit->log((int) $user['id'], 'cms.static_draft_saved', 'cms_page', (string) $pageId, null, [
+                'path' => $canonicalPath,
+                'has_blocks' => $draftBlocks !== null,
+            ]);
+
+            $savedPage = $this->fetchFullPage($pageId);
+            Response::ok([
+                'id' => $pageId,
+                'lock_version' => (int) ($savedPage['lock_version'] ?? 1),
+                'draft_saved' => true,
+                'page' => $savedPage,
+            ]);
+        } catch (\PDOException $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            if ((string) $e->getCode() === '23000') {
+                Response::error('conflict', 'This page was saved by another session. Reload to edit it.', 409);
+            }
+            $this->config->logError('Static draft save failed', $e);
+            Response::error('server_error', 'Could not save draft.', 500);
+        } catch (\Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            $this->config->logError('Static draft save failed', $e);
+            Response::error('server_error', 'Could not save draft.', 500);
+        }
     }
 
     /** @param array<string, string> $params */
@@ -309,7 +715,7 @@ final class CmsPageController
             ? (int) $body['parent_id']
             : null;
         $path = $this->buildCanonicalPath($slug, $parentId, false);
-        if ($this->pathExists($path)) {
+        if ($this->pathExists($path) || StaticPageManifest::hasPathConflict($path)) {
             Response::error('slug_conflict', 'A page with this URL path already exists.', 409, ['slug' => 'URL path already in use.']);
         }
 
@@ -441,7 +847,7 @@ final class CmsPageController
                 $newSlug = $candidateSlug;
             }
             $newPath = $this->buildCanonicalPath($newSlug, $newParentId, false);
-            if ($newPath !== (string) $existing['path'] && $this->pathExists($newPath, $id)) {
+            if ($newPath !== (string) $existing['path'] && ($this->pathExists($newPath, $id) || StaticPageManifest::hasPathConflict($newPath))) {
                 Response::error('slug_conflict', 'Another page already uses that URL path.', 409, ['slug' => 'Path already exists.']);
             }
         }
@@ -1179,7 +1585,7 @@ final class CmsPageController
             Response::ok(['available' => false, 'normalized' => $slug, 'path' => '', 'reason' => 'Reserved or invalid slug.']);
         }
         $path = $this->buildCanonicalPath($slug, $parentId, false);
-        $exists = $this->pathExists($path, $excludeId);
+        $exists = $this->pathExists($path, $excludeId) || StaticPageManifest::hasPathConflict($path);
         $rStmt = $this->pdo->prepare('SELECT target_url FROM cms_redirects WHERE source_path = :p AND is_active = 1 LIMIT 1');
         $rStmt->execute(['p' => $path]);
         $redir = $rStmt->fetchColumn();
@@ -1608,14 +2014,133 @@ final class CmsPageController
 
     private function pathExists(string $path, ?int $excludeId = null): bool
     {
+        $alt = $path === '/' ? '/' : (str_ends_with($path, '/') ? rtrim($path, '/') : $path . '/');
         if ($excludeId !== null) {
-            $stmt = $this->pdo->prepare('SELECT 1 FROM cms_pages WHERE path = :p AND id <> :id LIMIT 1');
-            $stmt->execute(['p' => $path, 'id' => $excludeId]);
+            $stmt = $this->pdo->prepare('SELECT 1 FROM cms_pages WHERE (path = :p1 OR path = :p2) AND id <> :id LIMIT 1');
+            $stmt->execute(['p1' => $path, 'p2' => $alt, 'id' => $excludeId]);
         } else {
-            $stmt = $this->pdo->prepare('SELECT 1 FROM cms_pages WHERE path = :p LIMIT 1');
-            $stmt->execute(['p' => $path]);
+            $stmt = $this->pdo->prepare('SELECT 1 FROM cms_pages WHERE path = :p1 OR path = :p2 LIMIT 1');
+            $stmt->execute(['p1' => $path, 'p2' => $alt]);
         }
         return (bool) $stmt->fetchColumn();
+    }
+
+    private function findPageIdByPath(string $canonicalPath): ?int
+    {
+        $alt = $canonicalPath === '/' ? '/' : (str_ends_with($canonicalPath, '/') ? rtrim($canonicalPath, '/') : $canonicalPath . '/');
+        $stmt = $this->pdo->prepare('SELECT id FROM cms_pages WHERE path = :p1 OR path = :p2 ORDER BY (path = :p3) DESC LIMIT 1');
+        $stmt->execute(['p1' => $canonicalPath, 'p2' => $alt, 'p3' => $canonicalPath]);
+        $val = $stmt->fetchColumn();
+        return $val !== false ? (int) $val : null;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function findRawPageByPathForUpdate(string $canonicalPath): ?array
+    {
+        $alt = $canonicalPath === '/' ? '/' : (str_ends_with($canonicalPath, '/') ? rtrim($canonicalPath, '/') : $canonicalPath . '/');
+        $stmt = $this->pdo->prepare('SELECT * FROM cms_pages WHERE path = :p1 OR path = :p2 ORDER BY (path = :p3) DESC LIMIT 1 FOR UPDATE');
+        $stmt->execute(['p1' => $canonicalPath, 'p2' => $alt, 'p3' => $canonicalPath]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    /**
+     * Inserts a single protected `prerender_static` DB record from the manifest (never bulk-seeds).
+     *
+     * @param array<string, mixed> $entry
+     * @param list<string> $internalLinks
+     */
+    private function insertManifestStaticRecord(
+        array $entry,
+        string $domain,
+        string $title,
+        string $h1,
+        ?string $draftBlocksJson,
+        string $nowUtc,
+        int $userId,
+        array $internalLinks = [],
+        string $excerpt = '',
+        ?int $featuredMediaId = null
+    ): int {
+        $path = (string) $entry['path'];
+        $slug = (string) ($entry['slug'] ?? trim($path, '/'));
+        if ($slug === '') {
+            $slug = 'home';
+        }
+        $template = in_array((string) ($entry['template'] ?? 'default'), self::ALLOWED_TEMPLATES, true)
+            ? (string) $entry['template']
+            : 'default';
+        $pageType = in_array((string) ($entry['page_type'] ?? 'static_override'), self::ALLOWED_PAGE_TYPES, true)
+            ? (string) $entry['page_type']
+            : 'static_override';
+        $sourceComponent = isset($entry['source_component']) ? mb_substr((string) $entry['source_component'], 0, 120, 'UTF-8') : null;
+        $sourceChecksum = isset($entry['source_checksum']) && is_string($entry['source_checksum'])
+            ? substr($entry['source_checksum'], 0, 64)
+            : null;
+        $hasDraft = $draftBlocksJson !== null && $draftBlocksJson !== '' && $draftBlocksJson !== '[]';
+
+        $ins = $this->pdo->prepare(
+            "INSERT INTO cms_pages
+                (parent_id, slug, path, page_type, title, h1, excerpt, featured_media_id,
+                 blocks_json, draft_blocks_json, draft_updated_at, draft_updated_by,
+                 template, source_component, source_checksum,
+                 render_mode, content_coverage, content_verified_at,
+                 status, is_locked_system_route, is_homepage, lock_version,
+                 last_edited_note, created_by, updated_by, published_at)
+             VALUES
+                (NULL, :slug, :path, :page_type, :title, :h1, :excerpt, :featured_media_id,
+                 '[]', :draft_blocks, :draft_at, :draft_uid,
+                 :template, :source_component, :source_checksum,
+                 'prerender_static', :coverage, NULL,
+                 'published', 1, :is_homepage, 1,
+                 :note, :uid, :uid2, :pub_at)"
+        );
+        $ins->execute([
+            'slug' => $slug,
+            'path' => $path,
+            'page_type' => $pageType,
+            'title' => $title,
+            'h1' => $h1,
+            'excerpt' => $excerpt !== '' ? $excerpt : null,
+            'featured_media_id' => $featuredMediaId,
+            'draft_blocks' => $hasDraft ? $draftBlocksJson : null,
+            'draft_at' => $hasDraft ? $nowUtc : null,
+            'draft_uid' => $hasDraft ? $userId : null,
+            'template' => $template,
+            'source_component' => $sourceComponent,
+            'source_checksum' => $sourceChecksum,
+            'coverage' => $hasDraft ? 'full_blocks' : 'meta_only',
+            'is_homepage' => !empty($entry['is_homepage']) ? 1 : 0,
+            'note' => $hasDraft ? 'Imported existing page content into draft' : 'Saved draft metadata for existing static page',
+            'uid' => $userId,
+            'uid2' => $userId,
+            'pub_at' => $nowUtc,
+        ]);
+        $pageId = (int) $this->pdo->lastInsertId();
+
+        $seo = is_array($entry['seo'] ?? null) ? $entry['seo'] : [];
+        $canonicalRaw = (string) ($seo['canonical_url'] ?? ($domain . $path));
+        $ogImgRaw = (string) ($seo['og_image_url'] ?? '');
+        $seoInput = [
+            'seo_title' => (string) ($seo['seo_title'] ?? $title),
+            'meta_description' => (string) ($seo['meta_description'] ?? ''),
+            'canonical_url' => StaticPageManifest::rewriteDomain($canonicalRaw, $domain),
+            'robots_index' => (string) ($seo['robots_index'] ?? 'index'),
+            'robots_follow' => (string) ($seo['robots_follow'] ?? 'follow'),
+            'og_title' => (string) ($seo['og_title'] ?? ''),
+            'og_description' => (string) ($seo['og_description'] ?? ''),
+            'og_image_url' => $ogImgRaw !== '' ? StaticPageManifest::rewriteDomain($ogImgRaw, $domain) : '',
+            'og_image_alt' => (string) ($seo['og_image_alt'] ?? ''),
+            'breadcrumb_label' => (string) ($seo['breadcrumb_label'] ?? ''),
+            'schema_json' => is_array($seo['schema_json'] ?? null) ? $seo['schema_json'] : null,
+            'internal_links' => $internalLinks !== [] ? $internalLinks : (is_array($seo['internal_links'] ?? null) ? $seo['internal_links'] : []),
+            'sitemap_include' => (bool) ($seo['sitemap_include'] ?? true),
+            'sitemap_changefreq' => 'weekly',
+            'sitemap_priority' => !empty($entry['is_homepage']) ? 1.0 : 0.7,
+        ];
+        $this->upsertSeoMeta($pageId, $title, $path, $domain, $seoInput, false);
+
+        return $pageId;
     }
 
     private function requireId(string $raw): int

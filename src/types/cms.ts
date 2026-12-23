@@ -261,6 +261,7 @@ export interface CmsPageSummary {
   parent_id: number | null;
   is_locked_system_route: boolean;
   is_homepage: boolean;
+  is_manifest_only?: boolean;
   lock_version: number;
   has_draft: boolean;
   seo_title: string | null;
