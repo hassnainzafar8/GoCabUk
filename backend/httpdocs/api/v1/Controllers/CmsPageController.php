@@ -13,6 +13,7 @@ use GoCab\Core\MediaUsageTracker;
 use GoCab\Core\PreviewTokenManager;
 use GoCab\Core\Response;
 use GoCab\Core\SitemapGenerator;
+use GoCab\Core\StaticContentExtractor;
 use PDO;
 
 /**
@@ -191,18 +192,21 @@ final class CmsPageController
     {
         $this->auth->requirePermission('cms.view');
 
-        $q = trim((string) ($_GET['q'] ?? ''));
+        $q = trim((string) ($_GET['search'] ?? $_GET['q'] ?? ''));
         $status = trim((string) ($_GET['status'] ?? ''));
         $renderMode = trim((string) ($_GET['render_mode'] ?? ''));
         $pageType = trim((string) ($_GET['page_type'] ?? ''));
-        $limit = max(1, min(100, (int) ($_GET['limit'] ?? 50)));
-        $offset = max(0, (int) ($_GET['offset'] ?? 0));
+        $perPage = (int) ($_GET['per_page'] ?? $_GET['limit'] ?? 50);
+        $limit = max(1, min(200, $perPage));
+        $pageParam = isset($_GET['page']) && is_numeric($_GET['page']) ? max(1, (int) $_GET['page']) : null;
+        $offset = $pageParam !== null ? ($pageParam - 1) * $limit : max(0, (int) ($_GET['offset'] ?? 0));
+        $pageNum = $pageParam ?? ((int) floor($offset / $limit) + 1);
 
         $where = [];
         $params = [];
 
         if ($q !== '') {
-            $where[] = '(p.title LIKE :q OR p.path LIKE :q OR p.h1 LIKE :q OR s.seo_title LIKE :q)';
+            $where[] = '(p.title LIKE :q OR p.slug LIKE :q OR p.path LIKE :q OR p.h1 LIKE :q OR s.seo_title LIKE :q)';
             $params['q'] = '%' . $q . '%';
         }
         if ($status !== '' && in_array($status, self::ALLOWED_STATUSES, true)) {
@@ -226,12 +230,12 @@ final class CmsPageController
         $countStmt->execute($params);
         $total = (int) $countStmt->fetchColumn();
 
-        $sql = "SELECT p.id, p.parent_id, p.slug, p.path, p.page_type, p.title, p.h1, p.template,
+        $sql = "SELECT p.id, p.parent_id, p.slug, p.path, p.page_type, p.title, p.h1, p.excerpt, p.template,
                        p.render_mode, p.content_coverage, p.content_verified_at,
-                       p.status, p.publish_at, p.is_locked_system_route, p.is_homepage,
+                       p.status, p.publish_at, p.deleted_at, p.is_locked_system_route, p.is_homepage,
                        p.lock_version, (p.draft_blocks_json IS NOT NULL) AS has_unpublished_draft,
-                       p.updated_at, p.published_at, u.name AS updated_by_name,
-                       s.seo_title, s.robots_index, s.sitemap_include, s.focus_keyphrase
+                       p.created_at, p.updated_at, p.published_at, u.name AS updated_by_name,
+                       s.seo_title, s.meta_description, s.robots_index, s.sitemap_include, s.focus_keyphrase
                 FROM cms_pages p
                 LEFT JOIN cms_seo_meta s ON s.page_id = p.id
                 LEFT JOIN users u ON u.id = p.updated_by
@@ -247,11 +251,14 @@ final class CmsPageController
         $stmt->execute();
 
         $rows = array_map(static function (array $row): array {
+            $hasDraft = (bool) ($row['has_unpublished_draft'] ?? false);
             $row['id'] = (int) $row['id'];
             $row['parent_id'] = $row['parent_id'] !== null ? (int) $row['parent_id'] : null;
+            $row['excerpt'] = $row['excerpt'] !== null ? (string) $row['excerpt'] : '';
             $row['is_locked_system_route'] = (bool) $row['is_locked_system_route'];
             $row['is_homepage'] = (bool) $row['is_homepage'];
-            $row['has_unpublished_draft'] = (bool) $row['has_unpublished_draft'];
+            $row['has_draft'] = $hasDraft;
+            $row['has_unpublished_draft'] = $hasDraft;
             $row['lock_version'] = (int) $row['lock_version'];
             $row['sitemap_include'] = $row['sitemap_include'] !== null ? (bool) $row['sitemap_include'] : true;
             return $row;
@@ -260,6 +267,8 @@ final class CmsPageController
         Response::ok([
             'pages' => $rows,
             'total' => $total,
+            'page' => $pageNum,
+            'per_page' => $limit,
             'limit' => $limit,
             'offset' => $offset,
         ]);
@@ -315,8 +324,10 @@ final class CmsPageController
             ? (int) $body['featured_media_id']
             : null;
 
-        $sanitized = BlockSanitizer::sanitizeBlocks(is_array($body['blocks'] ?? null) ? $body['blocks'] : []);
+        $rawBlocks = $body['blocks'] ?? $body['blocks_json'] ?? [];
+        $sanitized = BlockSanitizer::sanitizeBlocks(is_array($rawBlocks) ? $rawBlocks : []);
         $blocksJson = json_encode($sanitized['blocks'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $internalLinks = BlockSanitizer::extractInternalLinks($sanitized['blocks']);
         $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
 
         $this->pdo->beginTransaction();
@@ -348,6 +359,7 @@ final class CmsPageController
             $pageId = (int) $this->pdo->lastInsertId();
 
             $seoInput = is_array($body['seo'] ?? null) ? $body['seo'] : [];
+            $seoInput['internal_links'] = $internalLinks;
             $this->upsertSeoMeta($pageId, $title, $path, $domain, $seoInput, false);
             $this->recordRevision($pageId, $title, $h1, $sanitized['blocks'], $this->fetchSeoRow($pageId), 'Initial draft created', (int) $user['id']);
             $this->mediaUsage->syncPage($pageId, false, $featuredMediaId, $sanitized['blocks'], null);
@@ -355,7 +367,14 @@ final class CmsPageController
             $this->pdo->commit();
             $this->audit->log((int) $user['id'], 'cms.page_created', 'cms_page', (string) $pageId, null, ['path' => $path, 'title' => $title]);
 
-            Response::ok(['page' => $this->fetchFullPage($pageId), 'warnings' => $sanitized['warnings']], 201);
+            $created = $this->fetchFullPage($pageId);
+            Response::ok([
+                'id' => $pageId,
+                'path' => $path,
+                'status' => 'draft',
+                'page' => $created,
+                'warnings' => $sanitized['warnings'],
+            ], 201);
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -430,12 +449,18 @@ final class CmsPageController
         $warnings = [];
         $saveAsDraftBlocks = false;
         $updatedBlocks = null;
-        if (array_key_exists('blocks', $body) && is_array($body['blocks'])) {
-            $sanitized = BlockSanitizer::sanitizeBlocks($body['blocks']);
+        $hasBlocksPayload = (array_key_exists('blocks', $body) && is_array($body['blocks']))
+            || (array_key_exists('blocks_json', $body) && is_array($body['blocks_json']));
+        if ($hasBlocksPayload) {
+            $rawBlocks = array_key_exists('blocks', $body) && is_array($body['blocks']) ? $body['blocks'] : $body['blocks_json'];
+            $sanitized = BlockSanitizer::sanitizeBlocks($rawBlocks);
             $warnings = $sanitized['warnings'];
             $updatedBlocks = $sanitized['blocks'];
-            // CRITICAL: editing blocks on a published page writes to draft_blocks_json so live version stays untouched until explicit Publish
-            $saveAsDraftBlocks = $isPublished || (string) $existing['render_mode'] === 'prerender_static';
+            $explicitSaveAsDraft = array_key_exists('save_as_draft', $body) ? (bool) $body['save_as_draft'] : null;
+            // CRITICAL: editing blocks on a published/static page writes to draft_blocks_json so live site stays untouched until explicit Publish
+            $saveAsDraftBlocks = $explicitSaveAsDraft === true
+                || $isPublished
+                || (string) $existing['render_mode'] !== 'cms_blocks';
         }
 
         $nowUtc = gmdate('Y-m-d H:i:s');
@@ -504,7 +529,13 @@ final class CmsPageController
 
             if (isset($body['seo']) && is_array($body['seo']) && in_array('seo.manage', $user['permissions'], true)) {
                 $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
-                $this->upsertSeoMeta($id, $title, $newPath, $domain, $body['seo'], $isPublished);
+                $seoPayload = $body['seo'];
+                if ($updatedBlocks !== null) {
+                    $seoPayload['internal_links'] = BlockSanitizer::extractInternalLinks($updatedBlocks);
+                }
+                $this->upsertSeoMeta($id, $title, $newPath, $domain, $seoPayload, $isPublished);
+            } elseif ($updatedBlocks !== null) {
+                $this->syncInternalLinksOnly($id, BlockSanitizer::extractInternalLinks($updatedBlocks));
             }
 
             $liveBlocksArr = json_decode((string) ($saveAsDraftBlocks ? $existing['blocks_json'] : ($encoded ?? $existing['blocks_json'])), true) ?: [];
@@ -525,7 +556,14 @@ final class CmsPageController
             $this->cache->invalidatePage($newPath);
             $this->audit->log((int) $user['id'], 'cms.page_updated', 'cms_page', (string) $id, ['path' => $oldPath], ['path' => $newPath, 'draft_isolated' => $saveAsDraftBlocks]);
 
-            Response::ok(['page' => $this->fetchFullPage($id), 'warnings' => $warnings]);
+            $updatedPage = $this->fetchFullPage($id);
+            Response::ok([
+                'id' => $id,
+                'lock_version' => (int) ($updatedPage['lock_version'] ?? ($expectedVersion + 1)),
+                'draft_saved' => $saveAsDraftBlocks,
+                'page' => $updatedPage,
+                'warnings' => $warnings,
+            ]);
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -597,6 +635,8 @@ final class CmsPageController
         }
 
         $renderMode = (string) $existing['render_mode'];
+        $confirmContentLive = !empty($body['confirm_content_live']);
+        $publishMode = (string) ($body['publish_mode'] ?? 'keep');
         $hasDraft = $existing['draft_blocks_json'] !== null;
         $targetBlocksJson = $hasDraft ? (string) $existing['draft_blocks_json'] : (string) $existing['blocks_json'];
         $targetBlocks = json_decode($targetBlocksJson, true);
@@ -604,8 +644,25 @@ final class CmsPageController
             $targetBlocks = [];
         }
 
+        // Allow explicitly publishing edited content blocks for an imported static page ONLY when
+        // substantive blocks exist and the editor explicitly confirmed publishing content live.
+        $promoteToCmsBlocks = false;
+        if (($confirmContentLive || $publishMode === 'cms_blocks') && $renderMode !== 'cms_blocks') {
+            if (!BlockSanitizer::hasSubstantiveBlocks($targetBlocks)) {
+                Response::error(
+                    'empty_content',
+                    'Load or add page content blocks before publishing block content over a protected static page.',
+                    422
+                );
+            }
+            $promoteToCmsBlocks = true;
+            $renderMode = 'cms_blocks';
+        } elseif ($publishMode === 'seo_overlay' && $renderMode === 'prerender_static') {
+            $renderMode = 'seo_overlay_static';
+        }
+
         // Hard safety gate: never downgrade an existing prerendered static page to blank/incomplete CMS blocks
-        if ($renderMode === 'cms_blocks' && (bool) $existing['is_locked_system_route'] && $existing['content_verified_at'] === null) {
+        if ($renderMode === 'cms_blocks' && (bool) $existing['is_locked_system_route'] && $existing['content_verified_at'] === null && !$promoteToCmsBlocks) {
             Response::error(
                 'verification_required',
                 'System pages must be fully converted and verified before publishing in cms_blocks mode.',
@@ -634,15 +691,22 @@ final class CmsPageController
         $this->pdo->beginTransaction();
         try {
             if ($renderMode === 'cms_blocks') {
+                $verifiedAt = $promoteToCmsBlocks ? $nowUtc : $existing['content_verified_at'];
+                $verifiedBy = $promoteToCmsBlocks ? (int) $user['id'] : $existing['content_verified_by'];
                 $upd = $this->pdo->prepare(
                     "UPDATE cms_pages
                      SET blocks_json = :blocks, draft_blocks_json = NULL, draft_updated_at = NULL, draft_updated_by = NULL,
+                         render_mode = 'cms_blocks', content_coverage = :coverage,
+                         content_verified_at = :vat, content_verified_by = :vby,
                          status = :status, publish_at = :pub_at, published_at = COALESCE(published_at, :now),
                          deleted_at = NULL, lock_version = lock_version + 1, updated_by = :uid
                      WHERE id = :id"
                 );
                 $upd->execute([
                     'blocks' => $targetBlocksJson,
+                    'coverage' => count($targetBlocks) > 0 ? 'full_blocks' : (string) $existing['content_coverage'],
+                    'vat' => $verifiedAt,
+                    'vby' => $verifiedBy,
                     'status' => $newStatus,
                     'pub_at' => $publishAtDb,
                     'now' => $nowUtc,
@@ -650,14 +714,15 @@ final class CmsPageController
                     'id' => $id,
                 ]);
             } else {
-                // Static / SEO-overlay pages publish status only — never replace HTML body with empty blocks
+                // Static / SEO-overlay pages publish status & SEO only — never replace HTML body with empty blocks
                 $upd = $this->pdo->prepare(
                     "UPDATE cms_pages
-                     SET status = :status, publish_at = :pub_at, published_at = COALESCE(published_at, :now),
+                     SET render_mode = :rmode, status = :status, publish_at = :pub_at, published_at = COALESCE(published_at, :now),
                          deleted_at = NULL, lock_version = lock_version + 1, updated_by = :uid
                      WHERE id = :id"
                 );
                 $upd->execute([
+                    'rmode' => $renderMode,
                     'status' => $newStatus,
                     'pub_at' => $publishAtDb,
                     'now' => $nowUtc,
@@ -673,22 +738,27 @@ final class CmsPageController
                 $renderMode === 'cms_blocks' ? $targetBlocks : [],
                 null
             );
+            $changeNote = BlockSanitizer::sanitizePlainText(
+                $body['change_note'] ?? ($newStatus === 'scheduled' ? "Scheduled for {$publishAtDb} UTC" : 'Published live'),
+                255
+            );
             $this->recordRevision(
                 $id,
                 (string) $existing['title'],
                 (string) $existing['h1'],
                 $targetBlocks,
                 $this->fetchSeoRow($id),
-                $newStatus === 'scheduled' ? "Scheduled for {$publishAtDb} UTC" : 'Published live',
+                $changeNote !== '' ? $changeNote : 'Published live',
                 (int) $user['id']
             );
 
             $this->pdo->commit();
             $this->cache->invalidatePage((string) $existing['path']);
             $this->maybeRebuildSitemap();
-            $this->audit->log((int) $user['id'], 'cms.page_published', 'cms_page', (string) $id, ['status' => $existing['status']], ['status' => $newStatus, 'render_mode' => $renderMode]);
+            $this->audit->log((int) $user['id'], 'cms.page_published', 'cms_page', (string) $id, ['status' => $existing['status'], 'render_mode' => $existing['render_mode']], ['status' => $newStatus, 'render_mode' => $renderMode]);
 
-            Response::ok(['page' => $this->fetchFullPage($id)]);
+            $publishedPage = $this->fetchFullPage($id);
+            Response::ok(['id' => $id, 'status' => $newStatus, 'page' => $publishedPage]);
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -807,7 +877,13 @@ final class CmsPageController
             $this->pdo->commit();
             $this->audit->log((int) $user['id'], 'cms.page_duplicated', 'cms_page', (string) $newId, ['source_id' => $id], ['path' => $newPath]);
 
-            Response::ok(['page' => $this->fetchFullPage($newId)], 201);
+            $duplicated = $this->fetchFullPage($newId);
+            Response::ok([
+                'id' => $newId,
+                'path' => $newPath,
+                'title' => $newTitle,
+                'page' => $duplicated,
+            ], 201);
         } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -833,18 +909,19 @@ final class CmsPageController
             Response::error('not_found', 'CMS page not found.', 404);
         }
 
+        $confirmed = !empty($body['confirm_verified']) || !empty($body['confirm_override']);
         if ($mode === 'cms_blocks' && (bool) $existing['is_locked_system_route']) {
-            if ((string) $existing['content_coverage'] !== 'full_blocks' || empty($body['confirm_verified'])) {
+            if ((string) $existing['content_coverage'] !== 'full_blocks' || !$confirmed) {
                 Response::error(
                     'verification_required',
-                    'Existing system pages stay protected on prerender_static / seo_overlay_static until content_coverage is full_blocks and verified.',
+                    'Existing system pages stay protected on prerender_static / seo_overlay_static until content is loaded and verified.',
                     409
                 );
             }
         }
 
-        $verifiedAt = ($mode === 'cms_blocks' && !empty($body['confirm_verified'])) ? gmdate('Y-m-d H:i:s') : $existing['content_verified_at'];
-        $verifiedBy = ($mode === 'cms_blocks' && !empty($body['confirm_verified'])) ? (int) $user['id'] : $existing['content_verified_by'];
+        $verifiedAt = ($mode === 'cms_blocks' && $confirmed) ? gmdate('Y-m-d H:i:s') : $existing['content_verified_at'];
+        $verifiedBy = ($mode === 'cms_blocks' && $confirmed) ? (int) $user['id'] : $existing['content_verified_by'];
 
         $upd = $this->pdo->prepare(
             'UPDATE cms_pages
@@ -863,7 +940,107 @@ final class CmsPageController
         $this->cache->invalidatePage((string) $existing['path']);
         $this->audit->log((int) $user['id'], 'cms.render_mode_changed', 'cms_page', (string) $id, ['render_mode' => $existing['render_mode']], ['render_mode' => $mode]);
 
-        Response::ok(['page' => $this->fetchFullPage($id)]);
+        $updated = $this->fetchFullPage($id);
+        Response::ok(['id' => $id, 'render_mode' => $mode, 'page' => $updated]);
+    }
+
+    /**
+     * Safely extracts existing prerendered static HTML into editable `draft_blocks_json`
+     * without altering the live page HTML or switching render_mode until explicit Publish.
+     *
+     * @param array<string, string> $params
+     */
+    public function importStaticContent(array $params): never
+    {
+        $user = $this->auth->requirePermission('cms.manage');
+        $id = $this->requireId($params['id'] ?? '');
+        $body = Response::readJsonBody();
+
+        $existing = $this->fetchRawPage($id);
+        if (!$existing) {
+            Response::error('not_found', 'CMS page not found.', 404);
+        }
+
+        $overwriteDraft = !empty($body['overwrite_draft']);
+        if (!$overwriteDraft && $existing['draft_blocks_json'] !== null && (string) $existing['draft_blocks_json'] !== '[]') {
+            Response::error(
+                'draft_exists',
+                'This page already has draft content loaded. Pass overwrite_draft to replace the draft only.',
+                409
+            );
+        }
+
+        $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
+        $extracted = StaticContentExtractor::extractFromRoute($httpdocsDir, (string) $existing['path']);
+        if ($extracted['blocks'] === []) {
+            Response::error(
+                'extraction_empty',
+                'Could not find editable content inside the prerendered HTML file for this route.',
+                404
+            );
+        }
+
+        $h1 = $extracted['h1'] !== '' ? $extracted['h1'] : (string) $existing['h1'];
+        $blocksJson = json_encode($extracted['blocks'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $nowUtc = gmdate('Y-m-d H:i:s');
+
+        $this->pdo->beginTransaction();
+        try {
+            $upd = $this->pdo->prepare(
+                "UPDATE cms_pages
+                 SET draft_blocks_json = :draft_blocks,
+                     draft_updated_at = :now,
+                     draft_updated_by = :uid,
+                     h1 = :h1,
+                     content_coverage = 'full_blocks',
+                     lock_version = lock_version + 1,
+                     last_edited_note = 'Imported existing page content into draft',
+                     updated_by = :uid2
+                 WHERE id = :id"
+            );
+            $upd->execute([
+                'draft_blocks' => $blocksJson,
+                'now' => $nowUtc,
+                'uid' => (int) $user['id'],
+                'h1' => $h1,
+                'uid2' => (int) $user['id'],
+                'id' => $id,
+            ]);
+
+            $this->syncInternalLinksOnly($id, BlockSanitizer::extractInternalLinks($extracted['blocks']));
+            $this->recordRevision(
+                $id,
+                (string) $existing['title'],
+                $h1,
+                $extracted['blocks'],
+                $this->fetchSeoRow($id),
+                'Imported existing page content into draft',
+                (int) $user['id']
+            );
+            $this->pdo->commit();
+            $this->audit->log((int) $user['id'], 'cms.static_content_imported', 'cms_page', (string) $id, null, [
+                'path' => $existing['path'],
+                'block_count' => count($extracted['blocks']),
+                'image_count' => $extracted['image_count'],
+                'faq_count' => $extracted['faq_count'],
+            ]);
+
+            Response::ok([
+                'page' => $this->fetchFullPage($id),
+                'extracted' => [
+                    'h1' => $h1,
+                    'block_count' => count($extracted['blocks']),
+                    'image_count' => $extracted['image_count'],
+                    'faq_count' => $extracted['faq_count'],
+                ],
+            ]);
+        } catch (\Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            $this->config->logError('Static content import failed', $e);
+            Response::error('server_error', 'Could not import existing page content.', 500);
+        }
     }
 
     /** @param array<string, string> $params */
@@ -893,6 +1070,7 @@ final class CmsPageController
         ]);
 
         Response::ok([
+            'id' => $token['id'],
             'token_id' => $token['id'],
             'preview_url' => $previewUrl,
             'expires_at' => $token['expires_at'],
@@ -918,8 +1096,8 @@ final class CmsPageController
         $id = $this->requireId($params['id'] ?? '');
 
         $stmt = $this->pdo->prepare(
-            'SELECT r.id, r.version_number, r.title, r.h1, r.change_note, r.created_at,
-                    u.name AS author_name, u.email AS author_email,
+            'SELECT r.id, r.page_id, r.version_number, r.title, r.h1, r.change_note, r.created_at,
+                    u.name AS author_name, u.name AS created_by_name, u.email AS author_email,
                     JSON_LENGTH(r.blocks_json) AS block_count
              FROM cms_page_revisions r
              LEFT JOIN users u ON u.id = r.created_by
@@ -986,13 +1164,19 @@ final class CmsPageController
     public function checkSlug(): never
     {
         $this->auth->requirePermission('cms.view');
-        $body = Response::readJsonBody();
-        $slug = $this->slugify((string) ($body['slug'] ?? ''));
-        $parentId = isset($body['parent_id']) && is_numeric($body['parent_id']) && (int) $body['parent_id'] > 0 ? (int) $body['parent_id'] : null;
-        $excludeId = isset($body['exclude_id']) && is_numeric($body['exclude_id']) ? (int) $body['exclude_id'] : null;
+        $rawSlug = isset($_GET['slug']) ? (string) $_GET['slug'] : '';
+        $parentId = isset($_GET['parent_id']) && is_numeric($_GET['parent_id']) && (int) $_GET['parent_id'] > 0 ? (int) $_GET['parent_id'] : null;
+        $excludeId = isset($_GET['exclude_id']) && is_numeric($_GET['exclude_id']) && (int) $_GET['exclude_id'] > 0 ? (int) $_GET['exclude_id'] : null;
+        if ($rawSlug === '' && strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) !== 'GET') {
+            $body = Response::readJsonBody();
+            $rawSlug = (string) ($body['slug'] ?? '');
+            $parentId = isset($body['parent_id']) && is_numeric($body['parent_id']) && (int) $body['parent_id'] > 0 ? (int) $body['parent_id'] : $parentId;
+            $excludeId = isset($body['exclude_id']) && is_numeric($body['exclude_id']) && (int) $body['exclude_id'] > 0 ? (int) $body['exclude_id'] : $excludeId;
+        }
+        $slug = $this->slugify($rawSlug);
 
         if ($slug === '' || in_array($slug, ['admin', 'api', 'app', 'assets', 'uploads', 'private'], true)) {
-            Response::ok(['available' => false, 'path' => '', 'reason' => 'Reserved or invalid slug.']);
+            Response::ok(['available' => false, 'normalized' => $slug, 'path' => '', 'reason' => 'Reserved or invalid slug.']);
         }
         $path = $this->buildCanonicalPath($slug, $parentId, false);
         $exists = $this->pathExists($path, $excludeId);
@@ -1002,6 +1186,7 @@ final class CmsPageController
 
         Response::ok([
             'available' => !$exists && $redir === false,
+            'normalized' => $slug,
             'path' => $path,
             'slug' => $slug,
             'redirect_conflict' => $redir !== false ? (string) $redir : null,
@@ -1122,13 +1307,18 @@ final class CmsPageController
 
         $ogTitle = array_key_exists('og_title', $seoInput) ? BlockSanitizer::sanitizePlainText($seoInput['og_title'], 191) : ($current['og_title'] ?? null);
         $ogDesc = array_key_exists('og_description', $seoInput) ? BlockSanitizer::sanitizePlainText($seoInput['og_description'], 320) : ($current['og_description'] ?? null);
-        $ogImageId = array_key_exists('og_image_id', $seoInput)
-            ? ((is_numeric($seoInput['og_image_id']) && (int) $seoInput['og_image_id'] > 0) ? (int) $seoInput['og_image_id'] : null)
+        $ogImageIdKey = array_key_exists('og_image_id', $seoInput) ? 'og_image_id' : (array_key_exists('og_image_media_id', $seoInput) ? 'og_image_media_id' : null);
+        $ogImageId = $ogImageIdKey !== null
+            ? ((is_numeric($seoInput[$ogImageIdKey]) && (int) $seoInput[$ogImageIdKey] > 0) ? (int) $seoInput[$ogImageIdKey] : null)
             : ($current['og_image_id'] ?? null);
         $ogImageUrl = array_key_exists('og_image_url', $seoInput)
             ? (BlockSanitizer::sanitizeUrl((string) $seoInput['og_image_url'], false, false) ?: null)
             : ($current['og_image_url'] ?? null);
         $ogImageAlt = array_key_exists('og_image_alt', $seoInput) ? BlockSanitizer::sanitizePlainText($seoInput['og_image_alt'], 255) : ($current['og_image_alt'] ?? null);
+        $breadcrumbLabel = array_key_exists('breadcrumb_label', $seoInput) ? BlockSanitizer::sanitizePlainText($seoInput['breadcrumb_label'], 120) : ($current['breadcrumb_label'] ?? null);
+        $internalLinksJson = array_key_exists('internal_links', $seoInput) && is_array($seoInput['internal_links'])
+            ? (json_encode(array_values($seoInput['internal_links']), JSON_UNESCAPED_SLASHES) ?: '[]')
+            : ($current['internal_links_json'] ?? null);
 
         $schemaJson = array_key_exists('schema_json', $seoInput)
             ? BlockSanitizer::sanitizeSchemaJson($seoInput['schema_json'])
@@ -1145,11 +1335,11 @@ final class CmsPageController
             'INSERT INTO cms_seo_meta
                 (page_id, seo_title, meta_description, focus_keyphrase, secondary_keyphrases_json,
                  canonical_url, robots_index, robots_follow, og_title, og_description,
-                 og_image_id, og_image_url, og_image_alt, schema_json,
-                 sitemap_include, sitemap_changefreq, sitemap_priority)
+                 og_image_id, og_image_url, og_image_alt, schema_json, breadcrumb_label,
+                 internal_links_json, sitemap_include, sitemap_changefreq, sitemap_priority)
              VALUES
                 (:pid, :title, :desc, :focus, :sec, :canon, :ridx, :rfol, :ogt, :ogd,
-                 :ogi, :ogu, :oga, :schema, :smi, :smf, :smp)
+                 :ogi, :ogu, :oga, :schema, :bc, :ilinks, :smi, :smf, :smp)
              ON DUPLICATE KEY UPDATE
                 seo_title = VALUES(seo_title),
                 meta_description = VALUES(meta_description),
@@ -1164,6 +1354,8 @@ final class CmsPageController
                 og_image_url = VALUES(og_image_url),
                 og_image_alt = VALUES(og_image_alt),
                 schema_json = VALUES(schema_json),
+                breadcrumb_label = VALUES(breadcrumb_label),
+                internal_links_json = VALUES(internal_links_json),
                 sitemap_include = VALUES(sitemap_include),
                 sitemap_changefreq = VALUES(sitemap_changefreq),
                 sitemap_priority = VALUES(sitemap_priority)'
@@ -1183,12 +1375,26 @@ final class CmsPageController
             'ogu' => $ogImageUrl,
             'oga' => $ogImageAlt ?: null,
             'schema' => $schemaJson,
+            'bc' => ($breadcrumbLabel !== null && $breadcrumbLabel !== '') ? $breadcrumbLabel : null,
+            'ilinks' => $internalLinksJson,
             'smi' => $sitemapInclude,
             'smf' => $freq,
             'smp' => $priority,
         ]);
 
         $this->mediaUsage->syncSeoOgImage($pageId, $isPublished, $ogImageId !== null ? (int) $ogImageId : null);
+    }
+
+    /** @param list<string> $links */
+    private function syncInternalLinksOnly(int $pageId, array $links): void
+    {
+        $stmt = $this->pdo->prepare(
+            'UPDATE cms_seo_meta SET internal_links_json = :links WHERE page_id = :pid'
+        );
+        $stmt->execute([
+            'links' => json_encode(array_values($links), JSON_UNESCAPED_SLASHES) ?: '[]',
+            'pid' => $pageId,
+        ]);
     }
 
     /**
@@ -1300,6 +1506,11 @@ final class CmsPageController
             }
         }
 
+        $blocksArr = json_decode((string) $row['blocks_json'], true) ?: [];
+        $draftBlocksArr = $row['draft_blocks_json'] !== null ? (json_decode((string) $row['draft_blocks_json'], true) ?: []) : null;
+        $hasDraft = $row['draft_blocks_json'] !== null;
+        $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
+
         return [
             'id' => (int) $row['id'],
             'parent_id' => $row['parent_id'] !== null ? (int) $row['parent_id'] : null,
@@ -1318,33 +1529,46 @@ final class CmsPageController
             'source_component' => $row['source_component'],
             'status' => (string) $row['status'],
             'publish_at' => $row['publish_at'],
+            'deleted_at' => $row['deleted_at'],
             'is_locked_system_route' => (bool) $row['is_locked_system_route'],
             'is_homepage' => (bool) $row['is_homepage'],
             'lock_version' => (int) $row['lock_version'],
-            'has_unpublished_draft' => $row['draft_blocks_json'] !== null,
-            'blocks' => json_decode((string) $row['blocks_json'], true) ?: [],
-            'draft_blocks' => $row['draft_blocks_json'] !== null ? (json_decode((string) $row['draft_blocks_json'], true) ?: []) : null,
+            'last_edited_note' => $row['last_edited_note'],
+            'has_draft' => $hasDraft,
+            'has_unpublished_draft' => $hasDraft,
+            'blocks' => $blocksArr,
+            'blocks_json' => $blocksArr,
+            'draft_blocks' => $draftBlocksArr,
+            'draft_blocks_json' => $draftBlocksArr,
+            'draft_updated_at' => $row['draft_updated_at'],
             'revision_count' => (int) $revCountStmt->fetchColumn(),
+            'created_at' => $row['created_at'],
             'updated_at' => $row['updated_at'],
             'published_at' => $row['published_at'],
-            'seo' => $seo ? [
-                'seo_title' => (string) ($seo['seo_title'] ?? ''),
-                'meta_description' => (string) ($seo['meta_description'] ?? ''),
-                'focus_keyphrase' => (string) ($seo['focus_keyphrase'] ?? ''),
-                'secondary_keyphrases' => $seo['secondary_keyphrases_json'] ? (json_decode((string) $seo['secondary_keyphrases_json'], true) ?: []) : [],
-                'canonical_url' => (string) ($seo['canonical_url'] ?? ''),
-                'robots_index' => (string) ($seo['robots_index'] ?? 'index'),
-                'robots_follow' => (string) ($seo['robots_follow'] ?? 'follow'),
-                'og_title' => (string) ($seo['og_title'] ?? ''),
-                'og_description' => (string) ($seo['og_description'] ?? ''),
-                'og_image_id' => $seo['og_image_id'] !== null ? (int) $seo['og_image_id'] : null,
-                'og_image_url' => (string) ($seo['og_image_url'] ?? ''),
-                'og_image_alt' => (string) ($seo['og_image_alt'] ?? ''),
-                'schema_json' => $seo['schema_json'] ? json_decode((string) $seo['schema_json'], true) : null,
-                'sitemap_include' => (bool) ($seo['sitemap_include'] ?? true),
-                'sitemap_changefreq' => $seo['sitemap_changefreq'],
-                'sitemap_priority' => $seo['sitemap_priority'] !== null ? (float) $seo['sitemap_priority'] : null,
-            ] : null,
+            'seo_title' => $seo ? (string) ($seo['seo_title'] ?? '') : null,
+            'meta_description' => $seo ? (string) ($seo['meta_description'] ?? '') : null,
+            'focus_keyphrase' => $seo ? (string) ($seo['focus_keyphrase'] ?? '') : null,
+            'robots_index' => $seo ? (string) ($seo['robots_index'] ?? 'index') : 'index',
+            'seo' => [
+                'seo_title' => $seo ? (string) ($seo['seo_title'] ?? '') : '',
+                'meta_description' => $seo ? (string) ($seo['meta_description'] ?? '') : '',
+                'focus_keyphrase' => $seo ? (string) ($seo['focus_keyphrase'] ?? '') : '',
+                'secondary_keyphrases' => ($seo && $seo['secondary_keyphrases_json']) ? (json_decode((string) $seo['secondary_keyphrases_json'], true) ?: []) : [],
+                'canonical_url' => $seo ? (string) ($seo['canonical_url'] ?? '') : ($domain . (string) $row['path']),
+                'robots_index' => $seo ? (string) ($seo['robots_index'] ?? 'index') : 'index',
+                'robots_follow' => $seo ? (string) ($seo['robots_follow'] ?? 'follow') : 'follow',
+                'og_title' => $seo ? (string) ($seo['og_title'] ?? '') : '',
+                'og_description' => $seo ? (string) ($seo['og_description'] ?? '') : '',
+                'og_image_id' => ($seo && $seo['og_image_id'] !== null) ? (int) $seo['og_image_id'] : null,
+                'og_image_media_id' => ($seo && $seo['og_image_id'] !== null) ? (int) $seo['og_image_id'] : null,
+                'og_image_url' => $seo ? (string) ($seo['og_image_url'] ?? '') : '',
+                'og_image_alt' => $seo ? (string) ($seo['og_image_alt'] ?? '') : '',
+                'breadcrumb_label' => $seo ? (string) ($seo['breadcrumb_label'] ?? '') : '',
+                'schema_json' => ($seo && $seo['schema_json']) ? json_decode((string) $seo['schema_json'], true) : null,
+                'sitemap_include' => $seo ? (bool) ($seo['sitemap_include'] ?? true) : true,
+                'sitemap_changefreq' => $seo ? ($seo['sitemap_changefreq'] ?? '') : 'weekly',
+                'sitemap_priority' => ($seo && $seo['sitemap_priority'] !== null) ? (float) $seo['sitemap_priority'] : 0.7,
+            ],
         ];
     }
 

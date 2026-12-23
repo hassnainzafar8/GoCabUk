@@ -101,13 +101,13 @@ export function RevisionDrawer({
                   <span className="text-[#6C7A89]">{rev.created_at.slice(0, 16).replace('T', ' ')} UTC</span>
                 </div>
                 <p className="text-[#344252]">
-                  {rev.title} · {Array.isArray(rev.blocks_json) ? rev.blocks_json.length : 0} block(s)
+                  {rev.title} · {rev.block_count ?? (Array.isArray(rev.blocks_json) ? rev.blocks_json.length : 0)} block(s)
                 </p>
                 {rev.change_note && (
                   <p className="italic text-[#506072]">{rev.change_note}</p>
                 )}
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[#6C7A89]">By {rev.created_by_name || 'Staff'}</span>
+                  <span className="text-[#6C7A89]">By {rev.created_by_name || rev.author_name || 'Staff'}</span>
                   {canRestore && (
                     <button
                       type="button"

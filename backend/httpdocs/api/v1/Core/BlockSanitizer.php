@@ -32,13 +32,18 @@ final class BlockSanitizer
         'image',
         'gallery',
         'button',
+        'cta',
         'cta_group',
         'columns',
         'container',
         'table',
         'faq',
         'quote',
+        'notice',
+        'internal_link',
+        'custom_html',
         'divider',
+        'separator',
         'spacer',
         'pattern_ref',
         'system_embed',
@@ -67,7 +72,7 @@ final class BlockSanitizer
     public const ALLOWED_ALIGN = ['left', 'center', 'right'];
 
     /** @var list<string> */
-    public const ALLOWED_BUTTON_VARIANTS = ['primary', 'secondary', 'outline'];
+    public const ALLOWED_BUTTON_VARIANTS = ['primary', 'secondary', 'outline', 'navy'];
 
     /** @var list<string> */
     public const ALLOWED_GALLERY_LAYOUTS = ['grid', 'bento'];
@@ -333,15 +338,24 @@ final class BlockSanitizer
                 'image' => self::sanitizeImage($block),
                 'gallery' => self::sanitizeGallery($block),
                 'button' => self::sanitizeButton($block),
+                'cta' => self::sanitizeCta($block),
                 'cta_group' => self::sanitizeCtaGroup($block),
                 'columns' => self::sanitizeColumns($block, $depth, $counter, $warnings),
                 'container' => self::sanitizeContainer($block, $depth, $counter, $warnings),
                 'table' => self::sanitizeTable($block),
                 'faq' => self::sanitizeFaq($block),
                 'quote' => self::sanitizeQuote($block),
-                'divider' => ['style' => in_array(($block['style'] ?? 'solid'), ['solid', 'subtle', 'dashed'], true) ? (string) $block['style'] : 'solid'],
-                'spacer' => ['size' => in_array(($block['size'] ?? 'md'), ['sm', 'md', 'lg', 'xl'], true) ? (string) $block['size'] : 'md'],
-                'pattern_ref' => ['pattern_id' => max(0, (int) ($block['pattern_id'] ?? 0)), 'pattern_slug' => self::sanitizeSlug((string) ($block['pattern_slug'] ?? ''))],
+                'divider', 'separator' => ['style' => in_array(($block['style'] ?? 'solid'), ['solid', 'subtle', 'dashed'], true) ? (string) $block['style'] : 'solid'],
+                'spacer' => (static function (array $b): array {
+                    $h = (string) ($b['height'] ?? $b['size'] ?? 'md');
+                    $safe = in_array($h, ['sm', 'md', 'lg', 'xl'], true) ? $h : 'md';
+                    return ['height' => $safe, 'size' => $safe];
+                })($block),
+                'pattern_ref' => [
+                    'pattern_id' => max(0, (int) ($block['pattern_id'] ?? 0)),
+                    'pattern_name' => self::sanitizePlainText($block['pattern_name'] ?? '', 150),
+                    'pattern_slug' => self::sanitizeSlug((string) ($block['pattern_slug'] ?? '')),
+                ],
                 'system_embed' => self::sanitizeSystemEmbed($block, $warnings),
                 'notice' => [
                     'variant' => in_array(($block['variant'] ?? 'info'), ['info', 'warning', 'success'], true) ? (string) $block['variant'] : 'info',
@@ -402,14 +416,26 @@ final class BlockSanitizer
     private static function sanitizeParagraph(array $block): array
     {
         $align = in_array(($block['align'] ?? 'left'), self::ALLOWED_ALIGN, true) ? (string) $block['align'] : 'left';
-        if (isset($block['runs']) && is_array($block['runs'])) {
+        $plainText = self::sanitizePlainText($block['text'] ?? '');
+        if (isset($block['runs']) && is_array($block['runs']) && count($block['runs']) > 0) {
+            $runs = self::sanitizeInlineRuns($block['runs']);
+            if ($plainText === '') {
+                $parts = [];
+                foreach ($runs as $r) {
+                    if (isset($r['text'])) {
+                        $parts[] = (string) $r['text'];
+                    }
+                }
+                $plainText = trim(implode('', $parts));
+            }
             return [
-                'runs' => self::sanitizeInlineRuns($block['runs']),
+                'text' => $plainText,
+                'runs' => $runs,
                 'align' => $align,
             ];
         }
         return [
-            'text' => self::sanitizePlainText($block['text'] ?? ''),
+            'text' => $plainText,
             'align' => $align,
         ];
     }
@@ -518,6 +544,28 @@ final class BlockSanitizer
      * @param array<string, mixed> $block
      * @return array<string, mixed>
      */
+    private static function sanitizeCta(array $block): array
+    {
+        $btnHref = self::sanitizeUrl((string) ($block['button_href'] ?? '/book'), true, true) ?: '/book';
+        $secHrefRaw = trim((string) ($block['secondary_href'] ?? ''));
+        $secHref = $secHrefRaw !== '' ? self::sanitizeUrl($secHrefRaw, true, true) : '';
+        $tone = in_array(($block['tone'] ?? 'navy'), self::ALLOWED_TONES, true) ? (string) $block['tone'] : 'navy';
+        $body = self::sanitizePlainText($block['body'] ?? $block['text'] ?? '', 1000);
+        return [
+            'heading' => self::sanitizePlainText($block['heading'] ?? '', 200),
+            'body' => $body,
+            'button_label' => self::sanitizePlainText($block['button_label'] ?? 'Book Now', 100),
+            'button_href' => $btnHref,
+            'secondary_label' => self::sanitizePlainText($block['secondary_label'] ?? '', 100),
+            'secondary_href' => $secHref,
+            'tone' => $tone,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $block
+     * @return array<string, mixed>
+     */
     private static function sanitizeCtaGroup(array $block): array
     {
         $buttons = [];
@@ -543,18 +591,28 @@ final class BlockSanitizer
      */
     private static function sanitizeColumns(array $block, int $depth, int &$counter, array &$warnings): array
     {
-        $ratio = in_array(($block['ratio'] ?? '50-50'), ['50-50', '60-40', '40-60', '33-33-33'], true)
-            ? (string) $block['ratio']
+        $rawLayout = (string) ($block['layout'] ?? $block['ratio'] ?? '50-50');
+        $layout = in_array($rawLayout, ['50-50', '60-40', '40-60', '66-33', '33-66', '33-33-33'], true)
+            ? $rawLayout
             : '50-50';
         $rawCols = is_array($block['columns'] ?? null) ? array_slice($block['columns'], 0, 3) : [];
         $columns = [];
         foreach ($rawCols as $col) {
-            $columns[] = is_array($col)
-                ? self::sanitizeBlockList($col, $depth + 1, $counter, $warnings)
-                : [];
+            if (is_array($col) && isset($col['blocks']) && is_array($col['blocks'])) {
+                $columns[] = [
+                    'id' => self::sanitizeId($col['id'] ?? null),
+                    'blocks' => self::sanitizeBlockList($col['blocks'], $depth + 1, $counter, $warnings),
+                ];
+            } else {
+                $columns[] = [
+                    'id' => self::sanitizeId(null),
+                    'blocks' => is_array($col) ? self::sanitizeBlockList($col, $depth + 1, $counter, $warnings) : [],
+                ];
+            }
         }
         return [
-            'ratio' => $ratio,
+            'layout' => $layout,
+            'ratio' => $layout,
             'columns' => $columns,
         ];
     }
@@ -630,6 +688,7 @@ final class BlockSanitizer
             }
         }
         return [
+            'heading' => self::sanitizePlainText($block['heading'] ?? '', 200),
             'emit_schema' => (bool) ($block['emit_schema'] ?? false),
             'items' => $items,
         ];
@@ -641,9 +700,11 @@ final class BlockSanitizer
      */
     private static function sanitizeQuote(array $block): array
     {
+        $citation = self::sanitizePlainText($block['citation'] ?? $block['attribution'] ?? '', 150);
         return [
             'text' => self::sanitizePlainText($block['text'] ?? '', 2000),
-            'attribution' => self::sanitizePlainText($block['attribution'] ?? '', 150),
+            'citation' => $citation,
+            'attribution' => $citation,
             'role' => self::sanitizePlainText($block['role'] ?? '', 120),
         ];
     }
@@ -655,13 +716,14 @@ final class BlockSanitizer
      */
     private static function sanitizeSystemEmbed(array $block, array &$warnings): ?array
     {
-        $embed = (string) ($block['embed'] ?? '');
+        $embed = (string) ($block['embed_key'] ?? $block['embed'] ?? '');
         if (!in_array($embed, self::ALLOWED_SYSTEM_EMBEDS, true)) {
             $warnings[] = "Unsupported system_embed '{$embed}' skipped.";
             return null;
         }
         return [
             'embed' => $embed,
+            'embed_key' => $embed,
             'heading' => self::sanitizePlainText($block['heading'] ?? '', 200),
         ];
     }
@@ -707,7 +769,9 @@ final class BlockSanitizer
             }
             if (is_array($block['columns'] ?? null)) {
                 foreach ($block['columns'] as $col) {
-                    if (is_array($col)) {
+                    if (is_array($col) && isset($col['blocks']) && is_array($col['blocks'])) {
+                        self::walkForMedia($col['blocks'], $refs);
+                    } elseif (is_array($col)) {
                         self::walkForMedia($col, $refs);
                     }
                 }
@@ -738,6 +802,12 @@ final class BlockSanitizer
             if (isset($block['href'])) {
                 $addIfInternal($block['href']);
             }
+            if (isset($block['button_href'])) {
+                $addIfInternal($block['button_href']);
+            }
+            if (isset($block['secondary_href'])) {
+                $addIfInternal($block['secondary_href']);
+            }
             if (is_array($block['buttons'] ?? null)) {
                 foreach ($block['buttons'] as $btn) {
                     if (is_array($btn) && isset($btn['href'])) {
@@ -757,7 +827,9 @@ final class BlockSanitizer
             }
             if (is_array($block['columns'] ?? null)) {
                 foreach ($block['columns'] as $col) {
-                    if (is_array($col)) {
+                    if (is_array($col) && isset($col['blocks']) && is_array($col['blocks'])) {
+                        self::walkForLinks($col['blocks'], $links);
+                    } elseif (is_array($col)) {
                         self::walkForLinks($col, $links);
                     }
                 }

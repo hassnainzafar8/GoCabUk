@@ -232,6 +232,7 @@ export interface CmsSeoMeta {
   og_title: string;
   og_description: string;
   og_image_url: string;
+  og_image_id?: number | null;
   og_image_media_id?: number | null;
   og_image_alt: string;
   schema_json?: Record<string, unknown> | null;
@@ -275,6 +276,7 @@ export interface CmsPageDetail extends CmsPageSummary {
   draft_blocks_json: CmsBlock[] | null;
   draft_updated_at: string | null;
   featured_media_id: number | null;
+  featured_media_url?: string | null;
   last_edited_note: string | null;
   source_component: string | null;
   seo: CmsSeoMeta;
@@ -293,10 +295,12 @@ export interface CmsRevision {
   version_number: number;
   title: string;
   h1: string;
-  blocks_json: CmsBlock[];
-  seo_snapshot_json: Record<string, unknown> | null;
+  blocks_json?: CmsBlock[];
+  block_count?: number;
+  seo_snapshot_json?: Record<string, unknown> | null;
   change_note: string | null;
   created_by_name: string | null;
+  author_name?: string | null;
   created_at: string;
 }
 

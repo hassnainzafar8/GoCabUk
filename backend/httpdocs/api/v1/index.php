@@ -165,6 +165,7 @@ $router->post('/admin/cms/pages/{id}/trash', static fn (array $params) => $cmsPa
 $router->post('/admin/cms/pages/{id}/restore', static fn (array $params) => $cmsPageController->restore($params));
 $router->post('/admin/cms/pages/{id}/duplicate', static fn (array $params) => $cmsPageController->duplicate($params));
 $router->post('/admin/cms/pages/{id}/switch-mode', static fn (array $params) => $cmsPageController->switchMode($params));
+$router->post('/admin/cms/pages/{id}/import-static-content', static fn (array $params) => $cmsPageController->importStaticContent($params));
 $router->post('/admin/cms/pages/{id}/preview-token', static fn (array $params) => $cmsPageController->createPreviewToken($params));
 $router->delete('/admin/cms/pages/{id}/preview-token/{tokenId}', static fn (array $params) => $cmsPageController->revokePreviewToken($params));
 $router->get('/admin/cms/pages/{id}/revisions', static fn (array $params) => $cmsPageController->revisions($params));

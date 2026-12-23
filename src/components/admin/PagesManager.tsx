@@ -5,10 +5,12 @@ import {
   ArrowLeft,
   CheckCircle2,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   FilePlus2,
   History,
+  Image as ImageIcon,
   Lock,
   RefreshCw,
   RotateCcw,
@@ -20,12 +22,14 @@ import {
 } from 'lucide-react';
 import {
   archiveCmsPage,
+  checkPageSlug,
   createCmsPage,
   createPreviewToken,
   duplicateCmsPage,
   fetchCmsPage,
   fetchCmsPages,
   fetchPatterns,
+  importStaticContent,
   publishCmsPage,
   restoreCmsPage,
   switchCmsPageMode,
@@ -116,6 +120,7 @@ export function PagesManager({
   const canDelete = user.permissions.includes('cms.delete');
   const canEditSeo = user.permissions.includes('seo.manage') || canManage;
   const canManageMedia = user.permissions.includes('media.manage');
+  const isAdminRole = user.roles.includes('super_admin') || user.roles.includes('admin');
 
   // List view state
   const [pages, setPages] = useState<CmsPageSummary[]>([]);
@@ -129,6 +134,8 @@ export function PagesManager({
   const [createOpen, setCreateOpen] = useState(openCreateOnMount);
   const [newTitle, setNewTitle] = useState('');
   const [newSlug, setNewSlug] = useState('');
+  const [newSlugEdited, setNewSlugEdited] = useState(false);
+  const [newSlugStatus, setNewSlugStatus] = useState<{ checking: boolean; available: boolean; message?: string } | null>(null);
   const [creating, setCreating] = useState(false);
 
   // Active page editor
@@ -137,11 +144,16 @@ export function PagesManager({
   const [patterns, setPatterns] = useState<CmsPattern[]>([]);
   const [titleDraft, setTitleDraft] = useState('');
   const [h1Draft, setH1Draft] = useState('');
+  const [slugDraft, setSlugDraft] = useState('');
+  const [slugCheck, setSlugCheck] = useState<{ checking: boolean; available: boolean; message?: string } | null>(null);
   const [excerptDraft, setExcerptDraft] = useState('');
+  const [featuredMediaIdDraft, setFeaturedMediaIdDraft] = useState<number | null>(null);
+  const [featuredMediaUrlDraft, setFeaturedMediaUrlDraft] = useState<string | null>(null);
   const [blocksDraft, setBlocksDraft] = useState<CmsBlock[]>([]);
   const [seoDraft, setSeoDraft] = useState<CmsSeoMeta>(EMPTY_SEO);
   const [changeNote, setChangeNote] = useState('');
   const [saving, setSaving] = useState(false);
+  const [importingContent, setImportingContent] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [revisionsOpen, setRevisionsOpen] = useState(false);
 
@@ -151,6 +163,8 @@ export function PagesManager({
   // Confirmation dialogs
   const [confirmTrash, setConfirmTrash] = useState<CmsPageSummary | null>(null);
   const [confirmModeSwitch, setConfirmModeSwitch] = useState<CmsRenderMode | null>(null);
+  const [confirmPublishContentLive, setConfirmPublishContentLive] = useState(false);
+  const [confirmReloadStatic, setConfirmReloadStatic] = useState(false);
   const [busyAction, setBusyAction] = useState(false);
 
   useEffect(() => {
@@ -159,6 +173,62 @@ export function PagesManager({
       onCreateConsumed?.();
     }
   }, [openCreateOnMount, onCreateConsumed]);
+
+  // Debounced slug check for Create modal
+  useEffect(() => {
+    if (!createOpen) {
+      setNewSlugStatus(null);
+      return;
+    }
+    const candidate = slugify(newSlug || newTitle);
+    if (!candidate) {
+      setNewSlugStatus(null);
+      return;
+    }
+    setNewSlugStatus({ checking: true, available: true });
+    const timer = window.setTimeout(() => {
+      checkPageSlug(candidate)
+        .then((res) => {
+          setNewSlugStatus({
+            checking: false,
+            available: res.available,
+            message: res.available
+              ? `URL /${res.normalized} is available.`
+              : `URL /${res.normalized} is already in use.`,
+          });
+        })
+        .catch(() => setNewSlugStatus(null));
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [createOpen, newSlug, newTitle]);
+
+  // Debounced slug check for Editor (non-locked routes only)
+  useEffect(() => {
+    if (!activePage || activePage.is_locked_system_route) {
+      setSlugCheck(null);
+      return;
+    }
+    const candidate = slugify(slugDraft);
+    if (!candidate || candidate === activePage.slug) {
+      setSlugCheck(null);
+      return;
+    }
+    setSlugCheck({ checking: true, available: true });
+    const timer = window.setTimeout(() => {
+      checkPageSlug(candidate, activePage.id)
+        .then((res) => {
+          setSlugCheck({
+            checking: false,
+            available: res.available,
+            message: res.available
+              ? `URL /${res.normalized} is available.`
+              : `URL /${res.normalized} is already used by another page.`,
+          });
+        })
+        .catch(() => setSlugCheck(null));
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [activePage, slugDraft]);
 
   const loadList = useCallback(async () => {
     setLoading(true);
@@ -188,6 +258,26 @@ export function PagesManager({
     onBreadcrumbChange?.(activePage ? activePage.title : undefined);
   }, [activePage, onBreadcrumbChange]);
 
+  const applyPageToEditor = (p: CmsPageDetail) => {
+    setActivePage(p);
+    setTitleDraft(p.title);
+    setH1Draft(p.h1);
+    setSlugDraft(p.slug);
+    setExcerptDraft(p.excerpt ?? '');
+    setFeaturedMediaIdDraft(p.featured_media_id ?? null);
+    setFeaturedMediaUrlDraft(p.featured_media_url ?? null);
+    const draftBlocks = p.draft_blocks_json ?? (p as unknown as { draft_blocks?: CmsBlock[] | null }).draft_blocks;
+    const liveBlocks = p.blocks_json ?? (p as unknown as { blocks?: CmsBlock[] }).blocks;
+    setBlocksDraft(
+      Array.isArray(draftBlocks) && draftBlocks.length > 0
+        ? draftBlocks
+        : Array.isArray(liveBlocks)
+          ? liveBlocks
+          : []
+    );
+    setSeoDraft({ ...EMPTY_SEO, ...p.seo });
+  };
+
   const openEditor = async (id: number) => {
     setLoading(true);
     try {
@@ -196,22 +286,12 @@ export function PagesManager({
         fetchPatterns().catch(() => ({ patterns: [] })),
       ]);
       const p = pageRes.page;
-      setActivePage(p);
+      applyPageToEditor(p);
       setPatterns(patRes.patterns);
-      setTitleDraft(p.title);
-      setH1Draft(p.h1);
-      setExcerptDraft(p.excerpt);
-      setBlocksDraft(
-        Array.isArray(p.draft_blocks_json) && p.draft_blocks_json.length > 0
-          ? p.draft_blocks_json
-          : Array.isArray(p.blocks_json)
-            ? p.blocks_json
-            : []
-      );
-      setSeoDraft({ ...EMPTY_SEO, ...p.seo });
       setChangeNote('');
       setPreviewUrl(null);
-      setEditorTab(p.render_mode === 'cms_blocks' ? 'content' : 'seo');
+      setSlugCheck(null);
+      setEditorTab('content');
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Could not open page editor.');
@@ -225,6 +305,14 @@ export function PagesManager({
     e.preventDefault();
     if (!newTitle.trim()) return;
     const slug = slugify(newSlug || newTitle);
+    if (!slug) {
+      onNotify('error', 'Enter a valid URL slug.');
+      return;
+    }
+    if (newSlugStatus && !newSlugStatus.checking && !newSlugStatus.available) {
+      onNotify('error', 'That URL slug is already in use. Choose a unique slug.');
+      return;
+    }
     setCreating(true);
     try {
       const res = await createCmsPage({
@@ -243,6 +331,7 @@ export function PagesManager({
       setCreateOpen(false);
       setNewTitle('');
       setNewSlug('');
+      setNewSlugEdited(false);
       onNotify('success', 'New draft page created.');
       await loadList();
       await openEditor(res.id);
@@ -255,59 +344,135 @@ export function PagesManager({
     }
   };
 
-  const handleSave = async (asDraft: boolean) => {
-    if (!activePage) return;
+  const handleImportStatic = async (overwriteDraft = false) => {
+    if (!activePage || !canManage) return;
+    setImportingContent(true);
+    try {
+      const res = await importStaticContent(activePage.id, overwriteDraft);
+      applyPageToEditor(res.page);
+      setConfirmReloadStatic(false);
+      setEditorTab('content');
+      onNotify(
+        'success',
+        `Loaded ${res.extracted.block_count} content block(s) into a safe draft. Your live page is unchanged until you publish content live.`
+      );
+      await loadList();
+    } catch (err) {
+      if (!onAuthFailure(err)) {
+        onNotify('error', err instanceof Error ? err.message : 'Could not load existing page content.');
+      }
+      setConfirmReloadStatic(false);
+    } finally {
+      setImportingContent(false);
+    }
+  };
+
+  const handleSave = async (asDraft: boolean): Promise<boolean> => {
+    if (!activePage) return false;
+    const normalizedSlug = slugify(slugDraft);
+    if (!activePage.is_locked_system_route && normalizedSlug !== activePage.slug) {
+      if (!normalizedSlug) {
+        onNotify('error', 'URL slug cannot be empty.');
+        return false;
+      }
+      if (slugCheck && !slugCheck.checking && !slugCheck.available) {
+        onNotify('error', 'URL slug is already used by another page.');
+        return false;
+      }
+    }
+
     setSaving(true);
     try {
-      if (activePage.render_mode === 'cms_blocks' && canManage) {
+      const hasContentBlocksToSave =
+        activePage.render_mode === 'cms_blocks' || blocksDraft.length > 0;
+      let latestPage: CmsPageDetail | undefined;
+
+      if (canManage) {
         const res = await updateCmsPage(activePage.id, {
           title: titleDraft,
           h1: h1Draft,
           excerpt: excerptDraft,
-          blocks_json: blocksDraft,
-          save_as_draft: asDraft,
+          featured_media_id: featuredMediaIdDraft,
+          ...(!activePage.is_locked_system_route && normalizedSlug && normalizedSlug !== activePage.slug
+            ? { slug: normalizedSlug }
+            : {}),
+          ...(hasContentBlocksToSave ? { blocks_json: blocksDraft, save_as_draft: asDraft } : {}),
           lock_version: activePage.lock_version,
           change_note: changeNote || undefined,
         });
-        setActivePage((prev) =>
-          prev ? { ...prev, lock_version: res.lock_version, title: titleDraft, h1: h1Draft, excerpt: excerptDraft } : prev
-        );
-      } else if (canManage) {
-        // For static/overlay pages update basic CMS record metadata safely without touching body
-        const res = await updateCmsPage(activePage.id, {
-          title: titleDraft,
-          excerpt: excerptDraft,
-          lock_version: activePage.lock_version,
-          change_note: changeNote || undefined,
-        });
-        setActivePage((prev) =>
-          prev ? { ...prev, lock_version: res.lock_version, title: titleDraft, excerpt: excerptDraft } : prev
-        );
+        latestPage = res.page;
+        if (res.warnings && res.warnings.length > 0) {
+          onNotify('warning', `Saved with note: ${res.warnings[0]}`);
+        }
       }
 
       if (canEditSeo) {
-        await updateCmsPageSeo(activePage.id, seoDraft);
+        const seoRes = await updateCmsPageSeo(activePage.id, seoDraft);
+        if (seoRes.page) {
+          latestPage = seoRes.page;
+        }
       }
+
+      if (latestPage) {
+        applyPageToEditor(latestPage);
+      } else {
+        setActivePage((prev) =>
+          prev
+            ? {
+                ...prev,
+                title: titleDraft,
+                h1: h1Draft,
+                excerpt: excerptDraft,
+                featured_media_id: featuredMediaIdDraft,
+                featured_media_url: featuredMediaUrlDraft,
+              }
+            : prev
+        );
+      }
+
       setChangeNote('');
       onNotify('success', asDraft ? 'Draft and SEO settings saved.' : 'Changes saved.');
       await loadList();
+      return true;
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Save failed.');
       }
+      return false;
     } finally {
       setSaving(false);
     }
   };
 
-  const handlePublish = async () => {
+  const handlePublish = async (options: {
+    publish_mode?: 'keep' | 'seo_overlay' | 'cms_blocks';
+    confirm_content_live?: boolean;
+  } = {}) => {
     if (!activePage || !canPublish) return;
     setBusyAction(true);
     try {
-      await handleSave(false);
-      await publishCmsPage(activePage.id, { change_note: changeNote || 'Published via CMS' });
-      onNotify('success', 'Page published.');
-      await openEditor(activePage.id);
+      const saved = await handleSave(false);
+      if (!saved) return;
+
+      const res = await publishCmsPage(activePage.id, {
+        change_note: changeNote || (options.confirm_content_live ? 'Published edited content live' : 'Published via CMS'),
+        publish_mode: options.publish_mode ?? 'keep',
+        confirm_content_live: options.confirm_content_live ?? false,
+      });
+      setConfirmPublishContentLive(false);
+      if (res.page) {
+        applyPageToEditor(res.page);
+      } else {
+        await openEditor(activePage.id);
+      }
+      onNotify(
+        'success',
+        options.confirm_content_live
+          ? 'Edited content and SEO published live.'
+          : options.publish_mode === 'seo_overlay'
+            ? 'SEO metadata published live with original page layout preserved.'
+            : 'Page published.'
+      );
       await loadList();
     } catch (err) {
       if (!onAuthFailure(err)) {
@@ -322,10 +487,10 @@ export function PagesManager({
     if (!activePage) return;
     try {
       const target =
-        activePage.render_mode === 'seo_overlay_static'
-          ? 'seo_overlay_static'
-          : activePage.render_mode === 'cms_blocks'
-            ? 'cms_blocks'
+        blocksDraft.length > 0
+          ? 'cms_blocks'
+          : activePage.render_mode === 'seo_overlay_static'
+            ? 'seo_overlay_static'
             : 'default';
       const res = await createPreviewToken(activePage.id, { render_target: target });
       setPreviewUrl(res.preview_url);
@@ -341,16 +506,39 @@ export function PagesManager({
     if (!activePage || !confirmModeSwitch) return;
     setBusyAction(true);
     try {
-      await switchCmsPageMode(activePage.id, confirmModeSwitch, true);
+      const res = await switchCmsPageMode(activePage.id, confirmModeSwitch, true);
       onNotify('success', `Render mode updated to ${MODE_LABELS[confirmModeSwitch]}.`);
       setConfirmModeSwitch(null);
-      await openEditor(activePage.id);
+      if (res.page) {
+        applyPageToEditor(res.page);
+      } else {
+        await openEditor(activePage.id);
+      }
       await loadList();
     } catch (err) {
       if (!onAuthFailure(err)) {
         onNotify('error', err instanceof Error ? err.message : 'Could not switch render mode.');
       }
       setConfirmModeSwitch(null);
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleUnpublish = async (pageId: number) => {
+    setBusyAction(true);
+    try {
+      const res = await unpublishCmsPage(pageId);
+      onNotify('info', 'Page unpublished. All content and SEO metadata were preserved.');
+      if (activePage?.id === pageId) {
+        if (res.page) applyPageToEditor(res.page);
+        else await openEditor(pageId);
+      }
+      await loadList();
+    } catch (err) {
+      if (!onAuthFailure(err)) {
+        onNotify('error', err instanceof Error ? err.message : 'Could not unpublish page.');
+      }
     } finally {
       setBusyAction(false);
     }
@@ -378,6 +566,10 @@ export function PagesManager({
   /* ---------------- Editor View ---------------- */
   if (activePage) {
     const isProtectedStatic = activePage.render_mode !== 'cms_blocks';
+    const hasLoadedBlocks = blocksDraft.length > 0;
+    const canUnpublishThis =
+      activePage.status === 'published' && (!activePage.is_locked_system_route || isAdminRole);
+
     return (
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE3EA] bg-white p-4">
@@ -392,7 +584,7 @@ export function PagesManager({
             </button>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-lg font-bold text-[#10243A]">{activePage.title}</h1>
+                <h1 className="truncate text-lg font-bold text-[#10243A]">{titleDraft || activePage.title}</h1>
                 <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold capitalize ${STATUS_BADGE[activePage.status]}`}>
                   {activePage.status}
                 </span>
@@ -400,8 +592,13 @@ export function PagesManager({
                   {isProtectedStatic && <ShieldCheck className="h-3 w-3 text-[#0F7E69]" />}
                   {MODE_LABELS[activePage.render_mode]}
                 </span>
+                {activePage.has_draft && (
+                  <span className="rounded border border-[#F5D08A] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#854D0E]">
+                    Unpublished draft
+                  </span>
+                )}
               </div>
-              <p className="truncate text-xs text-[#6C7A89]">{activePage.path}</p>
+              <p className="truncate font-mono text-xs text-[#6C7A89]">{activePage.path}</p>
             </div>
           </div>
 
@@ -425,23 +622,43 @@ export function PagesManager({
             {(canManage || canEditSeo) && (
               <button
                 type="button"
-                onClick={() => void handleSave(activePage.status === 'published')}
+                onClick={() => void handleSave(true)}
                 disabled={saving}
                 className="inline-flex items-center gap-1.5 rounded-md border border-[#10243A] px-3 py-1.5 text-xs font-semibold text-[#10243A] hover:bg-[#F3F6F8] disabled:opacity-50"
               >
                 <Save className="h-3.5 w-3.5" />
-                {saving ? 'Saving…' : activePage.status === 'published' ? 'Save Draft' : 'Save'}
+                {saving ? 'Saving…' : 'Save Draft'}
+              </button>
+            )}
+            {canPublish && isProtectedStatic && hasLoadedBlocks && (
+              <button
+                type="button"
+                onClick={() => void handlePublish({ publish_mode: 'seo_overlay' })}
+                disabled={busyAction || saving}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#0F7E69] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F7E69] hover:bg-[#EBF7F4] disabled:opacity-50"
+              >
+                Publish SEO Only
               </button>
             )}
             {canPublish && (
               <button
                 type="button"
-                onClick={() => void handlePublish()}
+                onClick={() => {
+                  if (isProtectedStatic && hasLoadedBlocks) {
+                    setConfirmPublishContentLive(true);
+                  } else if (activePage.render_mode === 'prerender_static') {
+                    void handlePublish({ publish_mode: 'seo_overlay' });
+                  } else {
+                    void handlePublish();
+                  }
+                }}
                 disabled={busyAction || saving}
                 className="inline-flex items-center gap-1.5 rounded-md bg-[#0F7E69] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0C6957] disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
-                Publish
+                {isProtectedStatic && hasLoadedBlocks
+                  ? 'Publish Content Live'
+                  : 'Publish'}
               </button>
             )}
           </div>
@@ -461,50 +678,74 @@ export function PagesManager({
           </div>
         )}
 
-        {/* Critical Preservation Banner for Existing 45 Static Pages */}
+        {/* Protection Banner for Existing Static Pages */}
         {isProtectedStatic && (
           <div className="flex flex-col gap-3 rounded-xl border border-[#B6E0D6] bg-[#EBF7F4] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5 text-sm text-[#0F5E4F]">
               <Lock className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
                 <p className="font-semibold">
-                  Existing Public Page Layout Protected ({MODE_LABELS[activePage.render_mode]})
+                  {hasLoadedBlocks
+                    ? 'Draft Content Loaded — Live Page Still Protected'
+                    : `Existing Public Page Layout Protected (${MODE_LABELS[activePage.render_mode]})`}
                 </p>
                 <p className="mt-0.5 text-xs leading-relaxed">
-                  This page keeps its original GO CAB UK HTML, forms, images, tables, FAQs, and structured data intact.
-                  Use the <strong>SEO &amp; Social</strong> tab below to update titles, descriptions, canonicals, robots, and Open Graph tags safely via SEO Overlay mode.
+                  {hasLoadedBlocks
+                    ? 'Your edits are saved safely in draft mode. Click Preview to review, Publish SEO Only to keep the original layout, or Publish Content Live to replace the live body with your edited blocks.'
+                    : 'Your original live HTML stays untouched until you explicitly publish edited content. Click "Load Existing Page Content" to pull the current text, headings, lists, links, images, and FAQs into the editor as a safe draft.'}
                 </p>
               </div>
             </div>
-            {canPublish && activePage.render_mode === 'prerender_static' && (
-              <button
-                type="button"
-                onClick={() => setConfirmModeSwitch('seo_overlay_static')}
-                className="shrink-0 rounded-md bg-[#0F7E69] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0C6957]"
-              >
-                Enable SEO Overlay
-              </button>
-            )}
+            <div className="flex shrink-0 flex-wrap gap-2">
+              {canManage && !hasLoadedBlocks && (
+                <button
+                  type="button"
+                  disabled={importingContent}
+                  onClick={() => void handleImportStatic(false)}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0F7E69] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0C6957] disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  {importingContent ? 'Loading…' : 'Load Existing Page Content'}
+                </button>
+              )}
+              {canManage && hasLoadedBlocks && (
+                <button
+                  type="button"
+                  disabled={importingContent}
+                  onClick={() => setConfirmReloadStatic(true)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#0F7E69] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F7E69] hover:bg-[#EBF7F4]"
+                >
+                  Reload from Original HTML
+                </button>
+              )}
+              {canPublish && activePage.render_mode === 'prerender_static' && !hasLoadedBlocks && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmModeSwitch('seo_overlay_static')}
+                  className="rounded-md border border-[#0F7E69] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F7E69] hover:bg-[#EBF7F4]"
+                >
+                  Enable SEO Overlay Only
+                </button>
+              )}
+            </div>
           </div>
         )}
 
         {/* Editor Tabs */}
-        <div className="flex border-b border-[#DCE3EA] gap-1">
-          {!isProtectedStatic && (
-            <button
-              type="button"
-              onClick={() => setEditorTab('content')}
-              className={`border-b-2 px-4 py-2 text-sm font-semibold ${
-                editorTab === 'content' ? 'border-[#0F7E69] text-[#10243A]' : 'border-transparent text-[#6C7A89]'
-              }`}
-            >
-              Content Blocks
-            </button>
-          )}
+        <div className="flex border-b border-[#DCE3EA] gap-1 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => setEditorTab('content')}
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
+              editorTab === 'content' ? 'border-[#0F7E69] text-[#10243A]' : 'border-transparent text-[#6C7A89]'
+            }`}
+          >
+            Content Editor
+          </button>
           <button
             type="button"
             onClick={() => setEditorTab('seo')}
-            className={`border-b-2 px-4 py-2 text-sm font-semibold ${
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
               editorTab === 'seo' ? 'border-[#0F7E69] text-[#10243A]' : 'border-transparent text-[#6C7A89]'
             }`}
           >
@@ -513,7 +754,7 @@ export function PagesManager({
           <button
             type="button"
             onClick={() => setEditorTab('settings')}
-            className={`border-b-2 px-4 py-2 text-sm font-semibold ${
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
               editorTab === 'settings' ? 'border-[#0F7E69] text-[#10243A]' : 'border-transparent text-[#6C7A89]'
             }`}
           >
@@ -521,38 +762,123 @@ export function PagesManager({
           </button>
         </div>
 
-        {editorTab === 'content' && !isProtectedStatic && (
+        {editorTab === 'content' && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#DCE3EA] bg-white p-5 space-y-3">
+            <div className="rounded-xl border border-[#DCE3EA] bg-white p-5 space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="text-xs font-semibold text-[#10243A]">Page Title</label>
+                  <input
+                    type="text"
+                    value={titleDraft}
+                    disabled={!canManage}
+                    onChange={(e) => setTitleDraft(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-base font-semibold text-[#10243A] disabled:bg-[#F3F6F8]"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-[#10243A]">Primary H1 Heading</label>
+                  <input
+                    type="text"
+                    value={h1Draft}
+                    disabled={!canManage}
+                    onChange={(e) => setH1Draft(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm disabled:bg-[#F3F6F8]"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="text-xs font-semibold text-[#10243A]">Page Title</label>
-                <input
-                  type="text"
-                  value={titleDraft}
+                <label className="text-xs font-semibold text-[#10243A]">Short Summary / Excerpt</label>
+                <textarea
+                  rows={2}
+                  value={excerptDraft}
                   disabled={!canManage}
-                  onChange={(e) => setTitleDraft(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-base font-semibold text-[#10243A]"
+                  onChange={(e) => setExcerptDraft(e.target.value)}
+                  placeholder="Brief page summary used internally and as fallback snippet…"
+                  className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm disabled:bg-[#F3F6F8]"
                 />
               </div>
+
+              {/* Featured Image Picker */}
               <div>
-                <label className="text-xs font-semibold text-[#10243A]">Primary H1 Heading</label>
-                <input
-                  type="text"
-                  value={h1Draft}
-                  disabled={!canManage}
-                  onChange={(e) => setH1Draft(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm"
-                />
+                <label className="block text-xs font-semibold text-[#10243A]">Featured Image</label>
+                <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                  {featuredMediaUrlDraft ? (
+                    <img
+                      src={featuredMediaUrlDraft}
+                      alt={titleDraft || 'Featured image'}
+                      className="h-20 w-32 rounded-md border border-[#DCE3EA] object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-20 w-32 items-center justify-center rounded-md border border-dashed border-[#C7D3DF] bg-[#F8FAFC] text-[11px] text-[#6C7A89]">
+                      No image
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {canManage && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPickerCb(() => (src: string, _alt: string, mediaId: number) => {
+                            setFeaturedMediaIdDraft(mediaId);
+                            setFeaturedMediaUrlDraft(src);
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-semibold text-[#10243A] hover:bg-[#F3F6F8]"
+                      >
+                        <ImageIcon className="h-3.5 w-3.5" />
+                        {featuredMediaUrlDraft ? 'Change Featured Image' : 'Choose Featured Image'}
+                      </button>
+                    )}
+                    {canManage && featuredMediaIdDraft !== null && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFeaturedMediaIdDraft(null);
+                          setFeaturedMediaUrlDraft(null);
+                        }}
+                        className="rounded-md border border-[#F2C6C2] px-3 py-1.5 text-xs font-medium text-[#B42318] hover:bg-[#FEF3F2]"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <BlockEditor
-              blocks={blocksDraft}
-              patterns={patterns}
-              canEdit={canManage}
-              onChange={setBlocksDraft}
-              onPickImage={(cb) => setPickerCb(() => cb)}
-            />
+            {isProtectedStatic && !hasLoadedBlocks ? (
+              <div className="rounded-xl border border-dashed border-[#9DB1C6] bg-white p-8 text-center space-y-3">
+                <p className="text-base font-semibold text-[#10243A]">
+                  Load this page&apos;s existing content to edit sections
+                </p>
+                <p className="mx-auto max-w-xl text-xs leading-relaxed text-[#506072]">
+                  We&apos;ll extract the existing headings (H2–H4), paragraphs, inline links, bullet lists,
+                  images with alt text, tables, FAQs, and buttons into a private draft. The live page on
+                  staging will not change until you click <strong>Publish Content Live</strong>.
+                </p>
+                {canManage && (
+                  <button
+                    type="button"
+                    disabled={importingContent}
+                    onClick={() => void handleImportStatic(false)}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0F7E69] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0C6957] disabled:opacity-50"
+                  >
+                    <Download className="h-4 w-4" />
+                    {importingContent ? 'Loading Existing Content…' : 'Load Existing Page Content into Editor'}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <BlockEditor
+                blocks={blocksDraft}
+                patterns={patterns}
+                canEdit={canManage}
+                onChange={setBlocksDraft}
+                onPickImage={(cb) => setPickerCb(() => cb)}
+              />
+            )}
           </div>
         )}
 
@@ -561,10 +887,15 @@ export function PagesManager({
             seo={seoDraft}
             pageTitle={titleDraft}
             pagePath={activePage.path}
+            slug={slugDraft}
+            isLockedRoute={activePage.is_locked_system_route}
+            featuredImageUrl={featuredMediaUrlDraft}
             h1={h1Draft}
             blocks={blocksDraft}
-            isStaticPage={isProtectedStatic}
+            isStaticPage={isProtectedStatic && !hasLoadedBlocks}
             canEdit={canEditSeo}
+            slugAvailability={slugCheck}
+            onSlugChange={(val) => setSlugDraft(slugify(val))}
             onChange={setSeoDraft}
             onOpenMediaPicker={() =>
               setPickerCb(() => (src: string, alt: string, mediaId: number) => {
@@ -572,6 +903,7 @@ export function PagesManager({
                   ...prev,
                   og_image_url: src,
                   og_image_alt: prev.og_image_alt || alt,
+                  og_image_id: mediaId,
                   og_image_media_id: mediaId,
                 }));
               })
@@ -589,17 +921,28 @@ export function PagesManager({
                   value={titleDraft}
                   disabled={!canManage}
                   onChange={(e) => setTitleDraft(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm disabled:bg-[#F3F6F8]"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#10243A]">Canonical Path (Read-Only for Locked Routes)</label>
-                <input
-                  type="text"
-                  value={activePage.path}
-                  disabled
-                  className="mt-1 w-full rounded-md border border-[#DCE3EA] bg-[#F3F6F8] px-3 py-2 text-sm font-mono text-[#506072]"
-                />
+                <label className="text-xs font-semibold text-[#10243A]">
+                  URL Slug {activePage.is_locked_system_route ? '(Read-Only for Protected System Routes)' : ''}
+                </label>
+                <div className="mt-1 flex items-center rounded-md border border-[#DCE3EA] bg-[#F8FAFC]">
+                  <span className="px-2.5 text-xs text-[#6C7A89]">/</span>
+                  <input
+                    type="text"
+                    value={activePage.is_locked_system_route ? activePage.path.replace(/^\/|\/$/g, '') : slugDraft}
+                    disabled={!canManage || activePage.is_locked_system_route}
+                    onChange={(e) => setSlugDraft(slugify(e.target.value))}
+                    className="w-full rounded-r-md bg-white px-2.5 py-2 text-sm font-mono text-[#10243A] focus:outline-none disabled:bg-[#F3F6F8] disabled:text-[#506072]"
+                  />
+                </div>
+                {slugCheck && !activePage.is_locked_system_route && (
+                  <p className={`mt-1 text-[11px] font-medium ${slugCheck.checking ? 'text-[#6C7A89]' : slugCheck.available ? 'text-[#0F5E4F]' : 'text-[#B42318]'}`}>
+                    {slugCheck.checking ? 'Checking URL availability…' : slugCheck.message}
+                  </p>
+                )}
               </div>
             </div>
             <div>
@@ -609,7 +952,7 @@ export function PagesManager({
                 value={excerptDraft}
                 disabled={!canManage}
                 onChange={(e) => setExcerptDraft(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm disabled:bg-[#F3F6F8]"
               />
             </div>
             <div>
@@ -620,32 +963,31 @@ export function PagesManager({
                 disabled={!canManage}
                 placeholder="Describe what you updated for revision history…"
                 onChange={(e) => setChangeNote(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm disabled:bg-[#F3F6F8]"
               />
             </div>
 
             {canPublish && (
               <div className="flex flex-wrap items-center gap-2 border-t border-[#E7EDF2] pt-4">
-                {activePage.status === 'published' && !activePage.is_locked_system_route && (
+                {canUnpublishThis && (
                   <button
                     type="button"
-                    onClick={async () => {
-                      await unpublishCmsPage(activePage.id);
-                      onNotify('info', 'Page unpublished.');
-                      await openEditor(activePage.id);
-                    }}
-                    className="rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
+                    disabled={busyAction}
+                    onClick={() => void handleUnpublish(activePage.id)}
+                    className="rounded-md border border-[#F5D08A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-semibold text-[#854D0E] hover:bg-[#FEF3C7] disabled:opacity-50"
                   >
-                    Unpublish
+                    Unpublish (Keep Content)
                   </button>
                 )}
                 {!activePage.is_locked_system_route && (
                   <button
                     type="button"
                     onClick={async () => {
-                      await archiveCmsPage(activePage.id);
+                      const res = await archiveCmsPage(activePage.id);
                       onNotify('info', 'Page archived.');
-                      await openEditor(activePage.id);
+                      if (res.page) applyPageToEditor(res.page);
+                      else await openEditor(activePage.id);
+                      await loadList();
                     }}
                     className="inline-flex items-center gap-1 rounded-md border border-[#DCE3EA] px-3 py-1.5 text-xs font-medium text-[#344252] hover:bg-[#F3F6F8]"
                   >
@@ -715,6 +1057,27 @@ export function PagesManager({
           busy={busyAction}
           onConfirm={() => void handleSwitchMode()}
           onCancel={() => setConfirmModeSwitch(null)}
+        />
+
+        <ConfirmDialog
+          open={confirmPublishContentLive}
+          title="Publish Edited Content Live?"
+          description="This will switch this page to CMS Block mode so your edited headings, paragraphs, images, links, FAQs, and SEO settings appear on the public site. You can roll back to the original static HTML anytime from Page Settings."
+          confirmLabel="Publish Content Live"
+          busy={busyAction || saving}
+          onConfirm={() => void handlePublish({ publish_mode: 'cms_blocks', confirm_content_live: true })}
+          onCancel={() => setConfirmPublishContentLive(false)}
+        />
+
+        <ConfirmDialog
+          open={confirmReloadStatic}
+          title="Reload Draft from Original HTML?"
+          description="This replaces your current draft blocks with a fresh import from the prerendered HTML file. The live website will not change until you publish."
+          confirmLabel="Reload Draft"
+          danger
+          busy={importingContent}
+          onConfirm={() => void handleImportStatic(true)}
+          onCancel={() => setConfirmReloadStatic(false)}
         />
 
         <ConfirmDialog
@@ -806,6 +1169,7 @@ export function PagesManager({
           <thead className="border-b border-[#DCE3EA] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#506072]">
             <tr>
               <th className="px-4 py-3">Page</th>
+              <th className="px-4 py-3">SEO Title</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Mode</th>
               <th className="px-4 py-3">Updated</th>
@@ -815,13 +1179,13 @@ export function PagesManager({
           <tbody className="divide-y divide-[#EEF2F6]">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#6C7A89]">
+                <td colSpan={6} className="px-4 py-8 text-center text-sm text-[#6C7A89]">
                   Loading pages…
                 </td>
               </tr>
             ) : pages.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#6C7A89]">
+                <td colSpan={6} className="px-4 py-8 text-center text-sm text-[#6C7A89]">
                   No pages match these filters.
                 </td>
               </tr>
@@ -838,18 +1202,24 @@ export function PagesManager({
                     </button>
                     <p className="font-mono text-xs text-[#6C7A89]">{p.path}</p>
                   </td>
+                  <td className="max-w-[240px] px-4 py-3 text-xs text-[#344252]">
+                    <span className="line-clamp-2">{p.seo_title || <span className="italic text-[#98A2B3]">Not set</span>}</span>
+                  </td>
                   <td className="px-4 py-3">
                     <span className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-semibold capitalize ${STATUS_BADGE[p.status]}`}>
                       {p.status === 'published' && <CheckCircle2 className="h-3 w-3" />}
                       {p.status === 'trashed' && <AlertTriangle className="h-3 w-3" />}
                       {p.status}
                     </span>
+                    {p.has_draft && (
+                      <p className="mt-1 text-[10px] font-semibold text-[#854D0E]">Draft edits</p>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-xs text-[#344252]">
                     {MODE_LABELS[p.render_mode]}
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#6C7A89]">
-                    {p.updated_at.slice(0, 10)}
+                  <td className="px-4 py-3 text-xs text-[#6C7A89] whitespace-nowrap">
+                    {p.updated_at ? p.updated_at.slice(0, 10) : '—'}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="inline-flex items-center gap-1.5">
@@ -858,8 +1228,18 @@ export function PagesManager({
                         onClick={() => void openEditor(p.id)}
                         className="rounded border border-[#DCE3EA] px-2.5 py-1 text-xs font-semibold text-[#10243A] hover:bg-[#F3F6F8]"
                       >
-                        {p.render_mode === 'cms_blocks' ? 'Edit' : 'SEO'}
+                        Edit
                       </button>
+                      {canPublish && p.status === 'published' && (!p.is_locked_system_route || isAdminRole) && (
+                        <button
+                          type="button"
+                          onClick={() => void handleUnpublish(p.id)}
+                          className="rounded border border-[#F5D08A] bg-[#FFFBEB] px-2 py-1 text-xs font-medium text-[#854D0E] hover:bg-[#FEF3C7]"
+                          title="Unpublish without deleting content"
+                        >
+                          Unpublish
+                        </button>
+                      )}
                       {canManage && !p.is_locked_system_route && (
                         <button
                           type="button"
@@ -890,6 +1270,7 @@ export function PagesManager({
                             await loadList();
                           }}
                           className="rounded border border-[#B6E0D6] px-2 py-1 text-xs font-medium text-[#0F5E4F] hover:bg-[#EBF7F4]"
+                          title="Restore from trash"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                         </button>
@@ -924,7 +1305,7 @@ export function PagesManager({
                 value={newTitle}
                 onChange={(e) => {
                   setNewTitle(e.target.value);
-                  if (!newSlug) setNewSlug(slugify(e.target.value));
+                  if (!newSlugEdited) setNewSlug(slugify(e.target.value));
                 }}
                 placeholder="e.g. Cruise Port Transfers"
                 className="mt-1 w-full rounded-md border border-[#DCE3EA] px-3 py-2 text-sm focus:border-[#16A58A] focus:outline-none"
@@ -937,11 +1318,19 @@ export function PagesManager({
                 <input
                   type="text"
                   value={newSlug}
-                  onChange={(e) => setNewSlug(slugify(e.target.value))}
+                  onChange={(e) => {
+                    setNewSlugEdited(true);
+                    setNewSlug(slugify(e.target.value));
+                  }}
                   placeholder="cruise-port-transfers"
                   className="w-full rounded-r-md bg-white px-2 py-2 text-sm font-mono focus:outline-none"
                 />
               </div>
+              {newSlugStatus && (
+                <p className={`mt-1 text-[11px] font-medium ${newSlugStatus.checking ? 'text-[#6C7A89]' : newSlugStatus.available ? 'text-[#0F5E4F]' : 'text-[#B42318]'}`}>
+                  {newSlugStatus.checking ? 'Checking URL availability…' : newSlugStatus.message}
+                </p>
+              )}
             </div>
             <p className="text-xs text-[#6C7A89]">
               New pages start as drafts in Block Editor mode so you can build and preview before publishing.
@@ -949,14 +1338,17 @@ export function PagesManager({
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
-                onClick={() => setCreateOpen(false)}
+                onClick={() => {
+                  setCreateOpen(false);
+                  setNewSlugEdited(false);
+                }}
                 className="rounded-md border border-[#DCE3EA] px-4 py-2 text-sm font-medium text-[#344252]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                disabled={creating}
+                disabled={creating || Boolean(newSlugStatus && !newSlugStatus.checking && !newSlugStatus.available)}
                 className="rounded-md bg-[#0F7E69] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0C6957] disabled:opacity-50"
               >
                 {creating ? 'Creating…' : 'Create Draft'}

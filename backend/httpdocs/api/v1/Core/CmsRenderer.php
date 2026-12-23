@@ -438,12 +438,37 @@ final class CmsRenderer
                     $label = $escape((string) ($block['label'] ?? 'Request a Quote'));
                     $variant = (string) ($block['variant'] ?? 'primary');
                     $cls = match ($variant) {
-                        'secondary' => 'inline-flex items-center rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#193554] transition-colors',
-                        'outline' => 'inline-flex items-center rounded-md border border-[#10243A] px-5 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#F3F6F8] transition-colors',
+                        'navy' => 'inline-flex items-center rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#193554] transition-colors',
+                        'secondary', 'outline' => 'inline-flex items-center rounded-md border border-[#10243A] px-5 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#F3F6F8] transition-colors',
                         default => 'inline-flex items-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957] transition-colors',
                     };
                     $targetAttr = !empty($block['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
-                    $out[] = '<p class="my-5"><a href="' . $escape($href) . '" class="' . $cls . '"' . $targetAttr . '>' . $label . '</a></p>';
+                    $out[] = "<p class=\"my-5{$align}\"><a href=\"" . $escape($href) . '" class="' . $cls . '"' . $targetAttr . '>' . $label . '</a></p>';
+                    break;
+
+                case 'cta':
+                    $toneKey = (string) ($block['tone'] ?? 'navy');
+                    $tone = self::toneClasses($toneKey);
+                    $isDark = $toneKey === 'navy';
+                    $hCls = $isDark ? 'text-white' : 'text-[#10243A]';
+                    $pCls = $isDark ? 'text-[#C7D3DF]' : 'text-[#506072]';
+                    $btns = [];
+                    $primaryHref = BlockSanitizer::sanitizeUrl((string) ($block['button_href'] ?? '/book'), true, true) ?: '/book';
+                    $primaryLabel = trim((string) ($block['button_label'] ?? ''));
+                    if ($primaryLabel !== '') {
+                        $btns[] = '<a href="' . $escape($primaryHref) . '" class="inline-flex items-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957] transition-colors">' . $escape($primaryLabel) . '</a>';
+                    }
+                    $secLabel = trim((string) ($block['secondary_label'] ?? ''));
+                    $secHref = BlockSanitizer::sanitizeUrl((string) ($block['secondary_href'] ?? ''), true, true);
+                    if ($secLabel !== '' && $secHref !== '') {
+                        $sc = $isDark ? 'border border-white/60 text-white hover:bg-white/10' : 'border border-[#10243A] text-[#10243A] hover:bg-white';
+                        $btns[] = '<a href="' . $escape($secHref) . '" class="inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors ' . $sc . '">' . $escape($secLabel) . '</a>';
+                    }
+                    $headingHtml = !empty($block['heading']) ? '<h2 class="text-2xl font-bold ' . $hCls . '">' . $escape((string) $block['heading']) . '</h2>' : '';
+                    $bodyCopy = (string) ($block['body'] ?? $block['text'] ?? '');
+                    $textHtml = $bodyCopy !== '' ? '<p class="mt-2 max-w-2xl text-sm leading-relaxed ' . $pCls . '">' . nl2br($escape($bodyCopy), false) . '</p>' : '';
+                    $btnsHtml = $btns !== [] ? '<div class="mt-5 flex flex-wrap gap-3">' . implode('', $btns) . '</div>' : '';
+                    $out[] = "<section class=\"my-8 rounded-xl p-6 sm:p-8 {$tone}\">{$headingHtml}{$textHtml}{$btnsHtml}</section>";
                     break;
 
                 case 'cta_group':
@@ -473,16 +498,18 @@ final class CmsRenderer
                 case 'columns':
                     $cols = is_array($block['columns'] ?? null) ? $block['columns'] : [];
                     $count = max(1, min(3, count($cols)));
-                    $gridCls = match ((string) ($block['ratio'] ?? '50-50')) {
-                        '60-40' => 'md:grid-cols-[3fr_2fr]',
-                        '40-60' => 'md:grid-cols-[2fr_3fr]',
+                    $gridCls = match ((string) ($block['layout'] ?? $block['ratio'] ?? '50-50')) {
+                        '60-40', '66-33' => 'md:grid-cols-[2fr_1fr]',
+                        '40-60', '33-66' => 'md:grid-cols-[1fr_2fr]',
                         '33-33-33' => 'md:grid-cols-3',
                         default => $count === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2',
                     };
                     $colHtml = [];
-                    foreach ($cols as $colBlocks) {
-                        if (is_array($colBlocks)) {
-                            $colHtml[] = '<div class="min-w-0">' . self::renderBlocks($colBlocks, $pdo, $depth + 1) . '</div>';
+                    foreach ($cols as $colItem) {
+                        if (is_array($colItem) && isset($colItem['blocks']) && is_array($colItem['blocks'])) {
+                            $colHtml[] = '<div class="min-w-0">' . self::renderBlocks($colItem['blocks'], $pdo, $depth + 1) . '</div>';
+                        } elseif (is_array($colItem)) {
+                            $colHtml[] = '<div class="min-w-0">' . self::renderBlocks($colItem, $pdo, $depth + 1) . '</div>';
                         }
                     }
                     $out[] = "<div class=\"my-6 grid grid-cols-1 {$gridCls} gap-6\">" . implode('', $colHtml) . '</div>';
@@ -518,6 +545,9 @@ final class CmsRenderer
 
                 case 'faq':
                     $items = is_array($block['items'] ?? null) ? $block['items'] : [];
+                    $faqHeading = !empty($block['heading'])
+                        ? '<h2 class="text-2xl font-bold text-[#10243A] mb-3">' . $escape((string) $block['heading']) . '</h2>'
+                        : '';
                     $faqHtml = [];
                     foreach ($items as $item) {
                         if (!is_array($item)) {
@@ -530,13 +560,13 @@ final class CmsRenderer
                         }
                     }
                     if ($faqHtml !== []) {
-                        $out[] = '<section class="my-8 space-y-2.5">' . implode('', $faqHtml) . '</section>';
+                        $out[] = '<section class="my-8 space-y-2.5">' . $faqHeading . implode('', $faqHtml) . '</section>';
                     }
                     break;
 
                 case 'quote':
                     $text = $escape((string) ($block['text'] ?? ''));
-                    $attr = $escape((string) ($block['attribution'] ?? ''));
+                    $attr = $escape((string) ($block['citation'] ?? $block['attribution'] ?? ''));
                     $role = $escape((string) ($block['role'] ?? ''));
                     $footer = ($attr !== '' || $role !== '')
                         ? '<footer class="mt-3 text-xs font-medium text-[#506072]">— ' . $attr . ($role !== '' ? ", {$role}" : '') . '</footer>'
@@ -570,12 +600,13 @@ final class CmsRenderer
                     break;
 
                 case 'divider':
+                case 'separator':
                     $style = ($block['style'] ?? 'solid') === 'dashed' ? 'border-dashed' : 'border-solid';
                     $out[] = "<hr class=\"my-8 border-t {$style} border-[#DCE3EA]\" />";
                     break;
 
                 case 'spacer':
-                    $h = match ((string) ($block['size'] ?? 'md')) {
+                    $h = match ((string) ($block['height'] ?? $block['size'] ?? 'md')) {
                         'sm' => 'h-4',
                         'lg' => 'h-12',
                         'xl' => 'h-20',
@@ -603,7 +634,7 @@ final class CmsRenderer
                     break;
 
                 case 'system_embed':
-                    $embed = (string) ($block['embed'] ?? '');
+                    $embed = (string) ($block['embed_key'] ?? $block['embed'] ?? '');
                     $heading = !empty($block['heading']) ? '<h2 class="text-xl font-bold text-[#10243A] mb-3">' . $escape((string) $block['heading']) . '</h2>' : '';
                     if ($embed === 'booking_form') {
                         $out[] = '<section class="my-8 rounded-xl border border-[#DCE3EA] bg-[#F3F6F8] p-6">' . $heading . '<p class="text-sm text-[#506072]">Ready to request a direct quote across our own fleet? Continue to our secure enquiry form.</p><p class="mt-4"><a href="/book" class="inline-flex items-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957]">Open Booking Enquiry Form</a></p></section>';

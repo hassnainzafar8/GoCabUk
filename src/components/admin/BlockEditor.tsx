@@ -6,6 +6,7 @@ import {
   Eye,
   GripVertical,
   Image as ImageIcon,
+  Link2,
   Monitor,
   Plus,
   Redo2,
@@ -15,7 +16,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import type { CmsBlock, CmsPattern } from '../../types/cms';
+import type { CmsBlock, CmsPattern, InlineRun } from '../../types/cms';
 import {
   BLOCK_CATALOG,
   type BlockCatalogItem,
@@ -406,52 +407,189 @@ function BlockFields({
     'w-full rounded-md border border-[#DCE3EA] px-3 py-1.5 text-sm focus:border-[#16A58A] focus:outline-none disabled:bg-[#F3F6F8]';
 
   switch (block.type) {
-    case 'paragraph':
+    case 'paragraph': {
+      const linkRuns = (block.runs ?? []).filter((r): r is InlineRun & { type: 'link' } => r.type === 'link');
+      const rebuildTextFromRuns = (runs: InlineRun[]): string =>
+        runs
+          .map((r) => (r.type === 'line_break' ? '\n' : r.text ?? ''))
+          .join('')
+          .replace(/[ \t]+/g, ' ')
+          .trim();
+
+      const updateParagraphText = (nextText: string) => {
+        // Keep existing inline link metadata intact only if text still matches run content;
+        // otherwise clear stale runs so edited copy always renders accurately.
+        const currentRunText = block.runs ? rebuildTextFromRuns(block.runs) : '';
+        if (block.runs && currentRunText !== nextText.trim()) {
+          onChange({ ...block, text: nextText, runs: undefined });
+        } else {
+          onChange({ ...block, text: nextText });
+        }
+      };
+
+      const addInlineLink = () => {
+        const existingRuns: InlineRun[] = block.runs && block.runs.length > 0
+          ? [...block.runs]
+          : block.text
+            ? [{ type: 'text', text: `${block.text.trimEnd()} ` }]
+            : [];
+        const nextRuns: InlineRun[] = [
+          ...existingRuns,
+          { type: 'link', text: 'Learn more', href: '/book', new_tab: false },
+        ];
+        onChange({ ...block, text: rebuildTextFromRuns(nextRuns), runs: nextRuns });
+      };
+
+      const updateLinkRun = (linkIdx: number, patch: Partial<InlineRun>) => {
+        const nextRuns = [...(block.runs ?? [])];
+        let seen = -1;
+        for (let i = 0; i < nextRuns.length; i++) {
+          if (nextRuns[i].type === 'link') {
+            seen++;
+            if (seen === linkIdx) {
+              nextRuns[i] = { ...nextRuns[i], ...patch };
+              break;
+            }
+          }
+        }
+        onChange({ ...block, text: rebuildTextFromRuns(nextRuns), runs: nextRuns });
+      };
+
+      const removeLinkRun = (linkIdx: number) => {
+        const nextRuns: InlineRun[] = [];
+        let seen = -1;
+        for (const run of block.runs ?? []) {
+          if (run.type === 'link') {
+            seen++;
+            if (seen === linkIdx) {
+              if (run.text) nextRuns.push({ type: 'text', text: run.text });
+              continue;
+            }
+          }
+          nextRuns.push(run);
+        }
+        const stillHasLinks = nextRuns.some((r) => r.type === 'link');
+        onChange({
+          ...block,
+          text: rebuildTextFromRuns(nextRuns),
+          runs: stillHasLinks ? nextRuns : undefined,
+        });
+      };
+
       return (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <textarea
             rows={3}
             value={block.text}
             disabled={!canEdit}
-            onChange={(e) => onChange({ ...block, text: e.target.value })}
+            onChange={(e) => updateParagraphText(e.target.value)}
             className={inputCls}
             placeholder="Write paragraph text…"
           />
-          <select
-            value={block.align ?? 'left'}
-            disabled={!canEdit}
-            onChange={(e) => onChange({ ...block, align: e.target.value as 'left' | 'center' | 'right' })}
-            className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1 text-xs"
-          >
-            <option value="left">Align left</option>
-            <option value="center">Align center</option>
-            <option value="right">Align right</option>
-          </select>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <select
+              value={block.align ?? 'left'}
+              disabled={!canEdit}
+              onChange={(e) => onChange({ ...block, align: e.target.value as 'left' | 'center' | 'right' })}
+              className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1 text-xs"
+            >
+              <option value="left">Align left</option>
+              <option value="center">Align center</option>
+              <option value="right">Align right</option>
+            </select>
+            {canEdit && (
+              <button
+                type="button"
+                onClick={addInlineLink}
+                className="inline-flex items-center gap-1 rounded-md border border-[#DCE3EA] px-2.5 py-1 text-xs font-medium text-[#10243A] hover:bg-[#F3F6F8]"
+              >
+                <Link2 className="h-3.5 w-3.5 text-[#0F7E69]" />
+                Add Inline Link
+              </button>
+            )}
+          </div>
+          {linkRuns.length > 0 && (
+            <div className="space-y-2 rounded-lg border border-[#E7EDF2] bg-[#FAFBFD] p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6C7A89]">
+                Inline Links ({linkRuns.length})
+              </p>
+              {linkRuns.map((run, li) => (
+                <div key={li} className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:items-center">
+                  <input
+                    type="text"
+                    value={run.text ?? ''}
+                    disabled={!canEdit}
+                    placeholder="Anchor text"
+                    onChange={(e) => updateLinkRun(li, { text: e.target.value })}
+                    className={`sm:col-span-4 ${inputCls}`}
+                  />
+                  <input
+                    type="text"
+                    value={run.href ?? ''}
+                    disabled={!canEdit}
+                    placeholder="/heathrow-airport-transfers/ or https://..."
+                    onChange={(e) => updateLinkRun(li, { href: e.target.value })}
+                    className={`sm:col-span-5 ${inputCls}`}
+                  />
+                  <label className="inline-flex items-center gap-1.5 text-xs text-[#344252] sm:col-span-2">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(run.new_tab)}
+                      disabled={!canEdit}
+                      onChange={(e) => updateLinkRun(li, { new_tab: e.target.checked })}
+                      className="rounded border-[#DCE3EA]"
+                    />
+                    New tab
+                  </label>
+                  {canEdit && (
+                    <button
+                      type="button"
+                      onClick={() => removeLinkRun(li)}
+                      className="justify-self-end text-xs font-medium text-[#B42318] hover:underline sm:col-span-1"
+                      aria-label="Remove inline link"
+                    >
+                      Unlink
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       );
+    }
 
     case 'heading':
       return (
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <select
-            value={block.level}
-            disabled={!canEdit}
-            onChange={(e) => onChange({ ...block, level: Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6 })}
-            className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1.5 text-sm font-semibold sm:w-24"
-          >
-            {[1, 2, 3, 4, 5, 6].map((lvl) => (
-              <option key={lvl} value={lvl}>
-                H{lvl}
-              </option>
-            ))}
-          </select>
-          <input
-            type="text"
-            value={block.text}
-            disabled={!canEdit}
-            onChange={(e) => onChange({ ...block, text: e.target.value })}
-            className={inputCls}
-          />
+        <div className="space-y-1.5">
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <select
+              value={block.level}
+              disabled={!canEdit}
+              onChange={(e) => onChange({ ...block, level: Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6 })}
+              className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1.5 text-sm font-semibold sm:w-36"
+            >
+              <option value={2}>H2 (Section)</option>
+              <option value={3}>H3 (Subsection)</option>
+              <option value={4}>H4 (Sub-heading)</option>
+              <option value={1}>H1 (Main Title)</option>
+              <option value={5}>H5</option>
+              <option value={6}>H6</option>
+            </select>
+            <input
+              type="text"
+              value={block.text}
+              disabled={!canEdit}
+              placeholder="Enter section heading…"
+              onChange={(e) => onChange({ ...block, text: e.target.value })}
+              className={inputCls}
+            />
+          </div>
+          {block.level === 1 && (
+            <p className="text-[11px] text-[#854D0E]">
+              Tip: The page already has a Primary H1 above. Use H2, H3, or H4 for sections inside the page.
+            </p>
+          )}
         </div>
       );
 
@@ -577,40 +715,63 @@ function BlockFields({
 
     case 'button':
       return (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <input
-            type="text"
-            value={block.label}
-            disabled={!canEdit}
-            placeholder="Button label"
-            onChange={(e) => onChange({ ...block, label: e.target.value })}
-            className={inputCls}
-          />
-          <input
-            type="text"
-            value={block.href}
-            disabled={!canEdit}
-            placeholder="/book"
-            onChange={(e) => onChange({ ...block, href: e.target.value })}
-            className={inputCls}
-          />
-          <select
-            value={block.variant}
-            disabled={!canEdit}
-            onChange={(e) => onChange({ ...block, variant: e.target.value as 'primary' | 'secondary' | 'navy' })}
-            className={inputCls}
-          >
-            <option value="primary">Teal (Primary)</option>
-            <option value="navy">Navy</option>
-            <option value="secondary">Outline</option>
-          </select>
+        <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <input
+              type="text"
+              value={block.label}
+              disabled={!canEdit}
+              placeholder="Button label"
+              onChange={(e) => onChange({ ...block, label: e.target.value })}
+              className={inputCls}
+            />
+            <input
+              type="text"
+              value={block.href}
+              disabled={!canEdit}
+              placeholder="/book"
+              onChange={(e) => onChange({ ...block, href: e.target.value })}
+              className={inputCls}
+            />
+            <select
+              value={block.variant}
+              disabled={!canEdit}
+              onChange={(e) => onChange({ ...block, variant: e.target.value as 'primary' | 'secondary' | 'navy' })}
+              className={inputCls}
+            >
+              <option value="primary">Teal (Primary)</option>
+              <option value="navy">Navy</option>
+              <option value="secondary">Outline</option>
+            </select>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs text-[#344252]">
+            <input
+              type="checkbox"
+              checked={Boolean(block.new_tab)}
+              disabled={!canEdit}
+              onChange={(e) => onChange({ ...block, new_tab: e.target.checked })}
+              className="rounded border-[#DCE3EA]"
+            />
+            Open link in a new tab
+          </label>
         </div>
       );
 
     case 'list':
       return (
         <div className="space-y-2">
-          <label className="text-xs font-medium text-[#506072]">One list item per line:</label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="text-xs font-medium text-[#506072]">One list item per line:</label>
+            <select
+              value={block.ordered ? 'ordered' : 'bullet'}
+              disabled={!canEdit}
+              onChange={(e) => onChange({ ...block, ordered: e.target.value === 'ordered' })}
+              className="rounded-md border border-[#DCE3EA] bg-white px-2.5 py-1 text-xs"
+            >
+              <option value="bullet">Bullet points</option>
+              <option value="ordered">Numbered list</option>
+            </select>
+          </div>
           <textarea
             rows={4}
             value={block.items.join('\n')}
@@ -857,6 +1018,24 @@ function BlockFields({
               className={inputCls}
             />
           </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <input
+              type="text"
+              value={block.secondary_label ?? ''}
+              disabled={!canEdit}
+              placeholder="Secondary button label (optional)"
+              onChange={(e) => onChange({ ...block, secondary_label: e.target.value })}
+              className={inputCls}
+            />
+            <input
+              type="text"
+              value={block.secondary_href ?? ''}
+              disabled={!canEdit}
+              placeholder="Secondary URL e.g. /contact (optional)"
+              onChange={(e) => onChange({ ...block, secondary_href: e.target.value })}
+              className={inputCls}
+            />
+          </div>
         </div>
       );
 
@@ -996,14 +1175,65 @@ function BlockFields({
 
 /* ---------------- Safe React Preview (ZERO dangerouslySetInnerHTML) ---------------- */
 
+function sanitizePreviewHref(raw?: string): string | null {
+  const href = (raw ?? '').trim();
+  if (!href) return null;
+  if (
+    href.startsWith('/') ||
+    href.startsWith('https://') ||
+    href.startsWith('http://') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:')
+  ) {
+    return href;
+  }
+  return null;
+}
+
 function SafeBlockPreview({ block, patterns }: { block: CmsBlock; patterns: CmsPattern[] }) {
   switch (block.type) {
     case 'heading': {
       const Tag = (`h${block.level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6');
-      return <Tag className="font-bold text-[#10243A] text-xl">{block.text}</Tag>;
+      const sizeCls =
+        block.level === 1
+          ? 'text-2xl'
+          : block.level === 2
+            ? 'text-xl'
+            : block.level === 3
+              ? 'text-lg'
+              : 'text-base';
+      return <Tag className={`font-bold text-[#10243A] ${sizeCls}`}>{block.text}</Tag>;
     }
-    case 'paragraph':
-      return <p className={`text-sm leading-relaxed text-[#344252] text-${block.align ?? 'left'}`}>{block.text}</p>;
+    case 'paragraph': {
+      const alignCls =
+        block.align === 'center' ? 'text-center' : block.align === 'right' ? 'text-right' : 'text-left';
+      return (
+        <p className={`text-sm leading-relaxed text-[#344252] ${alignCls}`}>
+          {block.runs && block.runs.length > 0
+            ? block.runs.map((run, idx) => {
+                if (run.type === 'line_break') return <br key={idx} />;
+                if (run.type === 'link') {
+                  const safeHref = sanitizePreviewHref(run.href);
+                  if (safeHref) {
+                    return (
+                      <a
+                        key={idx}
+                        href={safeHref}
+                        target={run.new_tab ? '_blank' : undefined}
+                        rel={run.new_tab ? 'noopener noreferrer' : undefined}
+                        className="font-medium text-[#0F7E69] underline"
+                      >
+                        {run.text || safeHref}
+                      </a>
+                    );
+                  }
+                }
+                return <React.Fragment key={idx}>{run.text ?? ''}</React.Fragment>;
+              })
+            : block.text}
+        </p>
+      );
+    }
     case 'image':
       return block.src ? (
         <figure className="space-y-1.5">
@@ -1088,7 +1318,14 @@ function SafeBlockPreview({ block, patterns }: { block: CmsBlock; patterns: CmsP
         <div className={`rounded-xl p-6 ${block.tone === 'navy' ? 'bg-[#10243A] text-white' : block.tone === 'teal_tint' ? 'bg-[#EBF7F4] border border-[#B6E0D6]' : 'bg-[#F3F6F8] border border-[#DCE3EA]'}`}>
           <h3 className="text-lg font-bold">{block.heading}</h3>
           <p className="mt-1 text-sm opacity-90">{block.body}</p>
-          <span className="mt-3 inline-block rounded-md bg-[#0F7E69] px-4 py-2 text-xs font-semibold text-white">{block.button_label}</span>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <span className="inline-block rounded-md bg-[#0F7E69] px-4 py-2 text-xs font-semibold text-white">{block.button_label}</span>
+            {block.secondary_label && (
+              <span className={`inline-block rounded-md border px-4 py-2 text-xs font-semibold ${block.tone === 'navy' ? 'border-white/40 text-white' : 'border-[#10243A] text-[#10243A]'}`}>
+                {block.secondary_label}
+              </span>
+            )}
+          </div>
         </div>
       );
     case 'notice':

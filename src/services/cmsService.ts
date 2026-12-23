@@ -148,9 +148,10 @@ export async function createCmsPage(input: {
   excerpt?: string;
   parent_id?: number | null;
   template?: string;
+  featured_media_id?: number | null;
   blocks_json?: CmsBlock[];
   publish_at?: string | null;
-}): Promise<{ id: number; path: string; status: CmsPageStatus; message?: string }> {
+}): Promise<{ id: number; path: string; status: CmsPageStatus; page?: CmsPageDetail; warnings?: string[]; message?: string }> {
   return cmsRequest('/admin/cms/pages', { method: 'POST', body: input });
 }
 
@@ -170,41 +171,64 @@ export async function updateCmsPage(
     change_note?: string;
     publish_at?: string | null;
   }
-): Promise<{ id: number; lock_version: number; draft_saved?: boolean; message?: string }> {
+): Promise<{ id: number; lock_version: number; draft_saved?: boolean; page?: CmsPageDetail; warnings?: string[]; message?: string }> {
   return cmsRequest(`/admin/cms/pages/${id}`, { method: 'PATCH', body: input });
 }
 
 export async function updateCmsPageSeo(
   id: number,
-  seo: Partial<CmsSeoMeta>
-): Promise<{ id: number; message?: string }> {
+  seo: Partial<CmsSeoMeta> & { enable_seo_overlay?: boolean }
+): Promise<{ id?: number; page?: CmsPageDetail; message?: string }> {
   return cmsRequest(`/admin/cms/pages/${id}/seo`, { method: 'PUT', body: seo });
 }
 
 export async function publishCmsPage(
   id: number,
-  payload: { publish_at?: string | null; change_note?: string } = {}
-): Promise<{ id: number; status: CmsPageStatus; message?: string }> {
+  payload: {
+    publish_at?: string | null;
+    change_note?: string;
+    publish_mode?: 'keep' | 'seo_overlay' | 'cms_blocks';
+    confirm_content_live?: boolean;
+  } = {}
+): Promise<{ id: number; status: CmsPageStatus; page?: CmsPageDetail; message?: string }> {
   return cmsRequest(`/admin/cms/pages/${id}/publish`, { method: 'POST', body: payload });
 }
 
-export async function unpublishCmsPage(id: number): Promise<{ id: number; status: CmsPageStatus }> {
+export async function importStaticContent(
+  id: number,
+  overwrite_draft = false
+): Promise<{
+  page: CmsPageDetail;
+  extracted: {
+    h1: string;
+    block_count: number;
+    image_count: number;
+    faq_count: number;
+  };
+}> {
+  return cmsRequest(`/admin/cms/pages/${id}/import-static-content`, {
+    method: 'POST',
+    body: { overwrite_draft },
+  });
+}
+
+export async function unpublishCmsPage(id: number): Promise<{ id?: number; status?: CmsPageStatus; page?: CmsPageDetail }> {
   return cmsRequest(`/admin/cms/pages/${id}/unpublish`, { method: 'POST', body: {} });
 }
 
-export async function archiveCmsPage(id: number): Promise<{ id: number; status: CmsPageStatus }> {
+export async function archiveCmsPage(id: number): Promise<{ id?: number; status?: CmsPageStatus; page?: CmsPageDetail }> {
   return cmsRequest(`/admin/cms/pages/${id}/archive`, { method: 'POST', body: {} });
 }
 
-export async function trashCmsPage(id: number): Promise<{ id: number; status: CmsPageStatus }> {
+export async function trashCmsPage(id: number): Promise<{ id?: number; status?: CmsPageStatus; page?: CmsPageDetail }> {
   return cmsRequest(`/admin/cms/pages/${id}/trash`, { method: 'POST', body: {} });
 }
 
-export async function restoreCmsPage(id: number): Promise<{ id: number; status: CmsPageStatus }> {
+export async function restoreCmsPage(id: number): Promise<{ id?: number; status?: CmsPageStatus; page?: CmsPageDetail }> {
   return cmsRequest(`/admin/cms/pages/${id}/restore`, { method: 'POST', body: {} });
 }
 
-export async function duplicateCmsPage(id: number): Promise<{ id: number; path: string; title: string }> {
+export async function duplicateCmsPage(id: number): Promise<{ id: number; path: string; title: string; page?: CmsPageDetail }> {
   return cmsRequest(`/admin/cms/pages/${id}/duplicate`, { method: 'POST', body: {} });
 }
 
@@ -212,7 +236,7 @@ export async function switchCmsPageMode(
   id: number,
   render_mode: CmsRenderMode,
   confirm_override = false
-): Promise<{ id: number; render_mode: CmsRenderMode; message?: string }> {
+): Promise<{ id: number; render_mode: CmsRenderMode; page?: CmsPageDetail; message?: string }> {
   return cmsRequest(`/admin/cms/pages/${id}/switch-mode`, {
     method: 'POST',
     body: { render_mode, confirm_override },
@@ -222,11 +246,11 @@ export async function switchCmsPageMode(
 export async function createPreviewToken(
   id: number,
   options: { ttl_seconds?: number; render_target?: 'default' | 'cms_blocks' | 'seo_overlay_static'; label?: string } = {}
-): Promise<{ id: number; token: string; preview_url: string; expires_at: string }> {
+): Promise<{ id: number; token_id?: number; preview_url: string; expires_at: string; render_target?: string }> {
   return cmsRequest(`/admin/cms/pages/${id}/preview-token`, { method: 'POST', body: options });
 }
 
-export async function revokePreviewToken(pageId: number, tokenId: number): Promise<{ ok?: boolean }> {
+export async function revokePreviewToken(pageId: number, tokenId: number): Promise<{ ok?: boolean; revoked?: boolean }> {
   return cmsRequest(`/admin/cms/pages/${pageId}/preview-token/${tokenId}`, { method: 'DELETE' });
 }
 
@@ -234,11 +258,14 @@ export async function fetchPageRevisions(id: number): Promise<{ revisions: CmsRe
   return cmsRequest(`/admin/cms/pages/${id}/revisions`);
 }
 
-export async function restorePageRevision(pageId: number, revId: number): Promise<{ message?: string }> {
+export async function restorePageRevision(pageId: number, revId: number): Promise<{ page?: CmsPageDetail; message?: string }> {
   return cmsRequest(`/admin/cms/pages/${pageId}/revisions/${revId}/restore`, { method: 'POST', body: {} });
 }
 
-export async function checkPageSlug(slug: string, excludeId?: number): Promise<{ available: boolean; normalized: string }> {
+export async function checkPageSlug(
+  slug: string,
+  excludeId?: number
+): Promise<{ available: boolean; normalized: string; path?: string; slug?: string; redirect_conflict?: boolean }> {
   const params = new URLSearchParams({ slug });
   if (excludeId) params.set('exclude_id', String(excludeId));
   return cmsRequest(`/admin/cms/check-slug?${params.toString()}`);
