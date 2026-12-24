@@ -1615,45 +1615,94 @@ final class CmsPageController
         $titles = [];
         $descs = [];
         $issues = [];
+        $pageIssuesById = [];
 
         foreach ($rows as $row) {
+            $id = (int) $row['id'];
             $t = trim((string) ($row['seo_title'] ?? ''));
             $d = trim((string) ($row['meta_description'] ?? ''));
+            $h1 = trim((string) ($row['h1'] ?? ''));
+            $pageIssues = [];
+
             if ($t !== '') {
-                $titles[strtolower($t)][] = (string) $row['path'];
+                $titles[strtolower($t)][] = $id;
             }
             if ($d !== '') {
-                $descs[strtolower($d)][] = (string) $row['path'];
+                $descs[strtolower($d)][] = $id;
             }
             if ($t === '') {
-                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => 'Missing SEO title'];
+                $msg = 'Missing SEO title';
+                $pageIssues[] = $msg;
+                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => $msg];
             }
             if ($d === '') {
-                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => 'Missing meta description'];
+                $msg = 'Missing meta description';
+                $pageIssues[] = $msg;
+                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => $msg];
             }
-            if (trim((string) ($row['h1'] ?? '')) === '') {
-                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => 'Missing H1 heading'];
+            if ($h1 === '') {
+                $msg = 'Missing H1 heading';
+                $pageIssues[] = $msg;
+                $issues[] = ['path' => $row['path'], 'severity' => 'high', 'issue' => $msg];
             }
             if (mb_strlen($t) > 65) {
-                $issues[] = ['path' => $row['path'], 'severity' => 'info', 'issue' => 'SEO title over 65 characters (' . mb_strlen($t) . ')'];
+                $msg = 'SEO title over 65 characters (' . mb_strlen($t) . ')';
+                $pageIssues[] = $msg;
+                $issues[] = ['path' => $row['path'], 'severity' => 'info', 'issue' => $msg];
             }
             if (mb_strlen($d) > 165) {
-                $issues[] = ['path' => $row['path'], 'severity' => 'info', 'issue' => 'Meta description over 165 characters (' . mb_strlen($d) . ')'];
+                $msg = 'Meta description over 165 characters (' . mb_strlen($d) . ')';
+                $pageIssues[] = $msg;
+                $issues[] = ['path' => $row['path'], 'severity' => 'info', 'issue' => $msg];
+            }
+            $pageIssuesById[$id] = $pageIssues;
+        }
+
+        $pathById = [];
+        foreach ($rows as $row) {
+            $pathById[(int) $row['id']] = (string) $row['path'];
+        }
+
+        foreach ($titles as $ids) {
+            if (count($ids) > 1) {
+                $paths = array_map(static fn (int $pid): string => $pathById[$pid] ?? '', $ids);
+                $issues[] = ['path' => implode(', ', $paths), 'severity' => 'medium', 'issue' => 'Duplicate SEO title'];
+                foreach ($ids as $pid) {
+                    $pageIssuesById[$pid][] = 'Duplicate SEO title';
+                }
+            }
+        }
+        foreach ($descs as $ids) {
+            if (count($ids) > 1) {
+                $paths = array_map(static fn (int $pid): string => $pathById[$pid] ?? '', $ids);
+                $issues[] = ['path' => implode(', ', $paths), 'severity' => 'medium', 'issue' => 'Duplicate meta description'];
+                foreach ($ids as $pid) {
+                    $pageIssuesById[$pid][] = 'Duplicate meta description';
+                }
             }
         }
 
-        foreach ($titles as $paths) {
-            if (count($paths) > 1) {
-                $issues[] = ['path' => implode(', ', $paths), 'severity' => 'medium', 'issue' => 'Duplicate SEO title'];
-            }
-        }
-        foreach ($descs as $paths) {
-            if (count($paths) > 1) {
-                $issues[] = ['path' => implode(', ', $paths), 'severity' => 'medium', 'issue' => 'Duplicate meta description'];
-            }
+        $pages = [];
+        foreach ($rows as $row) {
+            $id = (int) $row['id'];
+            $pages[] = [
+                'id' => $id,
+                'title' => (string) ($row['title'] ?? ''),
+                'path' => (string) ($row['path'] ?? ''),
+                'status' => (string) ($row['status'] ?? 'draft'),
+                'render_mode' => (string) ($row['render_mode'] ?? 'static_protected'),
+                'seo_title' => (string) ($row['seo_title'] ?? ''),
+                'meta_description' => (string) ($row['meta_description'] ?? ''),
+                'focus_keyphrase' => (string) ($row['focus_keyphrase'] ?? ''),
+                'canonical_url' => (string) ($row['canonical_url'] ?? ''),
+                'robots_index' => (string) ($row['robots_index'] ?? 'index'),
+                'has_og_image' => trim((string) ($row['og_image_url'] ?? '')) !== '',
+                'issues' => $pageIssuesById[$id] ?? [],
+            ];
         }
 
         Response::ok([
+            'pages' => $pages,
             'total_pages' => count($rows),
             'noindex_count' => count(array_filter($rows, static fn (array $r): bool => ($r['robots_index'] ?? 'index') === 'noindex')),
             'issue_count' => count($issues),

@@ -318,7 +318,21 @@ export async function checkPageSlug(
   return cmsRequest(`/admin/cms/check-slug?${params.toString()}`);
 }
 
-export async function fetchSeoAudit(): Promise<{ pages: SeoAuditRow[] }> {
+export interface SeoAuditIssueItem {
+  path: string;
+  severity: string;
+  issue: string;
+}
+
+export interface SeoAuditResponse {
+  pages?: SeoAuditRow[];
+  total_pages?: number;
+  noindex_count?: number;
+  issue_count?: number;
+  issues?: SeoAuditIssueItem[];
+}
+
+export async function fetchSeoAudit(): Promise<SeoAuditResponse> {
   return cmsRequest('/admin/cms/seo-audit');
 }
 
@@ -442,11 +456,11 @@ export async function deleteRedirect(id: number): Promise<{ id: number }> {
   return cmsRequest(`/admin/redirects/${id}`, { method: 'DELETE' });
 }
 
-export async function previewSitemap(): Promise<{ count: number; xml: string }> {
+export async function previewSitemap(): Promise<{ url_count?: number; count?: number; xml: string }> {
   return cmsRequest('/admin/seo/sitemap-preview');
 }
 
-export async function rebuildSitemap(): Promise<{ count: number; path: string; message?: string }> {
+export async function rebuildSitemap(): Promise<{ url_count?: number; count?: number; path: string; message?: string }> {
   return cmsRequest('/admin/seo/sitemap-rebuild', { method: 'POST', body: {} });
 }
 
@@ -454,8 +468,8 @@ export async function fetchRobotsTxt(): Promise<{ content: string; writable?: bo
   return cmsRequest('/admin/seo/robots');
 }
 
-export async function updateRobotsTxt(content: string, confirm_disallow_all = false): Promise<{ message?: string }> {
-  return cmsRequest('/admin/seo/robots', { method: 'PUT', body: { content, confirm_disallow_all } });
+export async function updateRobotsTxt(content: string, confirm_block_all = false): Promise<{ message?: string }> {
+  return cmsRequest('/admin/seo/robots', { method: 'PUT', body: { content, confirm_block_all } });
 }
 
 /* ---------------- Menus ---------------- */

@@ -6,6 +6,7 @@ import {
   previewSitemap,
   rebuildSitemap,
   updateRobotsTxt,
+  type SeoAuditIssueItem,
 } from '../../services/cmsService';
 import type { SeoAuditRow } from '../../types/cms';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -23,21 +24,41 @@ export function SeoSettingsPanel({
 }: SeoSettingsPanelProps) {
   const [tab, setTab] = useState<'audit' | 'sitemap' | 'robots'>('audit');
   const [auditRows, setAuditRows] = useState<SeoAuditRow[]>([]);
-  const [sitemapPreview, setSitemapPreview] = useState<{ count: number; xml: string } | null>(null);
+  const [summaryIssues, setSummaryIssues] = useState<SeoAuditIssueItem[]>([]);
+  const [auditSummary, setAuditSummary] = useState<{
+    totalPages: number;
+    noindexCount: number;
+    issueCount: number;
+  } | null>(null);
+  const [sitemapPreview, setSitemapPreview] = useState<{ urlCount: number; xml: string } | null>(null);
   const [robotsContent, setRobotsContent] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [rebuilding, setRebuilding] = useState(false);
   const [savingRobots, setSavingRobots] = useState(false);
   const [confirmBlockAll, setConfirmBlockAll] = useState(false);
 
   const loadAudit = useCallback(async () => {
     setLoading(true);
+    setError('');
     try {
       const res = await fetchSeoAudit();
-      setAuditRows(res.pages);
+      const pages = Array.isArray(res?.pages) ? res.pages : [];
+      const issues = Array.isArray(res?.issues) ? res.issues : [];
+      setAuditRows(pages);
+      setSummaryIssues(issues);
+      setAuditSummary({
+        totalPages: typeof res?.total_pages === 'number' ? res.total_pages : pages.length,
+        noindexCount: typeof res?.noindex_count === 'number' ? res.noindex_count : 0,
+        issueCount: typeof res?.issue_count === 'number' ? res.issue_count : issues.length,
+      });
     } catch (err) {
+      setAuditRows([]);
+      setSummaryIssues([]);
       if (!onAuthFailure(err)) {
-        onNotify('error', err instanceof Error ? err.message : 'Unable to load SEO audit.');
+        const msg = err instanceof Error ? err.message : 'Unable to load SEO audit.';
+        setError(msg);
+        onNotify('error', msg);
       }
     } finally {
       setLoading(false);
@@ -46,12 +67,25 @@ export function SeoSettingsPanel({
 
   const loadSitemap = useCallback(async () => {
     setLoading(true);
+    setError('');
     try {
       const res = await previewSitemap();
-      setSitemapPreview(res);
+      const urlCount =
+        typeof res?.url_count === 'number'
+          ? res.url_count
+          : typeof res?.count === 'number'
+            ? res.count
+            : 0;
+      setSitemapPreview({
+        urlCount,
+        xml: typeof res?.xml === 'string' ? res.xml : '',
+      });
     } catch (err) {
+      setSitemapPreview(null);
       if (!onAuthFailure(err)) {
-        onNotify('error', err instanceof Error ? err.message : 'Unable to preview sitemap.');
+        const msg = err instanceof Error ? err.message : 'Unable to preview sitemap.';
+        setError(msg);
+        onNotify('error', msg);
       }
     } finally {
       setLoading(false);
@@ -60,12 +94,15 @@ export function SeoSettingsPanel({
 
   const loadRobots = useCallback(async () => {
     setLoading(true);
+    setError('');
     try {
       const res = await fetchRobotsTxt();
-      setRobotsContent(res.content);
+      setRobotsContent(typeof res?.content === 'string' ? res.content : '');
     } catch (err) {
       if (!onAuthFailure(err)) {
-        onNotify('error', err instanceof Error ? err.message : 'Unable to load robots.txt.');
+        const msg = err instanceof Error ? err.message : 'Unable to load robots.txt.';
+        setError(msg);
+        onNotify('error', msg);
       }
     } finally {
       setLoading(false);
@@ -122,49 +159,93 @@ export function SeoSettingsPanel({
         ))}
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-lg border border-[#F2C6C2] bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
       {tab === 'audit' && (
-        <div className="overflow-x-auto rounded-xl border border-[#DCE3EA] bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#DCE3EA] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#506072]">
-              <tr>
-                <th className="px-4 py-3">Page</th>
-                <th className="px-4 py-3">Robots</th>
-                <th className="px-4 py-3">Title Len</th>
-                <th className="px-4 py-3">Desc Len</th>
-                <th className="px-4 py-3">Checks</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EEF2F6]">
-              {loading ? (
-                <tr><td colSpan={5} className="px-4 py-8 text-center text-[#6C7A89]">Loading audit…</td></tr>
-              ) : auditRows.length === 0 ? (
-                <tr><td colSpan={5} className="px-4 py-8 text-center text-[#6C7A89]">No pages found.</td></tr>
-              ) : (
-                auditRows.map((row) => (
-                  <tr key={row.id}>
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-[#10243A]">{row.title}</p>
-                      <p className="font-mono text-xs text-[#6C7A89]">{row.path}</p>
-                    </td>
-                    <td className="px-4 py-3 text-xs">{row.robots_index}</td>
-                    <td className="px-4 py-3 text-xs">{row.seo_title.length}</td>
-                    <td className="px-4 py-3 text-xs">{row.meta_description.length}</td>
-                    <td className="px-4 py-3 text-xs">
-                      {row.issues.length === 0 ? (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#0F5E4F]">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> No issues flagged
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#B54708]">
-                          <AlertCircle className="h-3.5 w-3.5" /> {row.issues.join(' · ')}
-                        </span>
-                      )}
+        <div className="space-y-4">
+          {auditSummary && (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-[#DCE3EA] bg-white px-4 py-3">
+                <p className="text-xs font-medium text-[#506072]">CMS Pages Audited</p>
+                <p className="mt-1 text-xl font-bold text-[#10243A]">{auditSummary.totalPages}</p>
+              </div>
+              <div className="rounded-xl border border-[#DCE3EA] bg-white px-4 py-3">
+                <p className="text-xs font-medium text-[#506072]">Noindex Pages</p>
+                <p className="mt-1 text-xl font-bold text-[#10243A]">{auditSummary.noindexCount}</p>
+              </div>
+              <div className="rounded-xl border border-[#DCE3EA] bg-white px-4 py-3">
+                <p className="text-xs font-medium text-[#506072]">Flagged Checks</p>
+                <p className="mt-1 text-xl font-bold text-[#10243A]">{auditSummary.issueCount}</p>
+              </div>
+            </div>
+          )}
+
+          <div className="overflow-x-auto rounded-xl border border-[#DCE3EA] bg-white">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-[#DCE3EA] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#506072]">
+                <tr>
+                  <th className="px-4 py-3">Page</th>
+                  <th className="px-4 py-3">Robots</th>
+                  <th className="px-4 py-3">Title Len</th>
+                  <th className="px-4 py-3">Desc Len</th>
+                  <th className="px-4 py-3">Checks</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EEF2F6]">
+                {loading ? (
+                  <tr><td colSpan={5} className="px-4 py-8 text-center text-[#6C7A89]">Loading audit…</td></tr>
+                ) : auditRows.length > 0 ? (
+                  auditRows.map((row) => {
+                    const rowIssues = Array.isArray(row.issues) ? row.issues : [];
+                    return (
+                      <tr key={row.id}>
+                        <td className="px-4 py-3">
+                          <p className="font-semibold text-[#10243A]">{row.title || '(Untitled)'}</p>
+                          <p className="font-mono text-xs text-[#6C7A89]">{row.path}</p>
+                        </td>
+                        <td className="px-4 py-3 text-xs">{row.robots_index || 'index'}</td>
+                        <td className="px-4 py-3 text-xs">{(row.seo_title ?? '').length}</td>
+                        <td className="px-4 py-3 text-xs">{(row.meta_description ?? '').length}</td>
+                        <td className="px-4 py-3 text-xs">
+                          {rowIssues.length === 0 ? (
+                            <span className="inline-flex items-center gap-1 font-medium text-[#0F5E4F]">
+                              <CheckCircle2 className="h-3.5 w-3.5" /> No issues flagged
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 font-medium text-[#B54708]">
+                              <AlertCircle className="h-3.5 w-3.5" /> {rowIssues.join(' · ')}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })
+                ) : summaryIssues.length > 0 ? (
+                  summaryIssues.map((item, idx) => (
+                    <tr key={`${item.path}-${idx}`}>
+                      <td className="px-4 py-3 font-mono text-xs text-[#10243A]" colSpan={3}>{item.path}</td>
+                      <td className="px-4 py-3 text-xs capitalize">{item.severity}</td>
+                      <td className="px-4 py-3 text-xs font-medium text-[#B54708]">{item.issue}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-8 text-center text-[#6C7A89]">
+                      No CMS pages are saved in the database yet. Open XML Sitemap or robots.txt tabs to manage live crawler settings.
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
@@ -173,8 +254,10 @@ export function SeoSettingsPanel({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-[#344252]">
               {sitemapPreview
-                ? `Eligible indexable URLs: ${sitemapPreview.count}`
-                : 'Previewing sitemap.xml entries…'}
+                ? `Eligible indexable URLs: ${sitemapPreview.urlCount}`
+                : loading
+                  ? 'Previewing sitemap.xml entries…'
+                  : 'No sitemap preview loaded.'}
             </p>
             <div className="flex gap-2">
               <button
@@ -193,7 +276,13 @@ export function SeoSettingsPanel({
                     setRebuilding(true);
                     try {
                       const res = await rebuildSitemap();
-                      onNotify('success', `sitemap.xml rebuilt atomically (${res.count} URLs).`);
+                      const count =
+                        typeof res?.url_count === 'number'
+                          ? res.url_count
+                          : typeof res?.count === 'number'
+                            ? res.count
+                            : 0;
+                      onNotify('success', `sitemap.xml rebuilt atomically (${count} URLs).`);
                       await loadSitemap();
                     } catch (err) {
                       if (!onAuthFailure(err)) {
