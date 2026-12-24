@@ -275,9 +275,26 @@ jobs:
         run: |
           mkdir -p "${HOME}/.ssh"
           chmod 700 "${HOME}/.ssh"
-          printf '%s\n' "${PROD_SSH_PRIVATE_KEY}" > "${HOME}/.ssh/id_prod_deploy"
+          if [ -z "${PROD_SSH_PRIVATE_KEY}" ]; then
+            echo "::error::PROD_SSH_PRIVATE_KEY secret is empty." >&2
+            exit 1
+          fi
+          (
+            umask 077
+            printf '%s' "${PROD_SSH_PRIVATE_KEY}" | tr -d '\r' > "${HOME}/.ssh/id_prod_deploy"
+            if [ -s "${HOME}/.ssh/id_prod_deploy" ] && [ "$(tail -c 1 "${HOME}/.ssh/id_prod_deploy" | wc -l)" -eq 0 ]; then
+              printf '\n' >> "${HOME}/.ssh/id_prod_deploy"
+            fi
+          )
+          chmod 600 "${HOME}/.ssh/id_prod_deploy"
+          if [ ! -s "${HOME}/.ssh/id_prod_deploy" ] || ! ssh-keygen -y -P '' -f "${HOME}/.ssh/id_prod_deploy" >/dev/null 2>&1; then
+            rm -f "${HOME}/.ssh/id_prod_deploy"
+            echo "::error::PROD_SSH_PRIVATE_KEY is not a valid unencrypted OpenSSH private key." >&2
+            exit 1
+          fi
           printf '%s\n' "${PROD_SSH_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
           chmod 600 "${HOME}/.ssh/id_prod_deploy" "${HOME}/.ssh/known_hosts"
+          echo "SSH private key validated (mode 600)."
 
       # STRICTLY READ-ONLY inspection step (executes in both dry_run and live runs).
       # Creates ZERO directories, ZERO files, ZERO temp files, and performs ZERO DB writes.
