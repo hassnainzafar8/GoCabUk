@@ -167,8 +167,8 @@ final class CmsRenderer
                 'positioning' => 'Our Own Fleet. Our Own Drivers. Direct Airport Transfers.',
             ],
             'contact' => [
-                'booking_email' => 'bookings@gocabuk.co.uk',
-                'corporate_email' => 'corporate@gocabuk.co.uk',
+                'booking_email' => 'booking@gocab.co.uk',
+                'corporate_email' => 'booking@gocab.co.uk',
                 'phone' => '',
                 'whatsapp' => '',
                 'address' => '',
@@ -816,7 +816,7 @@ final class CmsRenderer
         $footerNavHtml = $renderFooterList($chrome['menus']['footer_nav'] ?? []);
         $footerAirportsHtml = $renderFooterList($chrome['menus']['footer_airports'] ?? []);
         $footerLegalHtml = $renderFooterList($chrome['menus']['footer_legal'] ?? []);
-        $bookingEmail = $esc((string) ($chrome['contact']['booking_email'] ?? 'bookings@gocabuk.co.uk'));
+        $bookingEmail = $esc((string) ($chrome['contact']['booking_email'] ?? 'booking@gocab.co.uk'));
         $phone = trim((string) ($chrome['contact']['phone'] ?? ''));
         $phoneHtml = $phone !== '' ? '<li><a href="tel:' . $esc(preg_replace('/[^0-9+]/', '', $phone) ?? '') . '" class="hover:text-white">' . $esc($phone) . '</a></li>' : '';
         $tagline = $esc((string) ($chrome['brand']['tagline'] ?? 'Affordable Rides. Across the UK.'));

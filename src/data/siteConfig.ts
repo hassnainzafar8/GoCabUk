@@ -16,8 +16,8 @@ export const SITE_CONFIG = {
   defaultOgImageAlt:
     'Dark blue private hire saloon parked outside a modern UK airport terminal arrivals area',
   contactPlaceholders: {
-    email: 'bookings@gocabuk.co.uk',
-    corporateEmail: 'corporate@gocabuk.co.uk',
+    email: 'booking@gocab.co.uk',
+    corporateEmail: 'booking@gocab.co.uk',
     phoneNotice: 'UK contact telephone number to be added before launch',
     addressNotice: 'Registered UK business address to be published prior to launch',
     hoursNotice: 'Booking enquiries reviewed manually during published launch hours',

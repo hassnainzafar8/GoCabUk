@@ -165,8 +165,8 @@ INSERT INTO site_settings (setting_key, setting_value_json, is_public) VALUES
         'colours', JSON_OBJECT('navy', '#10243A', 'green', '#16A58A', 'white', '#FFFFFF', 'light_grey', '#F3F6F8')
     ), 1),
     ('contact', JSON_OBJECT(
-        'booking_email', 'bookings@gocabuk.co.uk',
-        'corporate_email', 'corporate@gocabuk.co.uk',
+        'booking_email', 'booking@gocab.co.uk',
+        'corporate_email', 'booking@gocab.co.uk',
         'phone', '',
         'address', '',
         'opening_hours', ''
