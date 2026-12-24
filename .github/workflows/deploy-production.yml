@@ -401,10 +401,20 @@ jobs:
             "${DB_NAME}" | gzip -c > "${BACKUP_DIR}/prod-db.sql.gz"
 
           # 4. Verify database backup is non-empty, valid gzip, and a complete SQL dump
+          # Read the entire decompressed stream in one awk pass to prevent SIGPIPE (exit 141) from grep -q under pipefail.
           test -s "${BACKUP_DIR}/prod-db.sql.gz"
           gzip -t "${BACKUP_DIR}/prod-db.sql.gz"
-          gunzip -c "${BACKUP_DIR}/prod-db.sql.gz" | grep -q 'CREATE TABLE'
-          gunzip -c "${BACKUP_DIR}/prod-db.sql.gz" | tail -n 10 | grep -q 'Dump completed'
+          gunzip -c "${BACKUP_DIR}/prod-db.sql.gz" | awk '
+            /CREATE TABLE/ { has_create = 1 }
+            { buf[NR % 10] = $0 }
+            END {
+              for (i in buf) {
+                if (buf[i] ~ /Dump completed/) has_done = 1
+              }
+              if (!has_create) { print "Backup SQL dump is missing CREATE TABLE statement." > "/dev/stderr"; exit 1 }
+              if (!has_done)   { print "Backup SQL dump is missing Dump completed marker." > "/dev/stderr"; exit 1 }
+            }
+          '
 
           # 5. Write & immediately verify SHA-256 checksums
           (cd "${BACKUP_DIR}" && sha256sum httpdocs-files.tar.gz prod-db.sql.gz uploads-manifest.txt > checksums.sha256 && sha256sum -c checksums.sha256)
