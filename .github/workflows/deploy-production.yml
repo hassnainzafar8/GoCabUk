@@ -536,11 +536,11 @@ jobs:
             fi
           }
 
-          # 1. API health & database connectivity (must remain indexable / no noindex)
+          # 1. API health & database connectivity (expects HTTP 200 and noindex)
           check_endpoint "/api/v1/health" "200"
           grep -qi '"database":"connected"' "${RUNNER_TEMP}/prod_body.txt"
-          if grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
-            echo "::error::Production /api/v1/health unexpectedly returned X-Robots-Tag: noindex!"
+          if ! grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
+            echo "::error::Expected X-Robots-Tag: noindex on /api/v1/health."
             exit 1
           fi
 
@@ -559,10 +559,17 @@ jobs:
 
           # 4. Admin SPA shell stays noindex
           check_endpoint "/admin" "200"
-          grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"
+          if ! grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
+            echo "::error::Expected X-Robots-Tag: noindex on /admin."
+            exit 1
+          fi
 
-          # 5. Unauthenticated session endpoint stays locked (401)
+          # 5. Unauthenticated session endpoint stays locked (401) and noindex
           check_endpoint "/api/v1/auth/me" "401"
+          if ! grep -qi '^x-robots-tag:.*noindex' "${RUNNER_TEMP}/prod_hdr.txt"; then
+            echo "::error::Expected X-Robots-Tag: noindex on /api/v1/auth/me."
+            exit 1
+          fi
 
           # 6. Internal PHP files & static manifest remain blocked (403 or 404)
           for blocked in "/api/v1/Core/Config.php" "/api/v1/Data/existing_45_pages_manifest.json"; do
