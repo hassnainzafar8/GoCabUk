@@ -44,6 +44,7 @@ use GoCab\Core\Auth;
 use GoCab\Core\CacheManager;
 use GoCab\Core\Config;
 use GoCab\Core\Database;
+use GoCab\Core\Mailer;
 use GoCab\Core\MediaUsageTracker;
 use GoCab\Core\PreviewTokenManager;
 use GoCab\Core\RateLimiter;
@@ -105,7 +106,8 @@ $mediaUsage = new MediaUsageTracker($pdo);
 $previewTokens = new PreviewTokenManager($pdo);
 $sitemap = new SitemapGenerator($pdo, (string) $config->get('app.url', 'https://gocabuk.co.uk'));
 
-$authController = new AuthController($pdo, $config, $auth, $rateLimiter, $audit);
+$mailer = new Mailer($config);
+$authController = new AuthController($pdo, $config, $auth, $rateLimiter, $audit, $mailer);
 $publicController = new PublicController($pdo, $config, $rateLimiter, $audit);
 $systemController = new SystemController($pdo, $auth);
 $adminBookingController = new AdminBookingController($pdo, $config, $auth, $audit);

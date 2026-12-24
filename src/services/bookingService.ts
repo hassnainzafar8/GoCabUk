@@ -229,6 +229,28 @@ export async function logoutAdmin(): Promise<void> {
   }
 }
 
+export async function requestPasswordReset(email: string): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>('/auth/forgot-password', {
+    method: 'POST',
+    body: { email },
+  });
+}
+
+export async function confirmPasswordReset(
+  token: string,
+  newPassword: string,
+  confirmPassword: string
+): Promise<{ reset: boolean }> {
+  return apiRequest<{ reset: boolean }>('/auth/reset-password', {
+    method: 'POST',
+    body: {
+      token,
+      new_password: newPassword,
+      confirm_password: confirmPassword,
+    },
+  });
+}
+
 /* ---------------- Protected Admin Endpoints ---------------- */
 
 export async function fetchAdminOverview(): Promise<AdminOverview> {

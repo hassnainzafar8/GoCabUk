@@ -26,6 +26,7 @@ import {
   getSession,
   loginAdmin,
   logoutAdmin,
+  requestPasswordReset,
   updateAdminBooking,
   updateAdminContactStatus,
 } from '../services/bookingService';
@@ -99,6 +100,13 @@ export default function AdminPreviewPage() {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
+
+  // Forgot password form state
+  const [showForgotForm, setShowForgotForm] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotSubmitting, setForgotSubmitting] = useState(false);
+  const [forgotError, setForgotError] = useState('');
+  const [forgotSuccess, setForgotSuccess] = useState('');
 
   // Dashboard & WordPress-style CMS navigation state
   const [activeSection, setActiveSection] = useState<AdminSectionId>('dashboard');
@@ -375,6 +383,47 @@ export default function AdminPreviewPage() {
     }
   };
 
+  const handleOpenForgotPassword = () => {
+    setForgotEmail(loginEmail.trim());
+    setForgotError('');
+    setForgotSuccess('');
+    setLoginError('');
+    setShowForgotForm(true);
+  };
+
+  const handleBackToLogin = () => {
+    setShowForgotForm(false);
+    setForgotError('');
+    setForgotSuccess('');
+  };
+
+  const handleForgotSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setForgotError('');
+    setForgotSuccess('');
+    const trimmed = forgotEmail.trim();
+    if (!trimmed) {
+      setForgotError('Enter your registered staff email address.');
+      return;
+    }
+    setForgotSubmitting(true);
+    try {
+      const res = await requestPasswordReset(trimmed);
+      setForgotSuccess(
+        res.message ||
+          'If an active account matches that email address, a password reset link will be sent shortly.'
+      );
+    } catch (err) {
+      setForgotError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to process your request right now. Please try again.'
+      );
+    } finally {
+      setForgotSubmitting(false);
+    }
+  };
+
   const handleLogout = async () => {
     try {
       await logoutAdmin();
@@ -558,64 +607,151 @@ export default function AdminPreviewPage() {
               </div>
             )}
 
-            <form onSubmit={handleLoginSubmit} noValidate className="mt-6 space-y-4">
-              <div>
-                <label htmlFor="admin-email" className="block text-xs font-semibold text-[#10243A]">
-                  Email address
-                </label>
-                <input
-                  id="admin-email"
-                  type="email"
-                  required
-                  autoComplete="username"
-                  value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
-                  className={inputClass}
-                  placeholder="staff@gocabuk.co.uk"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="admin-password"
-                  className="block text-xs font-semibold text-[#10243A]"
-                >
-                  Password
-                </label>
-                <input
-                  id="admin-password"
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  className={inputClass}
-                />
-              </div>
-
-              {loginError && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{loginError}</span>
+            {showForgotForm ? (
+              <div className="mt-6 space-y-4">
+                <div>
+                  <h2 className="text-base font-semibold text-[#10243A]">Forgot your password?</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#506072]">
+                    Enter your registered staff email address. If an active account matches, we will
+                    send a single-use password reset link valid for 30 minutes.
+                  </p>
                 </div>
-              )}
 
-              <button
-                type="submit"
-                disabled={loggingIn}
-                className="h-11 w-full rounded-md bg-[#10243A] px-5 text-sm font-semibold text-white hover:bg-[#1A3654] disabled:opacity-60 transition-colors"
-              >
-                {loggingIn ? 'Signing in…' : 'Sign In'}
-              </button>
-            </form>
+                {forgotSuccess ? (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2 rounded-md border border-[#B6E0D6] bg-[#E6F4F1] px-3.5 py-3 text-sm text-[#0F5E4F]"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{forgotSuccess}</span>
+                  </div>
+                ) : (
+                  <form onSubmit={handleForgotSubmit} noValidate className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="forgot-email"
+                        className="block text-xs font-semibold text-[#10243A]"
+                      >
+                        Registered email address
+                      </label>
+                      <input
+                        id="forgot-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={forgotEmail}
+                        onChange={(e) => setForgotEmail(e.target.value)}
+                        className={inputClass}
+                        placeholder="staff@gocabuk.co.uk"
+                      />
+                    </div>
 
-            <p className="mt-5 text-xs leading-relaxed text-[#506072]">
-              Forgot your password? Self-service password reset emails require outbound SMTP setup
-              (scheduled for Phase 6). Contact a super administrator to reset your account.
-            </p>
+                    {forgotError && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
+                      >
+                        <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{forgotError}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={forgotSubmitting}
+                      className="h-11 w-full rounded-md bg-[#0F7E69] px-5 text-sm font-semibold text-white hover:bg-[#0D6B59] disabled:opacity-60 transition-colors"
+                    >
+                      {forgotSubmitting ? 'Sending reset link…' : 'Send Reset Link'}
+                    </button>
+                  </form>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleBackToLogin}
+                  className="w-full text-center text-xs font-semibold text-[#10243A] hover:text-[#0F7E69] transition-colors"
+                >
+                  Back to Sign In
+                </button>
+              </div>
+            ) : (
+              <>
+                <form onSubmit={handleLoginSubmit} noValidate className="mt-6 space-y-4">
+                  <div>
+                    <label htmlFor="admin-email" className="block text-xs font-semibold text-[#10243A]">
+                      Email address
+                    </label>
+                    <input
+                      id="admin-email"
+                      type="email"
+                      required
+                      autoComplete="username"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      className={inputClass}
+                      placeholder="staff@gocabuk.co.uk"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <label
+                        htmlFor="admin-password"
+                        className="block text-xs font-semibold text-[#10243A]"
+                      >
+                        Password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleOpenForgotPassword}
+                        className="text-xs font-semibold text-[#0F7E69] hover:text-[#0D6B59] hover:underline"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                    <input
+                      id="admin-password"
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {loginError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{loginError}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loggingIn}
+                    className="h-11 w-full rounded-md bg-[#10243A] px-5 text-sm font-semibold text-white hover:bg-[#1A3654] disabled:opacity-60 transition-colors"
+                  >
+                    {loggingIn ? 'Signing in…' : 'Sign In'}
+                  </button>
+                </form>
+
+                <p className="mt-5 text-xs leading-relaxed text-[#506072]">
+                  Need help signing in? Use{' '}
+                  <button
+                    type="button"
+                    onClick={handleOpenForgotPassword}
+                    className="font-semibold text-[#0F7E69] hover:underline"
+                  >
+                    Forgot password
+                  </button>{' '}
+                  to request a secure reset link, or contact a super administrator.
+                </p>
+              </>
+            )}
           </div>
         </div>
       </>

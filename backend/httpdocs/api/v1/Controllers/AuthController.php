@@ -7,6 +7,7 @@ namespace GoCab\Controllers;
 use GoCab\Core\AuditLogger;
 use GoCab\Core\Auth;
 use GoCab\Core\Config;
+use GoCab\Core\Mailer;
 use GoCab\Core\RateLimiter;
 use GoCab\Core\Response;
 use GoCab\Core\Validator;
@@ -19,7 +20,8 @@ final class AuthController
         private readonly Config $config,
         private readonly Auth $auth,
         private readonly RateLimiter $rateLimiter,
-        private readonly AuditLogger $audit
+        private readonly AuditLogger $audit,
+        private readonly ?Mailer $mailer = null
     ) {
     }
 
@@ -159,6 +161,8 @@ final class AuthController
 
     public function forgotPassword(): never
     {
+        $this->auth->verifyAllowedOrigin(false);
+
         $body = Response::readJsonBody();
         $validator = new Validator();
         $email = $validator->email($body['email'] ?? '', 'email');
@@ -167,39 +171,80 @@ final class AuthController
         }
 
         $ip = RateLimiter::clientIp();
+        $windowSeconds = (int) $this->config->get('rate_limit.password_reset_window_seconds', 900);
         $this->rateLimiter->enforce(
             "pwreset:ip:{$ip}",
             (int) $this->config->get('rate_limit.password_reset_max', 4),
-            (int) $this->config->get('rate_limit.password_reset_window_seconds', 900)
+            $windowSeconds
+        );
+        $this->rateLimiter->enforce(
+            "pwreset:ip_email:{$ip}:{$email}",
+            (int) $this->config->get('rate_limit.password_reset_email_max', 3),
+            $windowSeconds
         );
 
-        // Always return identical generic message to prevent account enumeration
-        $stmt = $this->pdo->prepare('SELECT id, is_active FROM users WHERE email = :email LIMIT 1');
-        $stmt->execute(['email' => $email]);
-        $user = $stmt->fetch();
+        // Always return the exact same message to prevent email/account enumeration.
+        $genericResponse = [
+            'message' => 'If an active account matches that email address, a password reset link will be sent shortly.',
+        ];
+
+        $user = $this->findUserByEmail($email, false);
 
         if ($user && (int) $user['is_active'] === 1) {
             $userId = (int) $user['id'];
-            $mailEnabled = (bool) $this->config->get('mail.enabled', false);
+            $mailEnabled = $this->mailer !== null && $this->mailer->isEnabled();
+            $emailSent = false;
+
             if ($mailEnabled) {
-                $this->auth->createPasswordResetToken($userId);
-                // Phase 6 wires SMTP email delivery of the reset link (never return raw token in JSON).
+                $configuredTtl = (int) $this->config->get('auth.password_reset_ttl_seconds', 1800);
+                $ttlSeconds = max(300, min(1800, $configuredTtl));
+                $expiresMinutes = (int) max(5, round($ttlSeconds / 60));
+
+                // Build link strictly from trusted server config app.url (never HTTP_HOST or Origin).
+                // Pass the raw token in the URL fragment (#token=...) so it never hits server logs or Referer headers.
+                $baseUrl = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
+                $rawToken = $this->auth->createPasswordResetToken($userId);
+                $resetUrl = $baseUrl . '/admin/reset-password#token=' . rawurlencode($rawToken);
+
+                try {
+                    $this->mailer->sendPasswordResetEmail(
+                        (string) $user['email'],
+                        (string) ($user['name'] ?? ''),
+                        $resetUrl,
+                        $expiresMinutes
+                    );
+                    $emailSent = true;
+                } catch (\Throwable $e) {
+                    // Invalidate the newly issued token if SMTP delivery failed so no orphaned token stays valid.
+                    $invalidate = $this->pdo->prepare(
+                        'UPDATE password_resets SET used_at = :now WHERE token_hash = :hash AND used_at IS NULL'
+                    );
+                    $invalidate->execute([
+                        'now' => gmdate('Y-m-d H:i:s'),
+                        'hash' => hash('sha256', $rawToken),
+                    ]);
+                    $this->config->logError('Password reset SMTP delivery failed', $e);
+                }
             }
+
             $this->audit->log($userId, 'auth.password_reset_requested', 'user', (string) $userId, null, [
                 'mail_enabled' => $mailEnabled,
+                'email_sent' => $emailSent,
             ]);
         }
 
-        Response::ok([
-            'message' => 'If an active account matches that email and outbound email is configured, a password reset link will be sent.',
-        ]);
+        Response::ok($genericResponse);
     }
 
     public function resetPassword(): never
     {
+        $this->auth->verifyAllowedOrigin(false);
+
         $body = Response::readJsonBody();
         $token = is_string($body['token'] ?? null) ? trim($body['token']) : '';
         $newPassword = is_string($body['new_password'] ?? null) ? $body['new_password'] : '';
+        $hasConfirm = array_key_exists('confirm_password', $body);
+        $confirmPassword = is_string($body['confirm_password'] ?? null) ? $body['confirm_password'] : '';
         $minLen = (int) $this->config->get('auth.min_password_length', 10);
 
         $ip = RateLimiter::clientIp();
@@ -218,32 +263,45 @@ final class AuthController
                 'new_password' => $passwordError,
             ]);
         }
+        if ($hasConfirm && !hash_equals($newPassword, $confirmPassword)) {
+            Response::error('validation_error', 'Passwords do not match.', 422, [
+                'confirm_password' => 'Passwords do not match.',
+            ]);
+        }
 
         $tokenHash = hash('sha256', $token);
+        $nowUtc = gmdate('Y-m-d H:i:s');
         $this->pdo->beginTransaction();
         try {
             $stmt = $this->pdo->prepare(
-                'SELECT id, user_id FROM password_resets
-                 WHERE token_hash = :hash AND used_at IS NULL AND expires_at > :now
+                'SELECT pr.id, pr.user_id, u.is_active
+                 FROM password_resets pr
+                 INNER JOIN users u ON u.id = pr.user_id
+                 WHERE pr.token_hash = :hash
+                   AND pr.used_at IS NULL
+                   AND pr.expires_at > :now
                  LIMIT 1 FOR UPDATE'
             );
-            $stmt->execute(['hash' => $tokenHash, 'now' => gmdate('Y-m-d H:i:s')]);
+            $stmt->execute(['hash' => $tokenHash, 'now' => $nowUtc]);
             $row = $stmt->fetch();
 
-            if (!$row) {
+            if (!$row || (int) $row['is_active'] !== 1) {
                 $this->pdo->rollBack();
                 Response::error('invalid_token', 'Password reset token is invalid or expired.', 400);
             }
 
             $userId = (int) $row['user_id'];
-            $updatePass = $this->pdo->prepare('UPDATE users SET password_hash = :hash WHERE id = :id');
+            $updatePass = $this->pdo->prepare('UPDATE users SET password_hash = :hash WHERE id = :id LIMIT 1');
             $updatePass->execute([
                 'hash' => password_hash($newPassword, PASSWORD_DEFAULT),
                 'id' => $userId,
             ]);
 
-            $markUsed = $this->pdo->prepare('UPDATE password_resets SET used_at = :now WHERE id = :id');
-            $markUsed->execute(['now' => gmdate('Y-m-d H:i:s'), 'id' => (int) $row['id']]);
+            // Consume this token and invalidate any other outstanding reset tokens for the account.
+            $markUsed = $this->pdo->prepare(
+                'UPDATE password_resets SET used_at = :now WHERE user_id = :uid AND used_at IS NULL'
+            );
+            $markUsed->execute(['now' => $nowUtc, 'uid' => $userId]);
 
             $this->auth->revokeAllUserSessions($userId);
             $this->pdo->commit();
@@ -257,6 +315,37 @@ final class AuthController
             $this->config->logError('Password reset failed', $e);
             Response::error('server_error', 'Could not reset password. Please try again.', 500);
         }
+    }
+
+    /**
+     * Exact email lookup with case-insensitive trimmed fallback for binary collations.
+     * Rejects ambiguous matches if multiple rows fold to the same lowercase email.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function findUserByEmail(string $email, bool $includeHash): ?array
+    {
+        $cols = $includeHash
+            ? 'id, name, email, phone, password_hash, is_active'
+            : 'id, name, email, is_active';
+
+        $stmt = $this->pdo->prepare("SELECT {$cols} FROM users WHERE email = :email LIMIT 1");
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
+        if (is_array($user)) {
+            return $user;
+        }
+
+        $fallbackStmt = $this->pdo->prepare(
+            "SELECT {$cols} FROM users WHERE LOWER(TRIM(email)) = :email LIMIT 2"
+        );
+        $fallbackStmt->execute(['email' => $email]);
+        $matches = $fallbackStmt->fetchAll();
+        if (count($matches) === 1 && is_array($matches[0])) {
+            return $matches[0];
+        }
+
+        return null;
     }
 
     public function changePassword(): never

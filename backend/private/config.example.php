@@ -63,7 +63,7 @@ return [
         'api_token_ttl_seconds' => 604800,
         'cookie_secure' => true, // Requires HTTPS (already enabled on gocabuk.co.uk)
         'cookie_samesite' => 'Lax',
-        'password_reset_ttl_seconds' => 3600, // 60 minutes
+        'password_reset_ttl_seconds' => 1800, // 30 minutes (hard-capped at 30 minutes)
         'min_password_length' => 10,
     ],
 
@@ -77,16 +77,17 @@ return [
         'login_email_max' => 6,
         'login_email_window_seconds' => 900,
         'password_reset_max' => 4,
+        'password_reset_email_max' => 3,
         'password_reset_confirm_max' => 10,
         'password_reset_window_seconds' => 900,
     ],
 
     'mail' => [
-        // Optional SMTP via Plesk mailbox (free) — configured in Phase 6
+        // Outbound SMTP (e.g. Plesk mailbox, Google Workspace, Brevo, Mailgun) for password reset emails
         'enabled' => false,
         'host' => 'mail.gocabuk.co.uk',
         'port' => 587,
-        'encryption' => 'tls', // 'tls' | 'ssl'
+        'encryption' => 'tls', // 'tls' (587 STARTTLS) | 'ssl' (465 implicit TLS)
         'username' => '',
         'password' => '',
         'from_email' => 'bookings@gocabuk.co.uk',

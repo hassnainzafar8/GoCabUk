@@ -45,14 +45,15 @@ if ($requestPath === '') {
 }
 $requestPath = preg_replace('#/{2,}#', '/', $requestPath) ?? '/';
 
-// Exact `/admin` and `/admin/` clean SPA shell handler (never depends on DB or homepage DOM)
-if ($requestPath === '/admin' || $requestPath === '/admin/') {
+// Exact `/admin` and `/admin/reset-password` clean SPA shell handler (never depends on DB or homepage DOM)
+$isAdminShellRoute = in_array($requestPath, ['/admin', '/admin/', '/admin/reset-password', '/admin/reset-password/'], true);
+if ($isAdminShellRoute) {
     header('X-Robots-Tag: noindex, nofollow, noarchive');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('Pragma: no-cache');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
-    header('Referrer-Policy: same-origin');
+    header('Referrer-Policy: no-referrer');
 
     if ($requestMethod !== 'GET' && $requestMethod !== 'HEAD') {
         header('Allow: GET, HEAD');

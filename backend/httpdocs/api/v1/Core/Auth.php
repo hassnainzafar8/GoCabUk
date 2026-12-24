@@ -168,23 +168,49 @@ final class Auth
     }
 
     /**
-     * Generates a single-use password reset token (stored hashed in DB).
+     * Generates a single-use password reset token (stored hashed in DB) with a 30-minute max TTL.
+     * Invalidates any prior unused reset tokens for the same user so only the latest link works.
      */
     public function createPasswordResetToken(int $userId): string
     {
         $rawToken = bin2hex(random_bytes(32));
         $tokenHash = hash('sha256', $rawToken);
-        $ttl = (int) $this->config->get('auth.password_reset_ttl_seconds', 3600);
+        $configuredTtl = (int) $this->config->get('auth.password_reset_ttl_seconds', 1800);
+        $ttl = max(300, min(1800, $configuredTtl));
+        $nowUtc = gmdate('Y-m-d H:i:s');
         $expiresAt = gmdate('Y-m-d H:i:s', time() + $ttl);
 
-        $stmt = $this->pdo->prepare(
-            'INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (:uid, :hash, :exp)'
-        );
-        $stmt->execute([
-            'uid' => $userId,
-            'hash' => $tokenHash,
-            'exp' => $expiresAt,
-        ]);
+        $startedTx = !$this->pdo->inTransaction();
+        if ($startedTx) {
+            $this->pdo->beginTransaction();
+        }
+        try {
+            $invalidate = $this->pdo->prepare(
+                'UPDATE password_resets SET used_at = :now WHERE user_id = :uid AND used_at IS NULL'
+            );
+            $invalidate->execute([
+                'now' => $nowUtc,
+                'uid' => $userId,
+            ]);
+
+            $stmt = $this->pdo->prepare(
+                'INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (:uid, :hash, :exp)'
+            );
+            $stmt->execute([
+                'uid' => $userId,
+                'hash' => $tokenHash,
+                'exp' => $expiresAt,
+            ]);
+
+            if ($startedTx) {
+                $this->pdo->commit();
+            }
+        } catch (\Throwable $e) {
+            if ($startedTx && $this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
 
         return $rawToken;
     }

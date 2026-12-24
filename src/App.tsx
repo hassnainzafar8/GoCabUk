@@ -45,6 +45,7 @@ const NotFoundPage = lazy(loadNotFoundPage);
 
 // AdminPreviewPage stays strictly lazy-loaded and out of the public prerendered bundle
 const AdminPreviewPage = lazy(() => import('./pages/AdminPreviewPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 
 export function normalizeRoutePath(raw: string): string {
   if (!raw || raw === '/') return '/';
@@ -66,7 +67,7 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
   const pathname = normalizeRoutePath(rawPathname);
 
   if (pathname === '/') return { pathname, Component: HomePage };
-  if (pathname === '/admin') return null;
+  if (pathname === '/admin' || pathname === '/admin/reset-password') return null;
   if (pathname === '/book') return { pathname, Component: (await loadBookPage()).default };
   if (pathname === '/airport-transfers') {
     return { pathname, Component: (await loadAirportHubPage()).default };
@@ -207,6 +208,7 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
       return Preloaded ? <Preloaded type="cancellation" /> : <PolicyPage type="cancellation" />;
     }
     if (pathname === '/admin') return <AdminPreviewPage />;
+    if (pathname === '/admin/reset-password') return <ResetPasswordPage />;
 
     // Canonical root-level airport transfer landing pages (e.g. /heathrow-airport-transfers/)
     const directAirport = AIRPORTS.find(
