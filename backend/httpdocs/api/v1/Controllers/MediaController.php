@@ -39,7 +39,7 @@ final class MediaController
 
     public function index(): never
     {
-        $this->auth->requirePermission('media.view');
+        $this->auth->requireAnyPermission(['media.view', 'media.manage', 'cms.manage']);
 
         $search = trim((string) ($_GET['search'] ?? ''));
         $folder = trim((string) ($_GET['folder'] ?? ''));
@@ -112,7 +112,7 @@ final class MediaController
      */
     public function show(array $params): never
     {
-        $this->auth->requirePermission('media.view');
+        $this->auth->requireAnyPermission(['media.view', 'media.manage', 'cms.manage']);
         $id = $this->parseId($params);
 
         $stmt = $this->pdo->prepare(

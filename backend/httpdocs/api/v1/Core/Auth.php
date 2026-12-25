@@ -77,6 +77,21 @@ final class Auth
         return $user;
     }
 
+    /**
+     * @param list<string> $permissionSlugs
+     * @return array<string, mixed>
+     */
+    public function requireAnyPermission(array $permissionSlugs): array
+    {
+        $user = $this->requireAuth();
+        foreach ($permissionSlugs as $slug) {
+            if (in_array($slug, $user['permissions'], true)) {
+                return $user;
+            }
+        }
+        Response::error('forbidden', 'You do not have permission to perform this action.', 403);
+    }
+
     public function hasPermission(string $permissionSlug): bool
     {
         $user = $this->user();

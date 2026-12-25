@@ -121,7 +121,7 @@ export function PagesManager({
   const canManage = user.permissions.includes('cms.manage');
   const canPublish = user.permissions.includes('cms.publish');
   const canDelete = user.permissions.includes('cms.delete');
-  const canEditSeo = user.permissions.includes('seo.manage') || canManage;
+  const canEditSeo = user.permissions.includes('seo.manage');
   const canManageMedia = user.permissions.includes('media.manage');
   const isAdminRole = user.roles.includes('super_admin') || user.roles.includes('admin');
 

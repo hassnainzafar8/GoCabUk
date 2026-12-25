@@ -60,7 +60,9 @@ final class CmsPageController
         $canViewCms = in_array('cms.view', $user['permissions'], true);
         $canViewSeo = in_array('seo.view', $user['permissions'], true);
         $canViewBookings = in_array('bookings.view', $user['permissions'], true);
-        $canViewMedia = in_array('media.view', $user['permissions'], true);
+        $canViewMedia = in_array('media.view', $user['permissions'], true)
+            || in_array('media.manage', $user['permissions'], true)
+            || in_array('cms.manage', $user['permissions'], true);
 
         $data = [
             'pages' => [

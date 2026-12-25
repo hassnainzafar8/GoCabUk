@@ -67,6 +67,9 @@ export function AdminLayout({
 
   const visibleEntries = NAV_ENTRIES.filter((entry) => {
     if (!entry.requiredPermission) return true;
+    if (entry.requiredPermission === 'media.view') {
+      return user.permissions.includes('media.view') || user.permissions.includes('media.manage');
+    }
     return user.permissions.includes(entry.requiredPermission);
   });
 
