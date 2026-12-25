@@ -2,48 +2,43 @@ import type { FaqItem } from '../types/booking';
 
 export const HOMEPAGE_FAQS: FaqItem[] = [
   {
-    question: 'How does the GO CAB UK booking enquiry work?',
+    question: 'How do I get a quote for a Heathrow airport transfer?',
     answer:
-      'Enter your pickup address, destination, travel date, passenger count, and luggage details in the booking form. Our team reviews every enquiry manually to check availability across our own fleet and send a clear fixed-fare written quotation before you confirm.',
+      'Enter your journey, passenger and luggage details in the form at the top of this page. Our team checks availability and sends a written fixed-fare quote for you to approve.',
   },
   {
-    question: 'Will I be charged when I submit the booking form?',
+    question: 'Will I be charged when I submit the form?',
     answer:
-      'No. Submitting an enquiry does not take any payment and does not commit you to a booking. Payment instructions will only be shared once we confirm availability and you accept the written quotation.',
-  },
-  {
-    question: 'Are drivers and vehicles licensed?',
-    answer:
-      'Yes. GO CAB UK operates its own fleet and drivers directly as a UK private hire transport service, providing dependable pre-booked journeys and direct customer communication.',
-  },
-  {
-    question: 'Do you cover every postcode in the United Kingdom?',
-    answer:
-      'GO CAB UK focuses primarily on Heathrow Airport transfers while serving customers across England, Wales, and Scotland. Submitting an enquiry lets our team check availability directly across our own fleet for your postcode and date before issuing a written quote.',
+      'No. An enquiry takes no payment and does not commit you to a booking. Payment instructions follow only after we confirm availability and you accept the quote.',
   },
   {
     question: 'How do airport pickups and meeting points work?',
     answer:
-      'Pickup arrangements vary by airport and terminal — some use designated short-stay car park meeting points while others permit authorised forecourt pickup areas. Exact meeting instructions, operator contact details, and any car park entry notes are supplied with your confirmed booking.',
+      'Arrangements vary by airport and terminal. Your confirmed booking includes the meeting instructions, contact details and any car park notes.',
   },
   {
     question: 'What happens if my flight is delayed?',
     answer:
-      'Include your flight number when submitting your booking enquiry so the GO CAB UK team can plan your airport collection accordingly. Please contact GO CAB UK directly if your flight is diverted or significantly rescheduled so pickup arrangements can be reviewed.',
+      'Include your flight number with your enquiry. If your flight is diverted or significantly rescheduled, contact us directly so your pickup can be reviewed.',
   },
   {
-    question: 'How much waiting time is included for airport arrivals?',
+    question: 'Are waiting time and airport charges included?',
     answer:
-      'Standard waiting allowances and any applicable airport car park or drop-off charges are set out clearly in your written quotation before confirmation, so there are no surprises after landing.',
+      'Your written quote sets out the waiting allowance and any car park or drop-off charges before you confirm.',
   },
   {
-    question: 'How do I choose the right vehicle size for my luggage?',
+    question: 'Which vehicle should I choose?',
     answer:
-      'Include both checked suitcases and hand luggage items in the enquiry form. If you are travelling with oversized bags, golf clubs, ski equipment, or a folding pram, add a note in the additional requirements field or select "Recommend the right vehicle".',
+      'Enter your passengers, suitcases and hand bags, or select "Recommend for my group". Mention golf clubs, ski equipment, prams or other large items in the extra notes field.',
   },
   {
-    question: 'Can I cancel or amend a confirmed booking?',
+    question: 'Do you only cover Heathrow?',
     answer:
-      'Yes. Enquiries can be changed or withdrawn freely before confirmation. For confirmed bookings, cancellation notice periods and refund terms depend on how close the request is to the scheduled pickup time and will be stated in our Cancellation Policy and booking confirmation.',
+      'No. Heathrow is our main focus, and we also serve customers across England, Wales and Scotland. Send us your postcode and date so we can check availability.',
+  },
+  {
+    question: 'Can I change or cancel my booking?',
+    answer:
+      'Enquiries can be changed or withdrawn before confirmation. For confirmed bookings, the terms in our Cancellation Policy and booking confirmation apply.',
   },
 ];
