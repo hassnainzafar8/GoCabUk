@@ -1968,6 +1968,57 @@ final class CmsPageController
         $hasDraft = $row['draft_blocks_json'] !== null;
         $domain = rtrim((string) $this->config->get('app.url', 'https://gocabuk.co.uk'), '/');
 
+        $effSeoTitle = $seo ? (string) ($seo['seo_title'] ?? '') : '';
+        $effMetaDesc = $seo ? (string) ($seo['meta_description'] ?? '') : '';
+        $effFocusKp = $seo ? (string) ($seo['focus_keyphrase'] ?? '') : '';
+        $effOgTitle = $seo ? (string) ($seo['og_title'] ?? '') : '';
+        $effOgDesc = $seo ? (string) ($seo['og_description'] ?? '') : '';
+        $effOgImgUrl = $seo ? (string) ($seo['og_image_url'] ?? '') : '';
+        $effOgImgAlt = $seo ? (string) ($seo['og_image_alt'] ?? '') : '';
+        $effContentCoverage = (string) $row['content_coverage'];
+
+        // Keep Admin SEO Checker in sync for /airport-transfers while it serves prerender_static HTML
+        // and its DB row still holds empty or exact pre-rewrite baseline values (read-only; no DB write).
+        if ((string) $row['path'] === '/airport-transfers' && (string) $row['render_mode'] === 'prerender_static') {
+            $manifestEntry = StaticPageManifest::findByPath('/airport-transfers');
+            if ($manifestEntry !== null) {
+                $mSeo = is_array($manifestEntry['seo'] ?? null) ? $manifestEntry['seo'] : [];
+                $staleTitle = 'UK Airport Transfers Directory – 10 Major Airports | GO CAB UK';
+                $staleDesc = 'Pickup, drop-off, and road guides for Heathrow, Gatwick, Luton, Stansted, London City, Manchester, Birmingham, Bristol, Edinburgh, and Glasgow.';
+
+                if ($blocksArr === [] && ($draftBlocksArr === null || $draftBlocksArr === [])) {
+                    $mBlocks = is_array($manifestEntry['blocks'] ?? null) ? $manifestEntry['blocks'] : [];
+                    if ($mBlocks === []) {
+                        $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
+                        $extracted = StaticContentExtractor::extractFromRoute($httpdocsDir, '/airport-transfers');
+                        $mBlocks = $extracted['blocks'];
+                    }
+                    if ($mBlocks !== []) {
+                        $blocksArr = $mBlocks;
+                        $effContentCoverage = 'full_blocks';
+                    }
+                }
+                if (trim($effFocusKp) === '' && !empty($mSeo['focus_keyphrase'])) {
+                    $effFocusKp = (string) $mSeo['focus_keyphrase'];
+                }
+                if ((trim($effSeoTitle) === '' || trim($effSeoTitle) === $staleTitle) && !empty($mSeo['seo_title'])) {
+                    $effSeoTitle = (string) $mSeo['seo_title'];
+                }
+                if ((trim($effMetaDesc) === '' || trim($effMetaDesc) === $staleDesc) && !empty($mSeo['meta_description'])) {
+                    $effMetaDesc = (string) $mSeo['meta_description'];
+                }
+                if ((trim($effOgTitle) === '' || trim($effOgTitle) === $staleTitle) && !empty($mSeo['og_title'])) {
+                    $effOgTitle = (string) $mSeo['og_title'];
+                }
+                if ((trim($effOgDesc) === '' || trim($effOgDesc) === $staleDesc) && !empty($mSeo['og_description'])) {
+                    $effOgDesc = (string) $mSeo['og_description'];
+                }
+                if (trim($effOgImgAlt) === '' && !empty($mSeo['og_image_alt'])) {
+                    $effOgImgAlt = (string) $mSeo['og_image_alt'];
+                }
+            }
+        }
+
         return [
             'id' => (int) $row['id'],
             'parent_id' => $row['parent_id'] !== null ? (int) $row['parent_id'] : null,
@@ -1981,7 +2032,7 @@ final class CmsPageController
             'featured_media_url' => $featuredUrl,
             'template' => (string) $row['template'],
             'render_mode' => (string) $row['render_mode'],
-            'content_coverage' => (string) $row['content_coverage'],
+            'content_coverage' => $effContentCoverage,
             'content_verified_at' => $row['content_verified_at'],
             'source_component' => $row['source_component'],
             'status' => (string) $row['status'],
@@ -2002,24 +2053,24 @@ final class CmsPageController
             'created_at' => $row['created_at'],
             'updated_at' => $row['updated_at'],
             'published_at' => $row['published_at'],
-            'seo_title' => $seo ? (string) ($seo['seo_title'] ?? '') : null,
-            'meta_description' => $seo ? (string) ($seo['meta_description'] ?? '') : null,
-            'focus_keyphrase' => $seo ? (string) ($seo['focus_keyphrase'] ?? '') : null,
+            'seo_title' => $seo || $effSeoTitle !== '' ? $effSeoTitle : null,
+            'meta_description' => $seo || $effMetaDesc !== '' ? $effMetaDesc : null,
+            'focus_keyphrase' => $seo || $effFocusKp !== '' ? $effFocusKp : null,
             'robots_index' => $seo ? (string) ($seo['robots_index'] ?? 'index') : 'index',
             'seo' => [
-                'seo_title' => $seo ? (string) ($seo['seo_title'] ?? '') : '',
-                'meta_description' => $seo ? (string) ($seo['meta_description'] ?? '') : '',
-                'focus_keyphrase' => $seo ? (string) ($seo['focus_keyphrase'] ?? '') : '',
+                'seo_title' => $effSeoTitle,
+                'meta_description' => $effMetaDesc,
+                'focus_keyphrase' => $effFocusKp,
                 'secondary_keyphrases' => ($seo && $seo['secondary_keyphrases_json']) ? (json_decode((string) $seo['secondary_keyphrases_json'], true) ?: []) : [],
                 'canonical_url' => $seo ? (string) ($seo['canonical_url'] ?? '') : ($domain . (string) $row['path']),
                 'robots_index' => $seo ? (string) ($seo['robots_index'] ?? 'index') : 'index',
                 'robots_follow' => $seo ? (string) ($seo['robots_follow'] ?? 'follow') : 'follow',
-                'og_title' => $seo ? (string) ($seo['og_title'] ?? '') : '',
-                'og_description' => $seo ? (string) ($seo['og_description'] ?? '') : '',
+                'og_title' => $effOgTitle,
+                'og_description' => $effOgDesc,
                 'og_image_id' => ($seo && $seo['og_image_id'] !== null) ? (int) $seo['og_image_id'] : null,
                 'og_image_media_id' => ($seo && $seo['og_image_id'] !== null) ? (int) $seo['og_image_id'] : null,
-                'og_image_url' => $seo ? (string) ($seo['og_image_url'] ?? '') : '',
-                'og_image_alt' => $seo ? (string) ($seo['og_image_alt'] ?? '') : '',
+                'og_image_url' => $effOgImgUrl,
+                'og_image_alt' => $effOgImgAlt,
                 'breadcrumb_label' => $seo ? (string) ($seo['breadcrumb_label'] ?? '') : '',
                 'schema_json' => ($seo && $seo['schema_json']) ? json_decode((string) $seo['schema_json'], true) : null,
                 'sitemap_include' => $seo ? (bool) ($seo['sitemap_include'] ?? true) : true,
