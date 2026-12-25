@@ -119,6 +119,9 @@ export function SeoHead({
     setMetaTag('name', 'twitter:title', effOgTitle);
     setMetaTag('name', 'twitter:description', effOgDesc);
     setMetaTag('name', 'twitter:image', effOgImage);
+    if (canonicalPath === '/airport-transfers') {
+      setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
+    }
 
     if (override?.hasSchemaOverride) {
       return;

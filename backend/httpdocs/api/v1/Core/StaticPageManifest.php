@@ -182,7 +182,7 @@ final class StaticPageManifest
             'meta_description' => isset($seo['meta_description']) ? (string) $seo['meta_description'] : null,
             'robots_index' => (string) ($seo['robots_index'] ?? 'index'),
             'sitemap_include' => (bool) ($seo['sitemap_include'] ?? true),
-            'focus_keyphrase' => '',
+            'focus_keyphrase' => (string) ($seo['focus_keyphrase'] ?? ''),
             'source_component' => $entry['source_component'] ?? null,
         ];
     }
@@ -207,8 +207,8 @@ final class StaticPageManifest
             'featured_media_id' => null,
             'featured_media_url' => null,
             'last_edited_note' => null,
-            'blocks' => [],
-            'blocks_json' => [],
+            'blocks' => is_array($entry['blocks'] ?? null) ? $entry['blocks'] : [],
+            'blocks_json' => is_array($entry['blocks'] ?? null) ? $entry['blocks'] : [],
             'draft_blocks' => null,
             'draft_blocks_json' => null,
             'draft_updated_at' => null,
@@ -216,7 +216,7 @@ final class StaticPageManifest
             'seo' => [
                 'seo_title' => (string) ($seo['seo_title'] ?? ''),
                 'meta_description' => (string) ($seo['meta_description'] ?? ''),
-                'focus_keyphrase' => '',
+                'focus_keyphrase' => (string) ($seo['focus_keyphrase'] ?? ''),
                 'secondary_keyphrases' => [],
                 'canonical_url' => $canonical,
                 'robots_index' => (string) ($seo['robots_index'] ?? 'index'),

@@ -153,7 +153,9 @@ export default defineConfig(() => {
               )
               .replace(
                 /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/s,
-                `<meta name="twitter:image" content="${esc(ogImage)}" />`
+                seo.canonicalPath === '/airport-transfers'
+                  ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
+                  : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )
               .replace(
                 /<script\s+type="application\/ld\+json"\s+id="page-jsonld">[\s\S]*?<\/script>/,

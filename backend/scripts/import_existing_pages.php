@@ -261,12 +261,14 @@ try {
         $seo = is_array($entry['seo'] ?? null) ? $entry['seo'] : [];
         $seoTitle = mb_substr((string) ($seo['seo_title'] ?? $title), 0, 191, 'UTF-8');
         $metaDesc = mb_substr((string) ($seo['meta_description'] ?? ''), 0, 320, 'UTF-8');
+        $focusKeyphrase = mb_substr(trim((string) ($seo['focus_keyphrase'] ?? '')), 0, 120, 'UTF-8');
         $canonicalUrl = mb_substr($rewriteUrl((string) ($seo['canonical_url'] ?? '')), 0, 255, 'UTF-8');
         $robotsIndex = (($seo['robots_index'] ?? 'index') === 'noindex') ? 'noindex' : 'index';
         $robotsFollow = (($seo['robots_follow'] ?? 'follow') === 'nofollow') ? 'nofollow' : 'follow';
         $ogTitle = mb_substr((string) ($seo['og_title'] ?? $seoTitle), 0, 191, 'UTF-8');
         $ogDesc = mb_substr((string) ($seo['og_description'] ?? $metaDesc), 0, 320, 'UTF-8');
         $ogImageUrl = mb_substr($rewriteUrl((string) ($seo['og_image_url'] ?? '')), 0, 255, 'UTF-8');
+        $ogImageAlt = mb_substr(trim((string) ($seo['og_image_alt'] ?? '')), 0, 255, 'UTF-8');
         $breadcrumbLabel = isset($seo['breadcrumb_label']) && is_string($seo['breadcrumb_label'])
             ? mb_substr($seo['breadcrumb_label'], 0, 120, 'UTF-8')
             : null;
@@ -345,20 +347,22 @@ try {
 
                 $seoUpsert = $pdo->prepare(
                     'INSERT INTO cms_seo_meta
-                        (page_id, seo_title, meta_description, canonical_url, robots_index, robots_follow,
-                         og_title, og_description, og_image_url, schema_json, breadcrumb_label, internal_links_json, sitemap_include)
+                        (page_id, seo_title, meta_description, focus_keyphrase, canonical_url, robots_index, robots_follow,
+                         og_title, og_description, og_image_url, og_image_alt, schema_json, breadcrumb_label, internal_links_json, sitemap_include)
                      VALUES
-                        (:page_id, :seo_title, :meta_desc, :canonical, :r_idx, :r_fol,
-                         :og_title, :og_desc, :og_img, :schema_json, :bc_label, :links_json, :sm_inc)
+                        (:page_id, :seo_title, :meta_desc, :focus_kp, :canonical, :r_idx, :r_fol,
+                         :og_title, :og_desc, :og_img, :og_img_alt, :schema_json, :bc_label, :links_json, :sm_inc)
                      ON DUPLICATE KEY UPDATE
                         seo_title = VALUES(seo_title),
                         meta_description = VALUES(meta_description),
+                        focus_keyphrase = COALESCE(NULLIF(VALUES(focus_keyphrase), \'\'), focus_keyphrase),
                         canonical_url = VALUES(canonical_url),
                         robots_index = VALUES(robots_index),
                         robots_follow = VALUES(robots_follow),
                         og_title = VALUES(og_title),
                         og_description = VALUES(og_description),
                         og_image_url = VALUES(og_image_url),
+                        og_image_alt = COALESCE(NULLIF(VALUES(og_image_alt), \'\'), og_image_alt),
                         schema_json = VALUES(schema_json),
                         breadcrumb_label = VALUES(breadcrumb_label),
                         internal_links_json = VALUES(internal_links_json),
@@ -368,12 +372,14 @@ try {
                     'page_id' => $pageId,
                     'seo_title' => $seoTitle,
                     'meta_desc' => $metaDesc,
+                    'focus_kp' => $focusKeyphrase !== '' ? $focusKeyphrase : null,
                     'canonical' => $canonicalUrl,
                     'r_idx' => $robotsIndex,
                     'r_fol' => $robotsFollow,
                     'og_title' => $ogTitle !== '' ? $ogTitle : null,
                     'og_desc' => $ogDesc !== '' ? $ogDesc : null,
                     'og_img' => $ogImageUrl !== '' ? $ogImageUrl : null,
+                    'og_img_alt' => $ogImageAlt !== '' ? $ogImageAlt : null,
                     'schema_json' => $schemaJson,
                     'bc_label' => $breadcrumbLabel,
                     'links_json' => $internalLinksJson,
@@ -426,22 +432,24 @@ try {
 
             $seoIns = $pdo->prepare(
                 'INSERT INTO cms_seo_meta
-                    (page_id, seo_title, meta_description, canonical_url, robots_index, robots_follow,
-                     og_title, og_description, og_image_url, schema_json, breadcrumb_label, internal_links_json, sitemap_include)
+                    (page_id, seo_title, meta_description, focus_keyphrase, canonical_url, robots_index, robots_follow,
+                     og_title, og_description, og_image_url, og_image_alt, schema_json, breadcrumb_label, internal_links_json, sitemap_include)
                  VALUES
-                    (:page_id, :seo_title, :meta_desc, :canonical, :r_idx, :r_fol,
-                     :og_title, :og_desc, :og_img, :schema_json, :bc_label, :links_json, :sm_inc)'
+                    (:page_id, :seo_title, :meta_desc, :focus_kp, :canonical, :r_idx, :r_fol,
+                     :og_title, :og_desc, :og_img, :og_img_alt, :schema_json, :bc_label, :links_json, :sm_inc)'
             );
             $seoIns->execute([
                 'page_id' => $newPageId,
                 'seo_title' => $seoTitle,
                 'meta_desc' => $metaDesc,
+                'focus_kp' => $focusKeyphrase !== '' ? $focusKeyphrase : null,
                 'canonical' => $canonicalUrl,
                 'r_idx' => $robotsIndex,
                 'r_fol' => $robotsFollow,
                 'og_title' => $ogTitle !== '' ? $ogTitle : null,
                 'og_desc' => $ogDesc !== '' ? $ogDesc : null,
                 'og_img' => $ogImageUrl !== '' ? $ogImageUrl : null,
+                'og_img_alt' => $ogImageAlt !== '' ? $ogImageAlt : null,
                 'schema_json' => $schemaJson,
                 'bc_label' => $breadcrumbLabel,
                 'links_json' => $internalLinksJson,

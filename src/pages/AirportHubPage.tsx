@@ -226,6 +226,7 @@ export default function AirportHubPage() {
         title={PAGE_TITLE}
         description={PAGE_DESCRIPTION}
         canonicalPath="/airport-transfers"
+        ogImageAlt="Private hire saloon for UK airport transfers outside a terminal arrivals area"
         jsonLd={jsonLd}
       />
 

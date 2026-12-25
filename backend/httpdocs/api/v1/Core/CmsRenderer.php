@@ -80,7 +80,7 @@ final class CmsRenderer
         // Strip existing managed tags so ZERO duplicates are ever emitted
         $stripPatterns = [
             '#\s*<title\b[^>]*>[\s\S]*?</title>#i',
-            '#\s*<meta\b[^>]*\bname=["\'](?:description|robots|twitter:card|twitter:title|twitter:description|twitter:image)["\'][^>]*>#i',
+            '#\s*<meta\b[^>]*\bname=["\'](?:description|robots|twitter:card|twitter:title|twitter:description|twitter:image|twitter:image:alt)["\'][^>]*>#i',
             '#\s*<meta\b[^>]*\bproperty=["\'](?:og:title|og:description|og:url|og:image|og:image:alt)["\'][^>]*>#i',
             '#\s*<link\b[^>]*\brel=["\']canonical["\'][^>]*>#i',
             '#\s*<script\b[^>]*\bid=["\']cms-seo-override-json["\'][^>]*>[\s\S]*?</script>#i',
@@ -115,6 +115,9 @@ final class CmsRenderer
         }
         if ($ogImgAlt !== '') {
             $injected[] = '<meta property="og:image:alt" content="' . $escape($ogImgAlt) . '" />';
+            if ($requestPath === '/airport-transfers') {
+                $injected[] = '<meta name="twitter:image:alt" content="' . $escape($ogImgAlt) . '" />';
+            }
         }
         $injected[] = '<meta name="twitter:card" content="summary_large_image" />';
 

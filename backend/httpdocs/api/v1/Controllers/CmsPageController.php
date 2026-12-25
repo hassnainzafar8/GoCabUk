@@ -2175,6 +2175,7 @@ final class CmsPageController
         $seoInput = [
             'seo_title' => (string) ($seo['seo_title'] ?? $title),
             'meta_description' => (string) ($seo['meta_description'] ?? ''),
+            'focus_keyphrase' => (string) ($seo['focus_keyphrase'] ?? ''),
             'canonical_url' => StaticPageManifest::rewriteDomain($canonicalRaw, $domain),
             'robots_index' => (string) ($seo['robots_index'] ?? 'index'),
             'robots_follow' => (string) ($seo['robots_follow'] ?? 'follow'),
