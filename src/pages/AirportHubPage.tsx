@@ -1,10 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { buildBreadcrumbSchema, SeoHead } from '../components/SeoHead';
+import { SeoHead } from '../components/SeoHead';
 import { AIRPORTS } from '../data/airports';
-import { ROUTES } from '../data/routes';
+import { SITE_CONFIG } from '../data/siteConfig';
 import { Link } from '../router/RouterContext';
+
+const PAGE_TITLE = 'UK Airport Transfers Directory: 10 Airports | GO CAB UK';
+const PAGE_DESCRIPTION =
+  'Compare UK airport transfers for 10 major airports, led by Heathrow. View each guide and request a written quote from GO CAB UK, a direct operator.';
+const CANONICAL_URL = `${SITE_CONFIG.domain}/airport-transfers`;
 
 const REGIONS = [
   'All Regions',
@@ -14,136 +19,622 @@ const REGIONS = [
   'Scotland',
 ] as const;
 
+interface AirportDirectoryCopy {
+  slug: string;
+  description: string;
+  guideAriaLabel: string;
+  isMainFocus?: boolean;
+}
+
+const AIRPORT_DIRECTORY_COPY: Record<string, AirportDirectoryCopy> = {
+  'heathrow-airport': {
+    slug: 'heathrow-airport',
+    description:
+      'Our main focus. Pre-booked travel for Terminals 2, 3, 4 and 5, with pickup car park guidance and M4 and M25 access notes.',
+    guideAriaLabel: 'View Heathrow Airport guide',
+    isMainFocus: true,
+  },
+  'gatwick-airport': {
+    slug: 'gatwick-airport',
+    description:
+      'North and South Terminal guidance for journeys to London, Brighton, Heathrow, Surrey and Sussex.',
+    guideAriaLabel: 'View Gatwick Airport guide',
+  },
+  'luton-airport': {
+    slug: 'luton-airport',
+    description:
+      'Single-terminal guidance near M1 Junction 10 for North London, Bedfordshire and Cambridge.',
+    guideAriaLabel: 'View Luton Airport guide',
+  },
+  'stansted-airport': {
+    slug: 'stansted-airport',
+    description:
+      'Pickup and drop-off guidance near M11 Junction 8 for Cambridge, Essex, Hertfordshire and East London.',
+    guideAriaLabel: 'View Stansted Airport guide',
+  },
+  'london-city-airport': {
+    slug: 'london-city-airport',
+    description:
+      'Royal Docks guidance covering drop-off rules, nearby rail links and direct travel across London.',
+    guideAriaLabel: 'View London City Airport guide',
+  },
+  'manchester-airport': {
+    slug: 'manchester-airport',
+    description:
+      'Terminals 2 and 3 guidance near M56 Junction 5 for Manchester, Liverpool, Leeds and Sheffield.',
+    guideAriaLabel: 'View Manchester Airport guide',
+  },
+  'birmingham-airport': {
+    slug: 'birmingham-airport',
+    description:
+      'Guidance near M42 Junction 6 and the NEC for Birmingham, Coventry, Nottingham and Oxford.',
+    guideAriaLabel: 'View Birmingham Airport guide',
+  },
+  'bristol-airport': {
+    slug: 'bristol-airport',
+    description:
+      'A38 access guidance covering Drop & Go, the Waiting Zone, coach links and direct travel.',
+    guideAriaLabel: 'View Bristol Airport guide',
+  },
+  'edinburgh-airport': {
+    slug: 'edinburgh-airport',
+    description:
+      'Ingliston terminal guidance covering parking, public transport links and direct travel in Scotland.',
+    guideAriaLabel: 'View Edinburgh Airport guide',
+  },
+  'glasgow-airport': {
+    slug: 'glasgow-airport',
+    description:
+      'Guidance near M8 Junction 28 covering pick-up, parking, bus links and direct travel.',
+    guideAriaLabel: 'View Glasgow Airport guide',
+  },
+};
+
+const AIRPORT_ORDER = [
+  'heathrow-airport',
+  'gatwick-airport',
+  'luton-airport',
+  'stansted-airport',
+  'london-city-airport',
+  'manchester-airport',
+  'birmingham-airport',
+  'bristol-airport',
+  'edinburgh-airport',
+  'glasgow-airport',
+] as const;
+
+const FEATURED_ROUTES = [
+  {
+    label: 'Heathrow Airport to Central London',
+    distance: 'approx. 15–18 road miles',
+    corridor: 'M4 / A4 Great West Road',
+    to: '/routes/heathrow-to-central-london',
+  },
+  {
+    label: 'Heathrow Airport to Gatwick Airport',
+    distance: 'approx. 42 road miles',
+    corridor: 'M25 and M23 spur',
+    to: '/routes/heathrow-to-gatwick',
+  },
+  {
+    label: 'Gatwick Airport to Heathrow Airport',
+    distance: 'approx. 42 road miles',
+    corridor: 'M23 northbound and M25',
+    to: '/routes/gatwick-to-heathrow',
+  },
+  {
+    label: 'Heathrow Airport to Manchester',
+    distance: 'approx. 195–205 road miles',
+    corridor: 'M40 / M42 / M6 (or M1 / M6)',
+    to: '/routes/heathrow-to-manchester',
+  },
+  {
+    label: 'Gatwick Airport to Brighton',
+    distance: 'approx. 28 road miles',
+    corridor: 'M23 / A23 southbound',
+    to: '/routes/gatwick-to-brighton',
+  },
+] as const;
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+
+const INLINE_LINK = `font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+
 export default function AirportHubPage() {
   const [selectedRegion, setSelectedRegion] = useState<string>('All Regions');
 
+  const orderedAirports = useMemo(() => {
+    const bySlug = new Map(AIRPORTS.map((airport) => [airport.slug, airport]));
+    return AIRPORT_ORDER.flatMap((slug) => {
+      const airport = bySlug.get(slug);
+      const copy = AIRPORT_DIRECTORY_COPY[slug];
+      if (!airport || !copy) return [];
+      return [
+        {
+          slug: airport.slug,
+          name: airport.name,
+          iata: airport.iata,
+          region: airport.region,
+          routePath: airport.routePath,
+          heading: `${airport.name} (${airport.iata})`,
+          prefillValue: `${airport.name} (${airport.iata})`,
+          description: copy.description,
+          guideAriaLabel: copy.guideAriaLabel,
+          isMainFocus: Boolean(copy.isMainFocus),
+        },
+      ];
+    });
+  }, []);
+
   const filtered =
     selectedRegion === 'All Regions'
-      ? AIRPORTS
-      : AIRPORTS.filter((a) => a.region === selectedRegion);
+      ? orderedAirports
+      : orderedAirports.filter((airport) => airport.region === selectedRegion);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildBreadcrumbSchema([
-        { name: 'Home', path: '/' },
-        { name: 'Airport Transfers', path: '/airport-transfers' },
-      ]),
-    ],
-  };
+  const jsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${CANONICAL_URL}#webpage`,
+          url: CANONICAL_URL,
+          name: PAGE_TITLE,
+          description: PAGE_DESCRIPTION,
+          inLanguage: 'en-GB',
+          breadcrumb: { '@id': `${CANONICAL_URL}#breadcrumb` },
+          mainEntity: { '@id': `${CANONICAL_URL}#airport-list` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${CANONICAL_URL}#breadcrumb`,
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: `${SITE_CONFIG.domain}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Airport Transfers',
+              item: CANONICAL_URL,
+            },
+          ],
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${CANONICAL_URL}#airport-list`,
+          numberOfItems: orderedAirports.length,
+          itemListElement: orderedAirports.map((airport, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: airport.heading,
+            url: `${SITE_CONFIG.domain}${airport.routePath}`,
+          })),
+        },
+      ],
+    }),
+    [orderedAirports]
+  );
 
   return (
     <>
       <SeoHead
-        title="UK Airport Transfers Directory – 10 Major Airports | GO CAB UK"
-        description="Pickup, drop-off, and road guides for Heathrow, Gatwick, Luton, Stansted, London City, Manchester, Birmingham, Bristol, Edinburgh, and Glasgow."
+        title={PAGE_TITLE}
+        description={PAGE_DESCRIPTION}
         canonicalPath="/airport-transfers"
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Airport Transfers' }]} />
+      {/* 1 & 2. Breadcrumb + Hero */}
+      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Airport Transfers' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
-          UK Airport Transfers
-        </h1>
-        <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[#506072]">
-          Select your airport below for terminal pickup arrangements, drop-off details, road
-          corridors, and a pre-filled quotation enquiry form. Availability across our own fleet is
-          confirmed individually on every enquiry.
-        </p>
-        <p className="mt-2 text-sm text-[#506072]">
-          New to pre-booked transfers? Read{' '}
-          <Link
-            to="/services/airport-transfers"
-            className="font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-          >
-            how our airport transfer booking process works
-          </Link>
-          .
-        </p>
-
-        {/* Region Filter Tabs */}
-        <div
-          className="mt-7 flex flex-wrap gap-1 rounded-md bg-[#F3F6F8] p-1 w-fit"
-          role="group"
-          aria-label="Filter airports by UK region"
-        >
-          {REGIONS.map((region) => (
-            <button
-              key={region}
-              type="button"
-              onClick={() => setSelectedRegion(region)}
-              className={`rounded px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
-                selectedRegion === region
-                  ? 'bg-white text-[#10243A] font-semibold shadow-sm'
-                  : 'text-[#506072] hover:text-[#10243A]'
-              }`}
-              aria-pressed={selectedRegion === region}
-            >
-              {region}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((airport) => (
-            <article
-              key={airport.slug}
-              className="flex flex-col rounded-lg border border-[#DCE3EA] bg-white p-5"
-            >
-              <p className="text-xs font-medium text-[#506072] tabular-nums">
-                {airport.iata} · {airport.region}
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+                UK Airport Transfers
+              </h1>
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
+                GO CAB UK arranges UK airport transfers with its own fleet and drivers, so you deal
+                directly with the operator rather than a broker. Heathrow is our main focus, but you
+                can also find guides for nine other major airports below.
               </p>
-              <h2 className="mt-1.5 text-xl font-semibold text-[#10243A]">
-                <Link
-                  to={airport.routePath}
-                  className="hover:text-[#0F7E69]"
-                >
-                  {airport.name}
-                </Link>
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
-                {airport.cardExcerpt}
+              <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">
+                First, choose your airport. Then read its guide or request a quote, and we will
+                confirm availability for your journey individually.
               </p>
-              <div className="mt-auto pt-5 flex items-center justify-between gap-3">
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
-                  to={airport.routePath}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F7E69] hover:text-[#10243A]"
+                  to="/book"
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
-                  View guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Request a Transfer Quote
                 </Link>
-                <Link
-                  to={`/book?pickup=${encodeURIComponent(`${airport.name} (${airport.iata})`)}`}
-                  className="text-sm font-medium text-[#10243A] hover:text-[#0F7E69] underline underline-offset-4"
+                <a
+                  href="#airport-directory"
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-5 py-2.5 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
-                  Request quote
-                </Link>
+                  Browse Airports
+                </a>
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
 
-        <section className="mt-14 border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold text-[#10243A]">Featured Airport Routes</h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ROUTES.map((route) => (
-              <Link
-                key={route.slug}
-                to={`/routes/${route.slug}`}
-                className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-4 hover:border-[#16A58A] transition-colors"
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 480px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 480px"
+                  />
+                  <img
+                    src={SITE_CONFIG.heroImage}
+                    alt="Private hire saloon for UK airport transfers outside a terminal arrivals area"
+                    width={1200}
+                    height={670}
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[1200/670] w-full object-cover object-[center_58%]"
+                  />
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Directory */}
+      <section className="border-b border-[#DCE3EA] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h2
+            id="airport-directory"
+            className="scroll-mt-20 text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl"
+          >
+            Browse UK Airport Transfers by Region
+          </h2>
+          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+            Use the filters to narrow the list by region. In addition, each guide covers pickup,
+            drop-off and road access, so you can check the practical details before you book.
+          </p>
+
+          <div
+            className="mt-6 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter airports by UK region"
+          >
+            {REGIONS.map((region) => {
+              const active = selectedRegion === region;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => setSelectedRegion(region)}
+                  aria-pressed={active}
+                  className={`inline-flex min-h-[44px] items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors motion-reduce:transition-none ${FOCUS_RING} ${
+                    active
+                      ? 'border-[#10243A] bg-[#10243A] text-white'
+                      : 'border-[#DCE3EA] bg-[#F3F6F8] text-[#10243A] hover:border-[#0F7E69] hover:bg-white'
+                  }`}
+                >
+                  {region}
+                </button>
+              );
+            })}
+          </div>
+
+          <p
+            role="status"
+            aria-live="polite"
+            className="mt-4 text-sm font-medium text-[#506072]"
+          >
+            Showing {filtered.length} {filtered.length === 1 ? 'airport' : 'airports'}
+          </p>
+
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((airport) => {
+              const pickupHref = `/book?pickup=${encodeURIComponent(airport.prefillValue)}`;
+              const dropoffHref = `/book?destination=${encodeURIComponent(airport.prefillValue)}`;
+
+              return (
+                <article
+                  key={airport.slug}
+                  className={`flex h-full flex-col rounded-lg border bg-white p-5 ${
+                    airport.isMainFocus
+                      ? 'border-[#0F7E69] ring-1 ring-[#0F7E69]/20 sm:col-span-2'
+                      : 'border-[#DCE3EA]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded bg-[#F3F6F8] px-2 py-0.5 text-xs font-semibold text-[#10243A] tabular-nums">
+                      {airport.iata}
+                    </span>
+                    <span className="text-xs font-medium text-[#506072]">{airport.region}</span>
+                    {airport.isMainFocus && (
+                      <span className="inline-flex items-center rounded bg-[#0F7E69] px-2 py-0.5 text-xs font-semibold text-white">
+                        Main focus
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 text-xl font-semibold text-[#10243A]">{airport.heading}</h3>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                    {airport.description}
+                  </p>
+
+                  <div className="mt-auto pt-5 space-y-2.5">
+                    <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                      <Link
+                        to={pickupHref}
+                        aria-label={`Request quote from ${airport.name}`}
+                        className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                      >
+                        Request quote
+                      </Link>
+                      <Link
+                        to={airport.routePath}
+                        aria-label={airport.guideAriaLabel}
+                        className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md border border-[#10243A] bg-white px-4 py-2 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                      >
+                        View guide
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    <Link
+                      to={dropoffHref}
+                      aria-label={`Request drop-off quote to ${airport.name}`}
+                      className={`inline-flex min-h-[44px] items-center text-xs font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
+                    >
+                      Travelling to the airport? Get a drop-off quote
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Featured routes */}
+      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Popular Routes for Airport Transfers
+          </h2>
+          <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-[#506072]">
+            These route guides are a useful starting point. Distances are approximate because the
+            actual mileage depends on your exact address.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_ROUTES.map((route) => (
+              <div
+                key={route.to}
+                className="flex flex-col justify-between rounded-lg border border-[#DCE3EA] bg-white p-4"
               >
-                <p className="text-base font-semibold text-[#10243A]">
-                  {route.from} to {route.to}
+                <Link
+                  to={route.to}
+                  className={`inline-flex min-h-[44px] items-center justify-between gap-3 text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                >
+                  <span>{route.label}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#0F7E69]" aria-hidden="true" />
+                </Link>
+                <p className="mt-2 text-xs leading-relaxed text-[#506072]">
+                  {route.distance} · {route.corridor}
                 </p>
-                <p className="mt-1 text-xs text-[#506072]">
-                  {route.approximateDistance} · {route.roadCorridor}
-                </p>
-              </Link>
+              </div>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* 5. How quoting works */}
+      <section className="border-b border-[#DCE3EA] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            How UK Airport Transfers Work With Us
+          </h2>
+
+          <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <li className="border-t border-[#CBD5E1] pt-4">
+              <span className="text-sm font-semibold text-[#0F7E69] tabular-nums">1.</span>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                <strong className="font-semibold text-[#10243A]">Share your journey.</strong>{' '}
+                First, tell us your pickup point, destination, date, time, passengers and luggage.
+              </p>
+            </li>
+            <li className="border-t border-[#CBD5E1] pt-4">
+              <span className="text-sm font-semibold text-[#0F7E69] tabular-nums">2.</span>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                <strong className="font-semibold text-[#10243A]">We check availability.</strong>{' '}
+                Next, our team reviews your enquiry against our own fleet.
+              </p>
+            </li>
+            <li className="border-t border-[#CBD5E1] pt-4">
+              <span className="text-sm font-semibold text-[#0F7E69] tabular-nums">3.</span>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                <strong className="font-semibold text-[#10243A]">Receive a written quote.</strong>{' '}
+                Although there is no instant automated price, sending a request takes no payment.
+              </p>
+            </li>
+            <li className="border-t border-[#CBD5E1] pt-4">
+              <span className="text-sm font-semibold text-[#0F7E69] tabular-nums">4.</span>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                <strong className="font-semibold text-[#10243A]">Confirm when ready.</strong>{' '}
+                Finally, book only if the quote suits you.
+              </p>
+            </li>
+          </ol>
+
+          <p className="mt-6 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+            For more detail, read{' '}
+            <Link to="/services/airport-transfers" className={INLINE_LINK}>
+              how pre-booked airport transfers work
+            </Link>
+            . If your journey goes well beyond the airport area, see our{' '}
+            <Link to="/services/long-distance-transfers" className={INLINE_LINK}>
+              long-distance transfers
+            </Link>{' '}
+            page.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. Vehicles */}
+      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Choosing a Vehicle for Airport Transfers
+          </h2>
+          <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+            For example, we offer saloon, estate and 6, 7 or 8 seater MPV categories. However, the
+            right choice depends on both passengers and luggage, so please list every large case
+            when you enquire. You can compare the options on{' '}
+            <Link to="/our-fleet" className={INLINE_LINK}>
+              our fleet
+            </Link>{' '}
+            page. Families may also find our{' '}
+            <Link to="/services/family-airport-transfers" className={INLINE_LINK}>
+              family airport transfers
+            </Link>{' '}
+            guide helpful, while business travellers can visit{' '}
+            <Link to="/corporate-travel" className={INLINE_LINK}>
+              corporate travel
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* 7. FAQs */}
+      <section className="border-b border-[#DCE3EA] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            UK Airport Transfers FAQs
+          </h2>
+
+          <div className="mt-6 max-w-4xl divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white">
+            <details className="group p-5">
+              <summary
+                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+              >
+                <span>Which airports can I request a quote for?</span>
+                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                Currently, this directory covers Heathrow, Gatwick, Luton, Stansted, London City,
+                Manchester, Birmingham, Bristol, Edinburgh and Glasgow.
+              </p>
+            </details>
+
+            <details className="group p-5">
+              <summary
+                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+              >
+                <span>Are you a broker?</span>
+                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                No. Instead, GO CAB UK is a direct operator with its own fleet and drivers.
+              </p>
+            </details>
+
+            <details className="group p-5">
+              <summary
+                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+              >
+                <span>Will I see a price straight away?</span>
+                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                Not instantly, because we first review each request and then send you a written
+                quote.
+              </p>
+            </details>
+
+            <details className="group p-5">
+              <summary
+                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+              >
+                <span>Do I pay when I send an enquiry?</span>
+                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                No. In fact, you do not pay anything by sending a request.
+              </p>
+            </details>
+
+            <details className="group p-5">
+              <summary
+                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+              >
+                <span>Can I travel to a town or city rather than between airports?</span>
+                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                Yes, so simply enter your destination on the request form. Moreover, our{' '}
+                <Link to="/destinations" className={INLINE_LINK}>
+                  destination guides
+                </Link>{' '}
+                also cover a number of UK towns and cities.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Closing Call to Action */}
+      <section className="bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              Ready to Plan Your Journey?
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[#506072]">
+              First, tell us where and when you need to travel. We will then check availability and
+              reply with a written quote for your UK airport transfers.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                to="/book"
+                className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+              >
+                Request a Transfer Quote
+              </Link>
+              <Link
+                to="/heathrow-airport-transfers/"
+                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md border border-[#10243A] bg-white px-5 py-2.5 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+              >
+                Heathrow Airport transfer guide
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
