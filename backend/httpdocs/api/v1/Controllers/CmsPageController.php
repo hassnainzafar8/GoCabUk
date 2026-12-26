@@ -1988,6 +1988,10 @@ final class CmsPageController
                 'stale_title' => 'Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK',
                 'stale_desc' => 'Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.',
             ],
+            '/bristol-airport-transfers/' => [
+                'stale_title' => 'Bristol Airport Transfers (BRS) – Quotes | GO CAB UK',
+                'stale_desc' => 'Request direct Bristol Airport (BRS) transfer quotes for Bristol, Bath, Cardiff, Newport, and Somerset. GO CAB UK operates its own fleet and drivers.',
+            ],
         ];
         $rowPath = (string) $row['path'];
         if (isset($prerenderBackfillMap[$rowPath]) && (string) $row['render_mode'] === 'prerender_static') {

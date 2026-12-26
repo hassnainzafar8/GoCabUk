@@ -12,6 +12,7 @@ import AirportDetailPage from './pages/AirportDetailPage';
 import AirportHubPage from './pages/AirportHubPage';
 import BirminghamAirportPage from './pages/BirminghamAirportPage';
 import BookPage from './pages/BookPage';
+import BristolAirportPage from './pages/BristolAirportPage';
 import ContactPage from './pages/ContactPage';
 import CorporateTravelPage from './pages/CorporateTravelPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
@@ -77,6 +78,8 @@ function resolvePageElement(rawUrl: string) {
       <HeathrowAirportPage airport={directAirport} />
     ) : directAirport.slug === 'birmingham-airport' ? (
       <BirminghamAirportPage airport={directAirport} />
+    ) : directAirport.slug === 'bristol-airport' ? (
+      <BristolAirportPage airport={directAirport} />
     ) : (
       <AirportDetailPage airport={directAirport} />
     );

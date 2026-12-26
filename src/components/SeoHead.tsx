@@ -121,7 +121,8 @@ export function SeoHead({
     setMetaTag('name', 'twitter:image', effOgImage);
     if (
       canonicalPath === '/airport-transfers' ||
-      canonicalPath === '/birmingham-airport-transfers/'
+      canonicalPath === '/birmingham-airport-transfers/' ||
+      canonicalPath === '/bristol-airport-transfers/'
     ) {
       setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
     }

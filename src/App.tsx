@@ -14,6 +14,7 @@ import type { AirportPageData } from './types/booking';
 const loadAirportHubPage = () => import('./pages/AirportHubPage');
 const loadAirportDetailPage = () => import('./pages/AirportDetailPage');
 const loadBirminghamAirportPage = () => import('./pages/BirminghamAirportPage');
+const loadBristolAirportPage = () => import('./pages/BristolAirportPage');
 const loadHeathrowAirportPage = () => import('./pages/HeathrowAirportPage');
 const loadDestinationsHubPage = () => import('./pages/DestinationsHubPage');
 const loadDestinationDetailPage = () => import('./pages/DestinationDetailPage');
@@ -31,6 +32,7 @@ const loadNotFoundPage = () => import('./pages/NotFoundPage');
 const AirportHubPage = lazy(loadAirportHubPage);
 const AirportDetailPage = lazy(loadAirportDetailPage);
 const BirminghamAirportPage = lazy(loadBirminghamAirportPage);
+const BristolAirportPage = lazy(loadBristolAirportPage);
 const HeathrowAirportPage = lazy(loadHeathrowAirportPage);
 const DestinationsHubPage = lazy(loadDestinationsHubPage);
 const DestinationDetailPage = lazy(loadDestinationDetailPage);
@@ -101,7 +103,9 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
         ? await loadHeathrowAirportPage()
         : directAirport.slug === 'birmingham-airport'
           ? await loadBirminghamAirportPage()
-          : await loadAirportDetailPage();
+          : directAirport.slug === 'bristol-airport'
+            ? await loadBristolAirportPage()
+            : await loadAirportDetailPage();
     return { pathname, Component: mod.default };
   }
 
@@ -114,7 +118,9 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
           ? await loadHeathrowAirportPage()
           : airport.slug === 'birmingham-airport'
             ? await loadBirminghamAirportPage()
-            : await loadAirportDetailPage();
+            : airport.slug === 'bristol-airport'
+              ? await loadBristolAirportPage()
+              : await loadAirportDetailPage();
       return { pathname, Component: mod.default };
     }
   }
@@ -170,6 +176,8 @@ function LegacyAirportRedirect({
     <HeathrowAirportPage airport={airport} />
   ) : airport.slug === 'birmingham-airport' ? (
     <BirminghamAirportPage airport={airport} />
+  ) : airport.slug === 'bristol-airport' ? (
+    <BristolAirportPage airport={airport} />
   ) : (
     <AirportDetailPage airport={airport} />
   );
@@ -228,6 +236,8 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
         <HeathrowAirportPage airport={directAirport} />
       ) : directAirport.slug === 'birmingham-airport' ? (
         <BirminghamAirportPage airport={directAirport} />
+      ) : directAirport.slug === 'bristol-airport' ? (
+        <BristolAirportPage airport={directAirport} />
       ) : (
         <AirportDetailPage airport={directAirport} />
       );
