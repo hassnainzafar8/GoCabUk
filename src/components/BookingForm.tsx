@@ -18,8 +18,10 @@ export interface BookingFormProps {
   compact?: boolean;
   heroMode?: boolean;
   heading?: string;
+  intro?: string;
   ctaLabel?: string;
   id?: string;
+  groupedLayout?: boolean;
 }
 
 type FormErrors = Partial<Record<string, string>>;
@@ -35,8 +37,10 @@ export function BookingForm({
   compact = false,
   heroMode = false,
   heading = 'Request a Journey Quote',
+  intro,
   ctaLabel = 'Get My Quote',
   id = 'booking-form',
+  groupedLayout = false,
 }: BookingFormProps) {
   const { pathname } = useRouter();
   const submitLockRef = useRef(false);
@@ -393,21 +397,25 @@ export function BookingForm({
     );
   }
 
+  const inputTextSize = groupedLayout ? 'text-base sm:text-sm' : 'text-sm';
   const getFieldClass = (hasError: boolean) =>
-    `box-border mt-1 block h-11 w-full max-w-full min-w-0 rounded-md border bg-white px-3 text-sm text-[#202B38] placeholder:text-[#78889A] focus:outline-none focus:ring-2 ${
+    `box-border mt-1 block h-11 w-full max-w-full min-w-0 rounded-md border bg-white px-3 ${inputTextSize} text-[#202B38] placeholder:text-[#78889A] focus:outline-none focus:ring-2 ${
       hasError
         ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
         : 'border-[#DCE3EA] focus:border-[#0F7E69] focus:ring-[#16A58A]/25'
     }`;
 
   const textareaClass = (hasError: boolean) =>
-    `box-border mt-1 block min-h-[5rem] w-full max-w-full min-w-0 rounded-md border bg-white px-3 py-2.5 text-sm text-[#202B38] placeholder:text-[#78889A] focus:outline-none focus:ring-2 ${
+    `box-border mt-1 block min-h-[5rem] w-full max-w-full min-w-0 rounded-md border bg-white px-3 py-2.5 ${inputTextSize} text-[#202B38] placeholder:text-[#78889A] focus:outline-none focus:ring-2 ${
       hasError
         ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
         : 'border-[#DCE3EA] focus:border-[#0F7E69] focus:ring-[#16A58A]/25'
     }`;
 
-  const labelBase = 'block text-xs font-semibold text-[#10243A] leading-tight';
+  const labelBase = groupedLayout
+    ? 'block text-xs font-semibold text-[#10243A] leading-tight'
+    : 'block text-xs font-semibold text-[#10243A] leading-tight';
+  const legendBase = 'text-xs font-semibold uppercase tracking-wide text-[#0F7E69] mb-2.5';
   const errorText = 'mt-1 text-xs font-medium text-[#B42318] leading-snug';
   const hasJourneySummary =
     pickupLocation.trim().length > 0 && destination.trim().length > 0;
@@ -425,8 +433,12 @@ export function BookingForm({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-3.5 border-b border-[#DCE3EA]">
         <div className="min-w-0">
           <h2 className="text-base sm:text-lg font-semibold text-[#10243A]">{heading}</h2>
-          {!heroMode && (
-            <p className="mt-0.5 text-xs text-[#506072]">No payment taken · Manual quotation</p>
+          {intro ? (
+            <p className="mt-1 text-sm leading-relaxed text-[#506072]">{intro}</p>
+          ) : (
+            !heroMode && (
+              <p className="mt-0.5 text-xs text-[#506072]">No payment taken · Manual quotation</p>
+            )
           )}
         </div>
 
@@ -438,7 +450,7 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setJourneyType('one-way')}
-            className={`h-9 sm:h-9 rounded px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
+            className={`${groupedLayout ? 'min-h-[44px]' : 'h-9 sm:h-9'} rounded px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
               journeyType === 'one-way'
                 ? 'bg-white text-[#10243A] shadow-sm'
                 : 'text-[#506072] hover:text-[#10243A]'
@@ -450,7 +462,7 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setJourneyType('return')}
-            className={`h-9 sm:h-9 rounded px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
+            className={`${groupedLayout ? 'min-h-[44px]' : 'h-9 sm:h-9'} rounded px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
               journeyType === 'return'
                 ? 'bg-white text-[#10243A] shadow-sm'
                 : 'text-[#506072] hover:text-[#10243A]'
@@ -477,7 +489,8 @@ export function BookingForm({
       </div>
 
       {/* Pickup & Destination with Swap Button */}
-      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-start sm:gap-3">
+      {groupedLayout && <p className={`mt-4 ${legendBase}`}>Journey</p>}
+      <div className={`${groupedLayout ? '' : 'mt-4 '}grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-start sm:gap-3`}>
         <div className="min-w-0">
           <label htmlFor={`${id}-pickup`} className={labelBase}>
             Pickup location *
@@ -547,7 +560,7 @@ export function BookingForm({
 
       {/* Pickup Date & Time (+ Return Date & Time when Return selected) */}
       <div
-        className={`mt-3.5 grid grid-cols-2 gap-3 ${
+        className={`mt-3.5 grid ${groupedLayout ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'} gap-3 ${
           journeyType === 'return' ? 'lg:grid-cols-4' : 'sm:grid-cols-2'
         }`}
       >
@@ -659,7 +672,16 @@ export function BookingForm({
       </div>
 
       {/* Passengers, Luggage & Vehicle Category */}
-      <div className="mt-3.5 grid grid-cols-3 gap-2.5 sm:grid-cols-12 sm:gap-3">
+      {groupedLayout && (
+        <p className={`mt-4 pt-3.5 border-t border-[#DCE3EA] ${legendBase}`}>
+          Passengers and luggage
+        </p>
+      )}
+      <div
+        className={`${groupedLayout ? '' : 'mt-3.5 '}grid ${
+          groupedLayout ? 'grid-cols-1 sm:grid-cols-12' : 'grid-cols-3 sm:grid-cols-12'
+        } gap-2.5 sm:gap-3`}
+      >
         <div className="min-w-0 sm:col-span-2">
           <label htmlFor={`${id}-passengers`} className={labelBase}>
             Passengers *
@@ -742,7 +764,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div className="col-span-3 min-w-0 sm:col-span-6">
+        <div className={`${groupedLayout ? 'min-w-0 sm:col-span-6' : 'col-span-3 min-w-0 sm:col-span-6'}`}>
           <label htmlFor={`${id}-vehicle`} className={labelBase}>
             Vehicle category
           </label>
@@ -789,8 +811,11 @@ export function BookingForm({
       )}
 
       {/* Contact Details */}
+      {groupedLayout && (
+        <p className={`mt-4 pt-3.5 border-t border-[#DCE3EA] ${legendBase}`}>Your details</p>
+      )}
       <div
-        className={`mt-3.5 pt-3.5 border-t border-[#DCE3EA] grid grid-cols-1 gap-3 ${
+        className={`${groupedLayout ? '' : 'mt-3.5 pt-3.5 border-t border-[#DCE3EA] '}grid grid-cols-1 gap-3 ${
           compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-3'
         }`}
       >

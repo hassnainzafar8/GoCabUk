@@ -115,7 +115,7 @@ final class CmsRenderer
         }
         if ($ogImgAlt !== '') {
             $injected[] = '<meta property="og:image:alt" content="' . $escape($ogImgAlt) . '" />';
-            if ($requestPath === '/airport-transfers') {
+            if ($requestPath === '/airport-transfers' || $requestPath === '/birmingham-airport-transfers/') {
                 $injected[] = '<meta name="twitter:image:alt" content="' . $escape($ogImgAlt) . '" />';
             }
         }

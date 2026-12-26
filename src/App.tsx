@@ -13,6 +13,7 @@ import type { AirportPageData } from './types/booking';
 // before hydrateRoot starts, while preserving code-splitting for subsequent navigation.
 const loadAirportHubPage = () => import('./pages/AirportHubPage');
 const loadAirportDetailPage = () => import('./pages/AirportDetailPage');
+const loadBirminghamAirportPage = () => import('./pages/BirminghamAirportPage');
 const loadHeathrowAirportPage = () => import('./pages/HeathrowAirportPage');
 const loadDestinationsHubPage = () => import('./pages/DestinationsHubPage');
 const loadDestinationDetailPage = () => import('./pages/DestinationDetailPage');
@@ -29,6 +30,7 @@ const loadNotFoundPage = () => import('./pages/NotFoundPage');
 
 const AirportHubPage = lazy(loadAirportHubPage);
 const AirportDetailPage = lazy(loadAirportDetailPage);
+const BirminghamAirportPage = lazy(loadBirminghamAirportPage);
 const HeathrowAirportPage = lazy(loadHeathrowAirportPage);
 const DestinationsHubPage = lazy(loadDestinationsHubPage);
 const DestinationDetailPage = lazy(loadDestinationDetailPage);
@@ -97,7 +99,9 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
     const mod =
       directAirport.slug === 'heathrow-airport'
         ? await loadHeathrowAirportPage()
-        : await loadAirportDetailPage();
+        : directAirport.slug === 'birmingham-airport'
+          ? await loadBirminghamAirportPage()
+          : await loadAirportDetailPage();
     return { pathname, Component: mod.default };
   }
 
@@ -108,7 +112,9 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
       const mod =
         airport.slug === 'heathrow-airport'
           ? await loadHeathrowAirportPage()
-          : await loadAirportDetailPage();
+          : airport.slug === 'birmingham-airport'
+            ? await loadBirminghamAirportPage()
+            : await loadAirportDetailPage();
       return { pathname, Component: mod.default };
     }
   }
@@ -162,6 +168,8 @@ function LegacyAirportRedirect({
 
   return airport.slug === 'heathrow-airport' ? (
     <HeathrowAirportPage airport={airport} />
+  ) : airport.slug === 'birmingham-airport' ? (
+    <BirminghamAirportPage airport={airport} />
   ) : (
     <AirportDetailPage airport={airport} />
   );
@@ -218,6 +226,8 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
       if (Preloaded) return <Preloaded airport={directAirport} />;
       return directAirport.slug === 'heathrow-airport' ? (
         <HeathrowAirportPage airport={directAirport} />
+      ) : directAirport.slug === 'birmingham-airport' ? (
+        <BirminghamAirportPage airport={directAirport} />
       ) : (
         <AirportDetailPage airport={directAirport} />
       );

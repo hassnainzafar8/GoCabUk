@@ -1175,43 +1175,37 @@
       "parent_path": "/airport-transfers",
       "page_type": "static_override",
       "template": "airport_detail",
-      "source_component": "src/pages/AirportDetailPage.tsx",
+      "source_component": "src/pages/BirminghamAirportPage.tsx",
       "is_homepage": 0,
       "is_locked_system_route": 1,
       "status": "published",
       "render_mode": "prerender_static",
-      "content_coverage": "meta_only",
+      "content_coverage": "full_blocks",
       "content_verified_at": null,
       "title": "Birmingham Airport Transfers",
       "h1": "Birmingham Airport Transfers",
       "seo": {
         "seo_title": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
-        "meta_description": "Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.",
+        "meta_description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
+        "focus_keyphrase": "Birmingham Airport transfers",
         "canonical_url": "https://gocabuk.co.uk/birmingham-airport-transfers/",
         "robots_index": "index",
         "robots_follow": "follow",
         "og_title": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
-        "og_description": "Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.",
+        "og_description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
         "og_image_url": "https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+        "og_image_alt": "Private hire saloon for Birmingham Airport transfers at BHX",
         "breadcrumb_label": "Birmingham Airport",
         "schema_json": {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "Service",
-              "name": "Birmingham Airport Transfers",
-              "description": "Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.",
+              "@type": "WebPage",
+              "@id": "https://gocabuk.co.uk/birmingham-airport-transfers/#webpage",
               "url": "https://gocabuk.co.uk/birmingham-airport-transfers/",
-              "provider": {
-                "@type": "Organization",
-                "name": "GO CAB UK",
-                "url": "https://gocabuk.co.uk/"
-              },
-              "areaServed": {
-                "@type": "Airport",
-                "name": "Birmingham Airport",
-                "iataCode": "BHX"
-              }
+              "name": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
+              "description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
+              "inLanguage": "en-GB"
             },
             {
               "@type": "BreadcrumbList",
@@ -1237,81 +1231,706 @@
               ]
             },
             {
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Where do pre-booked drivers drop off and pick up at Birmingham Airport?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Drop-offs use either the Drop-Off Car Park (walkable or shuttle to the terminal) or Premium Set Down right outside the terminal. Arrival pickups are directed to Car Parks 1, 2, 3, or 5 rather than drop-off zones. Exact meeting instructions are shared after confirmation."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Are Birmingham Airport parking and drop-off charges included or listed separately?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Because airport tariffs can change, we verify current official charges when reviewing your request. Any applicable drop-off or short-stay car park charge is clearly disclosed separately from the vehicle fare inside your written quotation before confirmation."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "How does the Air-Rail Link connect BHX to the train station?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Birmingham Airport runs a free automated Air-Rail Link connecting the main terminal directly to Birmingham International railway station and the NEC. Check live rail services for Birmingham New Street, Coventry, and wider UK connections."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can I book a transfer to the NEC Birmingham or surrounding hotels?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Enter the NEC hall, Resorts World, or hotel postcode in the booking form. Allow extra time during major exhibitions and concert evenings when M42 Junction 6 traffic can build."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Do you cover Wolverhampton, Coventry, Solihull, and Leicester?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Enquiries across the West and East Midlands are welcome. Submit your exact postcode so our team can manually check availability across our own fleet before quoting."
-                  }
-                }
+              "@type": "Service",
+              "name": "Birmingham Airport transfers",
+              "serviceType": "Pre-booked private hire airport transfer",
+              "provider": {
+                "@type": "Organization",
+                "name": "GO CAB UK",
+                "url": "https://gocabuk.co.uk/"
+              },
+              "areaServed": [
+                "Birmingham",
+                "Solihull",
+                "Coventry"
               ]
             }
           ]
         },
         "internal_links": [
-          "/",
-          "/airport-transfers",
-          "/privacy-policy",
+          "/book?destination=Birmingham%20Airport%20(BHX)",
+          "/services/airport-transfers",
           "/destinations/birmingham",
           "/destinations/nottingham",
           "/destinations/oxford",
           "/destinations/sheffield",
           "/destinations/bristol",
-          "/our-fleet",
-          "/book?pickup=Birmingham%20Airport%20(BHX)",
-          "/contact-us",
-          "/services/airport-transfers",
           "/services/long-distance-transfers",
           "/services/city-to-city-transfers",
+          "/our-fleet",
+          "/services/family-airport-transfers",
+          "/corporate-travel",
+          "/airport-transfers",
           "/heathrow-airport-transfers/",
+          "/manchester-airport-transfers/",
           "/gatwick-airport-transfers/",
           "/luton-airport-transfers/",
           "/stansted-airport-transfers/",
           "/london-city-airport-transfers/",
-          "/manchester-airport-transfers/",
           "/bristol-airport-transfers/",
           "/edinburgh-airport-transfers/",
           "/glasgow-airport-transfers/"
         ],
         "sitemap_include": 1
       },
+      "blocks": [
+        {
+          "id": "p_5157613549",
+          "type": "paragraph",
+          "text": "GO CAB UK provides Birmingham Airport transfers with its own fleet and drivers, so you book directly with the operator rather than a broker. Tell us your journey, and we will then check availability and send a written quote for travel to or from BHX.",
+          "align": "left"
+        },
+        {
+          "id": "btn_3524f3a82a",
+          "type": "button",
+          "label": "Get My Quote",
+          "href": "#quote-form",
+          "variant": "primary"
+        },
+        {
+          "id": "btn_7209e8f0ef",
+          "type": "button",
+          "label": "Travelling to BHX? Get a drop-off quote",
+          "href": "/book?destination=Birmingham%20Airport%20(BHX)",
+          "variant": "primary"
+        },
+        {
+          "id": "img_543fcb815e",
+          "type": "image",
+          "src": "/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+          "alt": "Private hire saloon for Birmingham Airport transfers at BHX",
+          "caption": ""
+        },
+        {
+          "id": "h_7999ebff48",
+          "type": "heading",
+          "level": 2,
+          "text": "Request a BHX Transfer Quote"
+        },
+        {
+          "id": "p_441e873c60",
+          "type": "paragraph",
+          "text": "First, enter your journey details below. There is no instant price, and sending the form takes no payment.",
+          "align": "left"
+        },
+        {
+          "id": "emb_f90d06e96a",
+          "type": "system_embed",
+          "embed_key": "booking_form",
+          "embed": "booking_form",
+          "heading": "Request a BHX Transfer Quote"
+        },
+        {
+          "id": "h_0a96bcd629",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham Airport Pickup and Drop-Off"
+        },
+        {
+          "id": "p_4375c53d63",
+          "type": "paragraph",
+          "text": "Arrivals and departures use different areas, so please check which applies to you.",
+          "align": "left"
+        },
+        {
+          "id": "h_c4171ed497",
+          "type": "heading",
+          "level": 3,
+          "text": "Arrival Pickups"
+        },
+        {
+          "id": "p_e3102c56c8",
+          "type": "paragraph",
+          "text": "Drivers meet arriving passengers using an airport car park rather than the drop-off areas. After your booking is confirmed, we will send the meeting instructions and contact details. In addition, please add your flight number to the form if you have it.",
+          "align": "left"
+        },
+        {
+          "id": "h_5f4e3090df",
+          "type": "heading",
+          "level": 3,
+          "text": "Departure Drop-Offs"
+        },
+        {
+          "id": "p_f2bb5b2e72",
+          "type": "paragraph",
+          "text": "Passengers can be dropped at Premium Set Down, right outside the terminal. Alternatively, the Drop Off car park is a short walk away, and a free bus also serves it. Because airport tariffs change, please check the official drop-off and pick-up guidance before you travel. Any airport charge is listed separately in your written quote.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Passengers can be dropped at Premium Set Down, right outside the terminal. Alternatively, the Drop Off car park is a short walk away, and a free bus also serves it. Because airport tariffs change, please check the"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "official drop-off and pick-up guidance",
+              "href": "https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/",
+              "new_tab": true
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "before you travel. Any airport charge is listed separately in your written quote."
+            }
+          ]
+        },
+        {
+          "id": "h_d84a569b3f",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham Airport Terminal and Road Access"
+        },
+        {
+          "id": "p_b65d63cac6",
+          "type": "paragraph",
+          "text": "BHX has one terminal in Solihull, close to the NEC. By road, leave the M42 at Junction 6 and then follow the A45. However, traffic can build during NEC events and at commuter peaks, so allow extra time.",
+          "align": "left"
+        },
+        {
+          "id": "h_8894fe9889",
+          "type": "heading",
+          "level": 2,
+          "text": "How to Book Birmingham Airport Transfers"
+        },
+        {
+          "id": "lst_bee8e29fb1",
+          "type": "list",
+          "ordered": true,
+          "style": "ordered",
+          "items": [
+            "1Share your journey.First, add your pickup, destination, date, time, passengers and luggage.",
+            "2We check availability.Next, our team reviews the request against our own fleet.",
+            "3Receive your written quote.We then email your fare, with any airport charge shown separately.",
+            "4Confirm when ready.Finally, book only if the quote suits you."
+          ]
+        },
+        {
+          "id": "p_1367fb6f29",
+          "type": "paragraph",
+          "text": "For more detail, read how pre-booked airport transfers work.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "For more detail, read"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "how pre-booked airport transfers work",
+              "href": "/services/airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_60cce17ea7",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham Airport Transfers to the City, NEC and Solihull"
+        },
+        {
+          "id": "p_41d274fb5d",
+          "type": "paragraph",
+          "text": "Birmingham city centre is about 10 road miles away via the A45. Meanwhile, Solihull, the NEC and Resorts World are close to the airport. For exhibitions, please enter the hall, hotel or venue postcode so that we can check the correct drop-off point. You can also read about Birmingham private hire and Heathrow connections.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Birmingham city centre is about 10 road miles away via the A45. Meanwhile, Solihull, the NEC and Resorts World are close to the airport. For exhibitions, please enter the hall, hotel or venue postcode so that we can check the correct drop-off point. You can also read about"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Birmingham private hire and Heathrow connections",
+              "href": "/destinations/birmingham",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_235f29ceab",
+          "type": "heading",
+          "level": 2,
+          "text": "Popular Destinations from BHX"
+        },
+        {
+          "id": "p_166835eff7",
+          "type": "paragraph",
+          "text": "Distances are approximate because they depend on your exact address.",
+          "align": "left"
+        },
+        {
+          "id": "tbl_2c77a3ffcb",
+          "type": "table",
+          "caption": "",
+          "headers": [
+            "Destination",
+            "Approximate distance",
+            "Main road"
+          ],
+          "rows": [
+            [
+              "Birmingham City Centre",
+              "10 miles",
+              "A45"
+            ],
+            [
+              "Nottingham",
+              "48 miles",
+              "M42 / A42"
+            ],
+            [
+              "Oxford",
+              "65 miles",
+              "M40"
+            ],
+            [
+              "Sheffield",
+              "76 miles",
+              "M42 / M1"
+            ],
+            [
+              "Bristol",
+              "95 miles",
+              "M5"
+            ]
+          ]
+        },
+        {
+          "id": "p_cf90f8826d",
+          "type": "paragraph",
+          "text": "We also receive enquiries for Coventry, Wolverhampton, Walsall, Warwick, Leamington Spa and Leicester. Furthermore, you can read about long-distance transfers and city-to-city transfers.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "We also receive enquiries for Coventry, Wolverhampton, Walsall, Warwick, Leamington Spa and Leicester. Furthermore, you can read about"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "long-distance transfers",
+              "href": "/services/long-distance-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "and"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "city-to-city transfers",
+              "href": "/services/city-to-city-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_d7486a9daa",
+          "type": "heading",
+          "level": 2,
+          "text": "Vehicles for Birmingham Airport Transfers"
+        },
+        {
+          "id": "p_6cc3e24944",
+          "type": "paragraph",
+          "text": "Choose by both passengers and luggage. For instance, business travellers may prefer a saloon, while families with pushchairs often need more boot space. If you are unsure, select “Recommend for my group”.",
+          "align": "left"
+        },
+        {
+          "id": "img_2e72996378",
+          "type": "image",
+          "src": "/src/assets/images/fleet_saloon_1797707585281.jpg",
+          "alt": "Silver saloon private hire car shown on a clean light grey background",
+          "caption": ""
+        },
+        {
+          "id": "h_d2308ea860",
+          "type": "heading",
+          "level": 3,
+          "text": "Saloon"
+        },
+        {
+          "id": "p_76336e49ea",
+          "type": "paragraph",
+          "text": "Up to 4 passengers, 2 suitcases and 2 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_55dc0069e5",
+          "type": "image",
+          "src": "/src/assets/images/fleet_estate_1797707585079.jpg",
+          "alt": "Slate grey estate car with rear boot space suitable for airport luggage",
+          "caption": ""
+        },
+        {
+          "id": "h_e4813049f8",
+          "type": "heading",
+          "level": 3,
+          "text": "Estate"
+        },
+        {
+          "id": "p_f7cae8b624",
+          "type": "paragraph",
+          "text": "Up to 4 passengers, 4 suitcases and 2 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_e92fcb9a42",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv6_1797707585795.jpg",
+          "alt": "Dark navy blue 6-seater MPV people carrier for family transfers",
+          "caption": ""
+        },
+        {
+          "id": "h_8af3428bb6",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 6 Seater"
+        },
+        {
+          "id": "p_82dcb452d6",
+          "type": "paragraph",
+          "text": "Up to 6 passengers, 4 suitcases and 4 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_aaa73db8ea",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv7_1797707585476.jpg",
+          "alt": "Silver 7-seater MPV people carrier for group airport transfers",
+          "caption": ""
+        },
+        {
+          "id": "h_54a697cf69",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 7 Seater"
+        },
+        {
+          "id": "p_5d5cab701a",
+          "type": "paragraph",
+          "text": "Up to 7 passengers, 5 suitcases and 4 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_a7fcd6e67d",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv8_1797707586664.jpg",
+          "alt": "White 8-seater passenger transfer minibus van for group travel",
+          "caption": ""
+        },
+        {
+          "id": "h_becb294442",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 8 Seater"
+        },
+        {
+          "id": "p_96e03ad51a",
+          "type": "paragraph",
+          "text": "Up to 8 passengers, 8 suitcases and 8 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "p_0b1db31b87",
+          "type": "paragraph",
+          "text": "You can also compare our fleet, or see family airport transfers and corporate travel.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "You can also compare"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "our fleet",
+              "href": "/our-fleet",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ", or see"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "family airport transfers",
+              "href": "/services/family-airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "and"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "corporate travel",
+              "href": "/corporate-travel",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_55c9564315",
+          "type": "heading",
+          "level": 2,
+          "text": "Rail and Coach Alternatives"
+        },
+        {
+          "id": "p_b6aa39c444",
+          "type": "paragraph",
+          "text": "The free Air-Rail Link connects the terminal with Birmingham International station and the NEC. Also, National Express runs coaches from the airport. Private hire, however, may suit you better if you have heavy luggage, a group or an address away from the railway.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "The free Air-Rail Link connects the terminal with Birmingham International station and the NEC. Also, National Express runs"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "coaches from the airport",
+              "href": "https://www.nationalexpress.com/en/airports/birmingham",
+              "new_tab": true
+            },
+            {
+              "type": "text",
+              "text": ". Private hire, however, may suit you better if you have heavy luggage, a group or an address away from the railway."
+            }
+          ]
+        },
+        {
+          "id": "h_2ff4f82f1a",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham Airport Transfers FAQs"
+        },
+        {
+          "id": "h_574bbdb1ef",
+          "type": "heading",
+          "level": 2,
+          "text": "Official Birmingham Airport Information"
+        },
+        {
+          "id": "p_17961fb629",
+          "type": "paragraph",
+          "text": "For current flight, parking and access details, visit Birmingham Airport. Also see the Drop Off car park page.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "For current flight, parking and access details, visit"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Birmingham Airport",
+              "href": "https://www.birminghamairport.co.uk",
+              "new_tab": true
+            },
+            {
+              "type": "text",
+              "text": ". Also see the"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Drop Off car park page",
+              "href": "https://www.birminghamairport.co.uk/parking/drop-off-car-park/",
+              "new_tab": true
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_127e29f900",
+          "type": "heading",
+          "level": 2,
+          "text": "Other UK Airport Guides"
+        },
+        {
+          "id": "p_2ad157f10a",
+          "type": "paragraph",
+          "text": "Browse the full UK airport transfers directory, or visit our main focus, Heathrow Airport transfers. We also have a Manchester Airport guide.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Browse the full"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "UK airport transfers directory",
+              "href": "/airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ", or visit our main focus,"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Heathrow Airport transfers",
+              "href": "/heathrow-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ". We also have a"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Manchester Airport guide",
+              "href": "/manchester-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "lst_421c873cf1",
+          "type": "list",
+          "ordered": false,
+          "style": "unordered",
+          "items": [
+            "Gatwick Airport Transfers (LGW)",
+            "Luton Airport Transfers (LTN)",
+            "Stansted Airport Transfers (STN)",
+            "London City Airport Transfers (LCY)",
+            "Bristol Airport Transfers (BRS)",
+            "Edinburgh Airport Transfers (EDI)",
+            "Glasgow Airport Transfers (GLA)"
+          ]
+        },
+        {
+          "id": "btn_9c65bfa0ba",
+          "type": "button",
+          "label": "Get My Quote",
+          "href": "#quote-form",
+          "variant": "primary"
+        },
+        {
+          "id": "faq_650da03df7",
+          "type": "faq",
+          "heading": "Frequently Asked Questions",
+          "emit_schema": false,
+          "items": [
+            {
+              "question": "Where will my driver meet me?",
+              "answer": "Arrival pickups use an airport car park. Once your booking is confirmed, we will send the exact instructions."
+            },
+            {
+              "question": "Are airport charges included?",
+              "answer": "They are shown separately in your written quote, so you can see them before you confirm."
+            },
+            {
+              "question": "Is this the same as a Birmingham Airport taxi from the rank?",
+              "answer": "No. Instead, our service is pre-booked private hire, which you arrange before you travel."
+            },
+            {
+              "question": "Can I travel to the NEC or a nearby hotel?",
+              "answer": "Yes, so simply enter the venue or hotel postcode in the form."
+            },
+            {
+              "question": "Do you cover Coventry, Wolverhampton and Leicester?",
+              "answer": "Yes, we welcome enquiries. However, availability is confirmed for each postcode and journey."
+            },
+            {
+              "question": "Do I pay when I send the form?",
+              "answer": "No. In fact, sending an enquiry takes no payment."
+            }
+          ]
+        }
+      ],
       "media_references": {
         "images": [
+          {
+            "src": "/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+            "alt": "Private hire saloon for Birmingham Airport transfers at BHX"
+          },
           {
             "src": "/src/assets/images/fleet_saloon_1797707585281.jpg",
             "alt": "Silver saloon private hire car shown on a clean light grey background"
@@ -1334,6 +1953,8 @@
           }
         ],
         "picture_srcsets": [
+          "/src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w",
+          "/src/assets/images/hero_uk_transfer_720.webp 720w, /src/assets/images/hero_uk_transfer_1200.webp 1200w",
           "/src/assets/images/fleet_saloon_1797707585281.webp",
           "/src/assets/images/fleet_estate_1797707585079.webp",
           "/src/assets/images/fleet_mpv6_1797707585795.webp",
@@ -1342,26 +1963,26 @@
         ]
       },
       "stats": {
-        "byte_size": 55694,
-        "word_count": 1644,
+        "byte_size": 57555,
+        "word_count": 846,
         "h1_count": 1,
-        "h2_count": 13,
-        "h3_count": 11,
-        "img_count": 5,
-        "srcset_count": 5,
+        "h2_count": 11,
+        "h3_count": 7,
+        "img_count": 6,
+        "srcset_count": 7,
         "form_count": 1,
-        "table_count": 0,
-        "button_count": 18,
-        "internal_link_count": 23,
-        "faq_schema_present": true,
+        "table_count": 1,
+        "button_count": 9,
+        "internal_link_count": 22,
+        "faq_schema_present": false,
         "schema_types": [
-          "Service",
+          "WebPage",
           "BreadcrumbList",
-          "FAQPage"
+          "Service"
         ]
       },
       "source_file": "dist/birmingham-airport-transfers/index.html",
-      "source_checksum": "c365b463e2a807f0718bae14d5d616717fcdea1963554e9bfab09c5772c94a66"
+      "source_checksum": "b9f249fcc946d28371c942e7ed592df2d523c0a2f109c85ab4d6b4b11c9325df"
     },
     {
       "path": "/book",

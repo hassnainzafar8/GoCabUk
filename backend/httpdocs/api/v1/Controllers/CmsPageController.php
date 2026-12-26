@@ -1977,20 +1977,31 @@ final class CmsPageController
         $effOgImgAlt = $seo ? (string) ($seo['og_image_alt'] ?? '') : '';
         $effContentCoverage = (string) $row['content_coverage'];
 
-        // Keep Admin SEO Checker in sync for /airport-transfers while it serves prerender_static HTML
-        // and its DB row still holds empty or exact pre-rewrite baseline values (read-only; no DB write).
-        if ((string) $row['path'] === '/airport-transfers' && (string) $row['render_mode'] === 'prerender_static') {
-            $manifestEntry = StaticPageManifest::findByPath('/airport-transfers');
+        // Keep Admin SEO Checker in sync for rewritten prerender_static pages while their DB rows
+        // still hold empty or exact pre-rewrite baseline values (read-only; no DB write).
+        $prerenderBackfillMap = [
+            '/airport-transfers' => [
+                'stale_title' => 'UK Airport Transfers Directory – 10 Major Airports | GO CAB UK',
+                'stale_desc' => 'Pickup, drop-off, and road guides for Heathrow, Gatwick, Luton, Stansted, London City, Manchester, Birmingham, Bristol, Edinburgh, and Glasgow.',
+            ],
+            '/birmingham-airport-transfers/' => [
+                'stale_title' => 'Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK',
+                'stale_desc' => 'Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.',
+            ],
+        ];
+        $rowPath = (string) $row['path'];
+        if (isset($prerenderBackfillMap[$rowPath]) && (string) $row['render_mode'] === 'prerender_static') {
+            $manifestEntry = StaticPageManifest::findByPath($rowPath);
             if ($manifestEntry !== null) {
                 $mSeo = is_array($manifestEntry['seo'] ?? null) ? $manifestEntry['seo'] : [];
-                $staleTitle = 'UK Airport Transfers Directory – 10 Major Airports | GO CAB UK';
-                $staleDesc = 'Pickup, drop-off, and road guides for Heathrow, Gatwick, Luton, Stansted, London City, Manchester, Birmingham, Bristol, Edinburgh, and Glasgow.';
+                $staleTitle = $prerenderBackfillMap[$rowPath]['stale_title'];
+                $staleDesc = $prerenderBackfillMap[$rowPath]['stale_desc'];
 
                 if ($blocksArr === [] && ($draftBlocksArr === null || $draftBlocksArr === [])) {
                     $mBlocks = is_array($manifestEntry['blocks'] ?? null) ? $manifestEntry['blocks'] : [];
                     if ($mBlocks === []) {
                         $httpdocsDir = (string) $this->config->get('app.httpdocs_dir', dirname(__DIR__, 3));
-                        $extracted = StaticContentExtractor::extractFromRoute($httpdocsDir, '/airport-transfers');
+                        $extracted = StaticContentExtractor::extractFromRoute($httpdocsDir, $rowPath);
                         $mBlocks = $extracted['blocks'];
                     }
                     if ($mBlocks !== []) {
