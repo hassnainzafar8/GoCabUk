@@ -9,7 +9,7 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { Link } from '../router/RouterContext';
 import type { AirportPageData, VehicleCategoryId } from '../types/booking';
 
-const PAGE_TITLE = 'Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK';
+const PAGE_TITLE = 'Birmingham Airport Transfers (BHX)';
 const PAGE_DESCRIPTION =
   'Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.';
 const CANONICAL_PATH = '/birmingham-airport-transfers/';

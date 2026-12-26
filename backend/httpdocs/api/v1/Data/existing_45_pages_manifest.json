@@ -1185,13 +1185,13 @@
       "title": "Birmingham Airport Transfers",
       "h1": "Birmingham Airport Transfers",
       "seo": {
-        "seo_title": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
+        "seo_title": "Birmingham Airport Transfers (BHX)",
         "meta_description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
         "focus_keyphrase": "Birmingham Airport transfers",
         "canonical_url": "https://gocabuk.co.uk/birmingham-airport-transfers/",
         "robots_index": "index",
         "robots_follow": "follow",
-        "og_title": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
+        "og_title": "Birmingham Airport Transfers (BHX)",
         "og_description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
         "og_image_url": "https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg",
         "og_image_alt": "Private hire saloon for Birmingham Airport transfers at BHX",
@@ -1203,7 +1203,7 @@
               "@type": "WebPage",
               "@id": "https://gocabuk.co.uk/birmingham-airport-transfers/#webpage",
               "url": "https://gocabuk.co.uk/birmingham-airport-transfers/",
-              "name": "Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK",
+              "name": "Birmingham Airport Transfers (BHX)",
               "description": "Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.",
               "inLanguage": "en-GB"
             },
@@ -1963,7 +1963,7 @@
         ]
       },
       "stats": {
-        "byte_size": 57555,
+        "byte_size": 57463,
         "word_count": 846,
         "h1_count": 1,
         "h2_count": 11,
@@ -1982,7 +1982,7 @@
         ]
       },
       "source_file": "dist/birmingham-airport-transfers/index.html",
-      "source_checksum": "b9f249fcc946d28371c942e7ed592df2d523c0a2f109c85ab4d6b4b11c9325df"
+      "source_checksum": "3a9e9b22337234864388eff6fc7e1ed5933f52cf5c11a254bd0b2606bc2132b7"
     },
     {
       "path": "/book",
