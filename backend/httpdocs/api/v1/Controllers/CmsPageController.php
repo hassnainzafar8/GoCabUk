@@ -1996,6 +1996,11 @@ final class CmsPageController
                 'stale_title' => 'Corporate Travel & Business Airport Transfers | GO CAB UK',
                 'stale_desc' => 'Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK. Request quotes for staff travel, conferences, and client pickups.',
             ],
+            '/destinations' => [
+                'stale_title' => 'UK Cities & Transfer Destinations | GO CAB UK',
+                'stale_desc' => 'Direct private hire taxi and airport transfer guides for London, Manchester, Birmingham, Liverpool, Leeds, Bristol, Oxford, Cambridge, Edinburgh, and Glasgow.',
+                'stale_og_image_url' => 'https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg',
+            ],
         ];
         $rowPath = (string) $row['path'];
         if (isset($prerenderBackfillMap[$rowPath]) && (string) $row['render_mode'] === 'prerender_static') {
@@ -2004,6 +2009,7 @@ final class CmsPageController
                 $mSeo = is_array($manifestEntry['seo'] ?? null) ? $manifestEntry['seo'] : [];
                 $staleTitle = $prerenderBackfillMap[$rowPath]['stale_title'];
                 $staleDesc = $prerenderBackfillMap[$rowPath]['stale_desc'];
+                $staleOgImg = $prerenderBackfillMap[$rowPath]['stale_og_image_url'] ?? '';
 
                 if ($blocksArr === [] && ($draftBlocksArr === null || $draftBlocksArr === [])) {
                     $mBlocks = is_array($manifestEntry['blocks'] ?? null) ? $manifestEntry['blocks'] : [];
@@ -2031,6 +2037,9 @@ final class CmsPageController
                 }
                 if ((trim($effOgDesc) === '' || trim($effOgDesc) === $staleDesc) && !empty($mSeo['og_description'])) {
                     $effOgDesc = (string) $mSeo['og_description'];
+                }
+                if ($staleOgImg !== '' && (trim($effOgImgUrl) === '' || trim($effOgImgUrl) === $staleOgImg) && !empty($mSeo['og_image_url'])) {
+                    $effOgImgUrl = (string) $mSeo['og_image_url'];
                 }
                 if (trim($effOgImgAlt) === '' && !empty($mSeo['og_image_alt'])) {
                     $effOgImgAlt = (string) $mSeo['og_image_alt'];

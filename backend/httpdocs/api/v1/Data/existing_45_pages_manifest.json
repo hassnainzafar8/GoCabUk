@@ -3948,23 +3948,122 @@
       "is_locked_system_route": 1,
       "status": "published",
       "render_mode": "prerender_static",
-      "content_coverage": "meta_only",
+      "content_coverage": "full_blocks",
       "content_verified_at": null,
-      "title": "UK Destinations & Key Routes",
-      "h1": "UK Destinations & Key Routes",
+      "title": "Airport Transfer Destinations Across the UK",
+      "h1": "Airport Transfer Destinations Across the UK",
       "seo": {
-        "seo_title": "UK Cities & Transfer Destinations | GO CAB UK",
-        "meta_description": "Direct private hire taxi and airport transfer guides for London, Manchester, Birmingham, Liverpool, Leeds, Bristol, Oxford, Cambridge, Edinburgh, and Glasgow.",
+        "seo_title": "Airport Transfer Destinations Across the UK | GO CAB UK",
+        "meta_description": "Explore our airport transfer destinations: 13 UK city guides covering local airports, districts and main roads. Request a written private hire quote.",
+        "focus_keyphrase": "airport transfer destinations",
         "canonical_url": "https://gocabuk.co.uk/destinations",
         "robots_index": "index",
         "robots_follow": "follow",
-        "og_title": "UK Cities & Transfer Destinations | GO CAB UK",
-        "og_description": "Direct private hire taxi and airport transfer guides for London, Manchester, Birmingham, Liverpool, Leeds, Bristol, Oxford, Cambridge, Edinburgh, and Glasgow.",
-        "og_image_url": "https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+        "og_title": "Airport Transfer Destinations Across the UK | GO CAB UK",
+        "og_description": "Explore our airport transfer destinations: 13 UK city guides covering local airports, districts and main roads. Request a written private hire quote.",
+        "og_image_url": "https://gocabuk.co.uk/images/uk-airport-transfer-destinations.jpg",
+        "og_image_alt": "Dark blue saloon at a UK airport arrivals area for an airport transfer",
         "breadcrumb_label": "Destinations",
         "schema_json": {
           "@context": "https://schema.org",
           "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": "https://gocabuk.co.uk/destinations#webpage",
+              "name": "Airport Transfer Destinations Across the UK | GO CAB UK",
+              "description": "Explore our airport transfer destinations: 13 UK city guides covering local airports, districts and main roads. Request a written private hire quote.",
+              "url": "https://gocabuk.co.uk/destinations",
+              "inLanguage": "en-GB",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://gocabuk.co.uk/#website",
+                "name": "GO CAB UK",
+                "url": "https://gocabuk.co.uk/"
+              },
+              "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "London",
+                    "url": "https://gocabuk.co.uk/destinations/london"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Oxford",
+                    "url": "https://gocabuk.co.uk/destinations/oxford"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Cambridge",
+                    "url": "https://gocabuk.co.uk/destinations/cambridge"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "name": "Birmingham",
+                    "url": "https://gocabuk.co.uk/destinations/birmingham"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "name": "Nottingham",
+                    "url": "https://gocabuk.co.uk/destinations/nottingham"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 6,
+                    "name": "Manchester",
+                    "url": "https://gocabuk.co.uk/destinations/manchester"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 7,
+                    "name": "Liverpool",
+                    "url": "https://gocabuk.co.uk/destinations/liverpool"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 8,
+                    "name": "Leeds",
+                    "url": "https://gocabuk.co.uk/destinations/leeds"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 9,
+                    "name": "Sheffield",
+                    "url": "https://gocabuk.co.uk/destinations/sheffield"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 10,
+                    "name": "Bristol",
+                    "url": "https://gocabuk.co.uk/destinations/bristol"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 11,
+                    "name": "Cardiff",
+                    "url": "https://gocabuk.co.uk/destinations/cardiff"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 12,
+                    "name": "Edinburgh",
+                    "url": "https://gocabuk.co.uk/destinations/edinburgh"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 13,
+                    "name": "Glasgow",
+                    "url": "https://gocabuk.co.uk/destinations/glasgow"
+                  }
+                ]
+              }
+            },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
@@ -3985,51 +4084,699 @@
           ]
         },
         "internal_links": [
-          "/",
+          "/book",
+          "/airport-transfers",
           "/destinations/london",
-          "/destinations/manchester",
+          "/heathrow-airport-transfers/",
+          "/gatwick-airport-transfers/",
+          "/luton-airport-transfers/",
+          "/stansted-airport-transfers/",
+          "/london-city-airport-transfers/",
+          "/destinations/oxford",
+          "/birmingham-airport-transfers/",
+          "/destinations/cambridge",
           "/destinations/birmingham",
+          "/manchester-airport-transfers/",
+          "/destinations/nottingham",
+          "/destinations/manchester",
           "/destinations/liverpool",
           "/destinations/leeds",
-          "/destinations/bristol",
-          "/destinations/oxford",
-          "/destinations/cambridge",
-          "/destinations/nottingham",
           "/destinations/sheffield",
+          "/destinations/bristol",
+          "/bristol-airport-transfers/",
           "/destinations/cardiff",
           "/destinations/edinburgh",
+          "/edinburgh-airport-transfers/",
+          "/glasgow-airport-transfers/",
           "/destinations/glasgow",
-          "/routes/heathrow-to-central-london",
           "/routes/heathrow-to-gatwick",
           "/routes/gatwick-to-heathrow",
+          "/routes/heathrow-to-central-london",
           "/routes/heathrow-to-manchester",
-          "/routes/gatwick-to-brighton"
+          "/routes/gatwick-to-brighton",
+          "/services/city-to-city-transfers",
+          "/services/long-distance-transfers",
+          "/our-fleet",
+          "/services/family-airport-transfers",
+          "/corporate-travel",
+          "/contact-us"
         ],
         "sitemap_include": 1
       },
+      "blocks": [
+        {
+          "id": "p_545dadc844",
+          "type": "paragraph",
+          "text": "GO CAB UK arranges private hire for 13 cities in England, Wales and Scotland, using its own fleet and drivers. Below, our airport transfer destinations are grouped by region, so you can find your city, see which airports usually serve it and open the local guide for more detail. Heathrow is our main focus, although the right airport depends on your flight.",
+          "align": "left"
+        },
+        {
+          "id": "btn_4741a11e7a",
+          "type": "button",
+          "label": "Request a written quote",
+          "href": "/book",
+          "variant": "primary"
+        },
+        {
+          "id": "img_37ecc0e4a9",
+          "type": "image",
+          "src": "/images/uk-airport-transfer-destinations.jpg",
+          "alt": "Dark blue saloon at a UK airport arrivals area for an airport transfer",
+          "caption": ""
+        },
+        {
+          "id": "h_3f03dad4c5",
+          "type": "heading",
+          "level": 2,
+          "text": "Choosing your airport transfer destination"
+        },
+        {
+          "id": "p_8afdb38d7c",
+          "type": "paragraph",
+          "text": "Start with whichever end of the journey is less familiar. If you know your city but want to compare airports, use the city guide. On the other hand, if your flight is already booked, our directory of airport transfer guides is the quicker route because it is organised by airport. Route guides cover a handful of specific journeys between two places.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Start with whichever end of the journey is less familiar. If you know your city but want to compare airports, use the city guide. On the other hand, if your flight is already booked, our"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "directory of airport transfer guides",
+              "href": "/airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "is the quicker route because it is organised by airport. Route guides cover a handful of specific journeys between two places."
+            }
+          ]
+        },
+        {
+          "id": "p_e811d74d45",
+          "type": "paragraph",
+          "text": "Cities outside this list are not ruled out. Send us both postcodes and we will tell you whether we can quote.",
+          "align": "left"
+        },
+        {
+          "id": "h_686d461938",
+          "type": "heading",
+          "level": 2,
+          "text": "Which airport serves each destination?"
+        },
+        {
+          "id": "p_3b3035d039",
+          "type": "paragraph",
+          "text": "Flight times and fares matter as much as distance, so travellers often look beyond their nearest airport. This table shows the airports our city guides cover.",
+          "align": "left"
+        },
+        {
+          "id": "tbl_26287f2313",
+          "type": "table",
+          "caption": "Airports commonly requested by city",
+          "headers": [
+            "City",
+            "Airports commonly requested"
+          ],
+          "rows": [
+            [
+              "London",
+              "Heathrow, Gatwick, Luton, Stansted, London City"
+            ],
+            [
+              "Oxford",
+              "Heathrow, Gatwick, Luton, Birmingham"
+            ],
+            [
+              "Cambridge",
+              "Stansted, Luton, Heathrow, Gatwick"
+            ],
+            [
+              "Birmingham",
+              "Birmingham, Heathrow, Manchester"
+            ],
+            [
+              "Nottingham",
+              "East Midlands, Birmingham, Heathrow"
+            ],
+            [
+              "Manchester",
+              "Manchester, Heathrow, Birmingham"
+            ],
+            [
+              "Liverpool",
+              "Liverpool John Lennon, Manchester, Heathrow"
+            ],
+            [
+              "Leeds",
+              "Leeds Bradford, Manchester, Heathrow"
+            ],
+            [
+              "Sheffield",
+              "Manchester, East Midlands, Heathrow"
+            ],
+            [
+              "Bristol",
+              "Bristol, Heathrow, Gatwick"
+            ],
+            [
+              "Cardiff",
+              "Bristol, Heathrow, Gatwick"
+            ],
+            [
+              "Edinburgh",
+              "Edinburgh, Glasgow, Heathrow"
+            ],
+            [
+              "Glasgow",
+              "Glasgow, Edinburgh, Heathrow"
+            ]
+          ]
+        },
+        {
+          "id": "h_b44284195f",
+          "type": "heading",
+          "level": 2,
+          "text": "London, Oxford and Cambridge"
+        },
+        {
+          "id": "h_8990662f97",
+          "type": "heading",
+          "level": 3,
+          "text": "London"
+        },
+        {
+          "id": "p_411b1352eb",
+          "type": "paragraph",
+          "text": "London journeys often begin or end at a precise address: a hotel in Mayfair or Westminster, an office in the City or Canary Wharf, or a mainline station such as Paddington or King's Cross. With five airports to choose from, please check the airport and terminal on your booking. Central charging zones and stopping restrictions can also affect where a driver meets you.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_74aa882b72",
+          "type": "internal_link",
+          "label": "Explore London transfers",
+          "href": "/destinations/london",
+          "description": ""
+        },
+        {
+          "id": "h_568c1394a0",
+          "type": "heading",
+          "level": 3,
+          "text": "Oxford"
+        },
+        {
+          "id": "p_0f96b5c91a",
+          "type": "paragraph",
+          "text": "College addresses in the centre need care, since some streets fall within the Zero Emission Zone or restrict access. Headington, Cowley and the surrounding Oxfordshire towns are usually simpler to reach. For Heathrow, journeys generally follow the M40, which makes it a natural choice for visiting academics, students and their families.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_e8a9444710",
+          "type": "internal_link",
+          "label": "See the Oxford guide",
+          "href": "/destinations/oxford",
+          "description": ""
+        },
+        {
+          "id": "h_d1f526bbb3",
+          "type": "heading",
+          "level": 3,
+          "text": "Cambridge"
+        },
+        {
+          "id": "p_c80705e2f5",
+          "type": "paragraph",
+          "text": "Colleges, science parks and the station area create quite different pick-up points, sometimes with research equipment or conference material to carry. Stansted is reached by the M11, while Luton trips usually use the A505. There is no direct train to Heathrow, so a door-to-door car saves changing with heavy bags.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_6d917f2d1f",
+          "type": "internal_link",
+          "label": "Read about Cambridge journeys",
+          "href": "/destinations/cambridge",
+          "description": ""
+        },
+        {
+          "id": "h_2f5a882340",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham and Nottingham"
+        },
+        {
+          "id": "h_624644c2fb",
+          "type": "heading",
+          "level": 3,
+          "text": "Birmingham"
+        },
+        {
+          "id": "p_074f3f5bf7",
+          "type": "paragraph",
+          "text": "Exhibitions are a big reason to travel here. The NEC and Resorts World sit beside Birmingham Airport, whereas New Street, Edgbaston and the city centre lie further west, and Solihull and Sutton Coldfield add their own suburban pick-ups. The M6, M42 and M40 connect the region with Manchester and London.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_a0f4c2dd0c",
+          "type": "internal_link",
+          "label": "Birmingham city transfer guide",
+          "href": "/destinations/birmingham",
+          "description": ""
+        },
+        {
+          "id": "h_0fc125b719",
+          "type": "heading",
+          "level": 3,
+          "text": "Nottingham"
+        },
+        {
+          "id": "p_0dcb8035e7",
+          "type": "paragraph",
+          "text": "Pick-ups can be arranged from student halls, university campuses, Beeston or West Bridgford. East Midlands Airport is the local option, but Birmingham and Heathrow widen the choice of flights. Heathrow trips rely on the M1, so allow extra time for congestion near Leicester and Derby.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_22c01cf9ba",
+          "type": "internal_link",
+          "label": "Plan a Nottingham transfer",
+          "href": "/destinations/nottingham",
+          "description": ""
+        },
+        {
+          "id": "h_8ab290c657",
+          "type": "heading",
+          "level": 2,
+          "text": "Northern England airport transfer destinations"
+        },
+        {
+          "id": "h_e9596b65bc",
+          "type": "heading",
+          "level": 3,
+          "text": "Manchester"
+        },
+        {
+          "id": "p_8963e6fec3",
+          "type": "paragraph",
+          "text": "Offices cluster in the city centre and at MediaCity in Salford Quays, while Didsbury and Fallowfield have large student and residential communities. Manchester Airport now operates from Terminals 2 and 3, therefore check which one your airline uses. For Heathrow departures, the long run south normally takes the M6 or M1.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_5da62d05d8",
+          "type": "internal_link",
+          "label": "Manchester city guide",
+          "href": "/destinations/manchester",
+          "description": ""
+        },
+        {
+          "id": "h_b960e889c2",
+          "type": "heading",
+          "level": 3,
+          "text": "Liverpool"
+        },
+        {
+          "id": "p_c89c56b15b",
+          "type": "paragraph",
+          "text": "Liverpool's cruise terminal, near the Royal Albert Dock, adds a sea connection to the usual airport runs. We also quote from Lime Street, the university areas, Merseyside and the Wirral. Liverpool John Lennon Airport is at Speke, and Manchester Airport is reached along the M62 and M56.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_4d4c17721c",
+          "type": "internal_link",
+          "label": "Liverpool and Merseyside transfers",
+          "href": "/destinations/liverpool",
+          "description": ""
+        },
+        {
+          "id": "h_954ec2deb4",
+          "type": "heading",
+          "level": 3,
+          "text": "Leeds"
+        },
+        {
+          "id": "p_321e6fde26",
+          "type": "paragraph",
+          "text": "A financial and legal centre, Leeds also has a large student population in Headingley and around its universities. Leeds Bradford Airport is close by. Manchester, by contrast, means crossing the Pennines on the M62, where poor weather can slow the journey considerably.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_f5b3588089",
+          "type": "internal_link",
+          "label": "Travel from Leeds",
+          "href": "/destinations/leeds",
+          "description": ""
+        },
+        {
+          "id": "h_078a0a3b06",
+          "type": "heading",
+          "level": 3,
+          "text": "Sheffield"
+        },
+        {
+          "id": "p_4f84cc5fa2",
+          "type": "paragraph",
+          "text": "Sheffield sits between the M1 and the Peak District. Consequently, a Manchester Airport trip may use the Woodhead or Snake Pass, both of which are exposed in winter. East Midlands Airport and Heathrow are reached southwards, with pick-ups from Meadowhall, the university areas or the centre.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_96fe8dd595",
+          "type": "internal_link",
+          "label": "Sheffield pick-up and airport guide",
+          "href": "/destinations/sheffield",
+          "description": ""
+        },
+        {
+          "id": "h_1da4ba33a7",
+          "type": "heading",
+          "level": 2,
+          "text": "Bristol and Cardiff"
+        },
+        {
+          "id": "h_400e2b3e2d",
+          "type": "heading",
+          "level": 3,
+          "text": "Bristol"
+        },
+        {
+          "id": "p_2b89711353",
+          "type": "paragraph",
+          "text": "Clifton and Redland have tighter streets and parking than the roads around North Bristol, so an exact address helps. Temple Meads, the Harbourside and nearby Bath are covered too. Bristol Airport is reached via the A38, but Heathrow travellers usually head east on the M4.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_719a8111d8",
+          "type": "internal_link",
+          "label": "Bristol city and Bath journeys",
+          "href": "/destinations/bristol",
+          "description": ""
+        },
+        {
+          "id": "h_9b6f1a7a5a",
+          "type": "heading",
+          "level": 3,
+          "text": "Cardiff"
+        },
+        {
+          "id": "p_49a418a55c",
+          "type": "paragraph",
+          "text": "From Cardiff Bay, Cardiff Central and the towns of South Wales, many journeys cross into England. Both Bristol Airport and Heathrow involve a Severn crossing, which no longer carries a toll. Major stadium events can close central streets, so agree a practical pick-up point beforehand.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_a3feda33ed",
+          "type": "internal_link",
+          "label": "Cardiff cross-border transfers",
+          "href": "/destinations/cardiff",
+          "description": ""
+        },
+        {
+          "id": "h_e2ed352850",
+          "type": "heading",
+          "level": 2,
+          "text": "Scottish airport transfer destinations"
+        },
+        {
+          "id": "h_e0d1277635",
+          "type": "heading",
+          "level": 3,
+          "text": "Edinburgh"
+        },
+        {
+          "id": "p_75fe0f6062",
+          "type": "paragraph",
+          "text": "Old Town lanes can make stopping awkward, particularly during the August festivals, whereas New Town and Haymarket are often easier meeting points. Edinburgh Airport lies west of the city near the A8. Visitors arriving through Glasgow can also request a transfer along the M8.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_dabe439ef7",
+          "type": "internal_link",
+          "label": "Edinburgh visitor transfers",
+          "href": "/destinations/edinburgh",
+          "description": ""
+        },
+        {
+          "id": "h_a58467ade3",
+          "type": "heading",
+          "level": 3,
+          "text": "Glasgow"
+        },
+        {
+          "id": "p_7cb903835e",
+          "type": "paragraph",
+          "text": "The West End, the city centre and Paisley each sit differently in relation to Glasgow Airport. Some travellers continue to Ayrshire or Loch Lomond, so touring luggage or golf clubs may affect the vehicle needed. Edinburgh Airport is the other regular option, again using the M8.",
+          "align": "left"
+        },
+        {
+          "id": "lnk_648b0040f2",
+          "type": "internal_link",
+          "label": "Glasgow and west Scotland guide",
+          "href": "/destinations/glasgow",
+          "description": ""
+        },
+        {
+          "id": "h_8e39c1ed7b",
+          "type": "heading",
+          "level": 2,
+          "text": "Airport transfers between cities and airports"
+        },
+        {
+          "id": "p_73aed1ba2c",
+          "type": "paragraph",
+          "text": "Some journeys connect two flights, while others link a regional home with a long-haul departure. Changing airports needs particular care: separate tickets may mean collecting bags and checking in again, so leave a generous margin and confirm your airline's cut-off times.",
+          "align": "left"
+        },
+        {
+          "id": "p_b85363daac",
+          "type": "paragraph",
+          "text": "We have published guides for these routes:",
+          "align": "left"
+        },
+        {
+          "id": "lst_dcf432016b",
+          "type": "list",
+          "ordered": false,
+          "style": "unordered",
+          "items": [
+            "Changing from Heathrow to Gatwick",
+            "Gatwick to Heathrow connections",
+            "Heathrow into Central London",
+            "The long-distance run from Heathrow to Manchester",
+            "Gatwick to the Sussex coast at Brighton"
+          ]
+        },
+        {
+          "id": "p_5cfc339fa3",
+          "type": "paragraph",
+          "text": "For other intercity trips, read about city-to-city private hire or long-distance transfers.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "For other intercity trips, read about"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "city-to-city private hire",
+              "href": "/services/city-to-city-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "or"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "long-distance transfers",
+              "href": "/services/long-distance-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_af4ae65f34",
+          "type": "heading",
+          "level": 2,
+          "text": "Vehicles and booking for airport transfers"
+        },
+        {
+          "id": "p_1d5bac4075",
+          "type": "paragraph",
+          "text": "A saloon or estate carries up to four passengers, with the estate offering more luggage room. Larger parties can choose an MPV for six, seven or eight people. Tell us about every bag, pushchair and child seat, because a full passenger load does not always leave space for large cases. You can compare them on the fleet page.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "A saloon or estate carries up to four passengers, with the estate offering more luggage room. Larger parties can choose an MPV for six, seven or eight people. Tell us about every bag, pushchair and child seat, because a full passenger load does not always leave space for large cases. You can compare them on the"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "fleet page",
+              "href": "/our-fleet",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "p_7b1d0b73aa",
+          "type": "paragraph",
+          "text": "Meet and greet, flight tracking and child seats are available, and we include 50 minutes of free waiting time. Cover runs 24 hours a day, seven days a week.",
+          "align": "left"
+        },
+        {
+          "id": "p_a71f9e6b51",
+          "type": "paragraph",
+          "text": "Families can find more in our family airport transfer guide, while employers arranging staff travel should see business and corporate travel.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Families can find more in our"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "family airport transfer guide",
+              "href": "/services/family-airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ", while employers arranging staff travel should see"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "business and corporate travel",
+              "href": "/corporate-travel",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_3b9685f959",
+          "type": "heading",
+          "level": 2,
+          "text": "Airport transfer destinations: common questions"
+        },
+        {
+          "id": "h_5502a0857b",
+          "type": "heading",
+          "level": 2,
+          "text": "Request a quote for your airport transfer"
+        },
+        {
+          "id": "p_d91a507f60",
+          "type": "paragraph",
+          "text": "Send us your pick-up point, destination, date, time, flight number, passengers and luggage. We will reply with a written quote for you to consider.",
+          "align": "left"
+        },
+        {
+          "id": "btn_0b37efcacc",
+          "type": "button",
+          "label": "Request a written quote",
+          "href": "/book",
+          "variant": "primary"
+        },
+        {
+          "id": "btn_d30c5eef8a",
+          "type": "button",
+          "label": "Contact us",
+          "href": "/contact-us",
+          "variant": "primary"
+        },
+        {
+          "id": "faq_a9abab32b6",
+          "type": "faq",
+          "heading": "Airport transfer destinations: common questions",
+          "emit_schema": false,
+          "items": [
+            {
+              "question": "Can you collect me from a city that is not listed?",
+              "answer": "Possibly. Send the full pick-up and drop-off addresses, and we will confirm whether we can provide a written quote."
+            },
+            {
+              "question": "Do I have to use my nearest airport?",
+              "answer": "No. Choose the airport that suits your flight, then give us its name and terminal. A longer road journey should be planned with extra time."
+            },
+            {
+              "question": "How are fares worked out?",
+              "answer": "Each request is reviewed by a person and answered with a written fixed-fare quote. There is no instant online price, and you pay nothing to ask."
+            },
+            {
+              "question": "Can you arrange the return journey as well?",
+              "answer": "Yes, include both dates, times and your return flight number in the same request."
+            }
+          ]
+        }
+      ],
       "media_references": {
-        "images": [],
+        "images": [
+          {
+            "src": "/images/uk-airport-transfer-destinations.jpg",
+            "alt": "Dark blue saloon at a UK airport arrivals area for an airport transfer"
+          }
+        ],
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 28254,
-        "word_count": 810,
+        "byte_size": 52559,
+        "word_count": 1365,
         "h1_count": 1,
-        "h2_count": 14,
-        "h3_count": 5,
-        "img_count": 0,
+        "h2_count": 11,
+        "h3_count": 13,
+        "img_count": 1,
         "srcset_count": 0,
         "form_count": 0,
-        "table_count": 0,
+        "table_count": 1,
         "button_count": 0,
-        "internal_link_count": 19,
+        "internal_link_count": 36,
         "faq_schema_present": false,
         "schema_types": [
+          "CollectionPage",
           "BreadcrumbList"
         ]
       },
       "source_file": "dist/destinations/index.html",
-      "source_checksum": "1cce7132ec95090543897da1ab7fe94bf485b5d3a150954f5d598b609c6ba251"
+      "source_checksum": "9e5ad3fac3890f683ed4a7bf429bbf055952306de3a103588747d44a176d2080"
     },
     {
       "path": "/destinations/birmingham",

@@ -123,7 +123,8 @@ export function SeoHead({
       canonicalPath === '/airport-transfers' ||
       canonicalPath === '/birmingham-airport-transfers/' ||
       canonicalPath === '/bristol-airport-transfers/' ||
-      canonicalPath === '/corporate-travel'
+      canonicalPath === '/corporate-travel' ||
+      canonicalPath === '/destinations'
     ) {
       setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
     }

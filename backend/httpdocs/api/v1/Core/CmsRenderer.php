@@ -120,6 +120,7 @@ final class CmsRenderer
                 || $requestPath === '/birmingham-airport-transfers/'
                 || $requestPath === '/bristol-airport-transfers/'
                 || $requestPath === '/corporate-travel'
+                || $requestPath === '/destinations'
             ) {
                 $injected[] = '<meta name="twitter:image:alt" content="' . $escape($ogImgAlt) . '" />';
             }
