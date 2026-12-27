@@ -376,16 +376,28 @@ export default function DestinationsHubPage() {
 
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
-                <img
-                  src={HERO_IMAGE_PATH}
-                  alt={HERO_IMAGE_ALT}
-                  width={1376}
-                  height={768}
-                  fetchPriority="high"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="aspect-[1376/768] w-full object-cover object-[center_58%]"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 592px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 592px"
+                  />
+                  <img
+                    src={HERO_IMAGE_PATH}
+                    alt={HERO_IMAGE_ALT}
+                    width={1200}
+                    height={670}
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[1200/670] w-full object-cover object-[center_58%]"
+                  />
+                </picture>
               </div>
             </div>
           </div>

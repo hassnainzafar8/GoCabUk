@@ -4755,16 +4755,19 @@
             "alt": "Dark blue saloon at a UK airport arrivals area for an airport transfer"
           }
         ],
-        "picture_srcsets": []
+        "picture_srcsets": [
+          "/src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w",
+          "/src/assets/images/hero_uk_transfer_720.webp 720w, /src/assets/images/hero_uk_transfer_1200.webp 1200w"
+        ]
       },
       "stats": {
-        "byte_size": 52559,
+        "byte_size": 52804,
         "word_count": 1365,
         "h1_count": 1,
         "h2_count": 11,
         "h3_count": 13,
         "img_count": 1,
-        "srcset_count": 0,
+        "srcset_count": 2,
         "form_count": 0,
         "table_count": 1,
         "button_count": 0,
@@ -4776,7 +4779,7 @@
         ]
       },
       "source_file": "dist/destinations/index.html",
-      "source_checksum": "9e5ad3fac3890f683ed4a7bf429bbf055952306de3a103588747d44a176d2080"
+      "source_checksum": "8a3d2fc41d8aa0040c1b2c98793720590439c54d34e959b64556f1da53300af2"
     },
     {
       "path": "/destinations/birmingham",
