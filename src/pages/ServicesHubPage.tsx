@@ -144,8 +144,8 @@ export default function ServicesHubPage() {
                 Family &amp; Group MPV Transfers
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                Travelling with children, pushchairs, or extra checked suitcases? Choose from Estate
-                and MPV 6, 7 or 8 seater categories on{' '}
+                Travelling with children, pushchairs, or extra checked suitcases? Choose from Estate,
+                MPV 6, MPV 7 and 8 Seater Minibus categories on{' '}
                 <Link
                   to="/our-fleet"
                   className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"

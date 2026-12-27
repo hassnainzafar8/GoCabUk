@@ -244,7 +244,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
                   alt="Modern silver private hire saloon car ready for pre-booked Heathrow Airport transfers in the UK"
                   width={1200}
                   height={670}
-                  loading="lazy"
+                  fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-52 w-full object-cover object-[center_58%] sm:h-60"
@@ -491,7 +491,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
         {/* 6. Vehicle Categories + Passenger & Luggage Suitability */}
         <section className="border-t border-[#DCE3EA] pt-10">
           <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
-            Saloon, Estate &amp; MPV Vehicle Categories for Heathrow
+            Saloon, Executive, Estate &amp; MPV Vehicle Categories for Heathrow
           </h2>
           <div className="mt-1.5 space-y-1.5 text-sm sm:text-base text-[#506072] max-w-[70ch]">
             <p>
@@ -517,9 +517,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
               <thead className="bg-[#F3F6F8] text-[#10243A]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Category</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Max Passengers</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Suitcases</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Hand Bags</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Passenger &amp; Luggage Capacity</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Ideal For</th>
                 </tr>
               </thead>
@@ -529,9 +527,10 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
                     <td className="px-4 py-3 font-semibold text-[#10243A] whitespace-nowrap">
                       {v.name}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxPassengers}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxSuitcases}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxHandLuggage}</td>
+                    <td className="px-4 py-3 tabular-nums text-[#202B38]">
+                      {v.capacityNote ??
+                        `Up to ${v.maxPassengers} passengers, ${v.maxSuitcases} suitcases and ${v.maxHandLuggage} hand bags.`}
+                    </td>
                     <td className="px-4 py-3 text-[#506072]">{v.idealFor}</td>
                   </tr>
                 ))}

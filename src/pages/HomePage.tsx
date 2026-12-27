@@ -393,8 +393,8 @@ export default function HomePage() {
               Vehicles for Your Airport Journey
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
-              Choose a saloon, estate or 6, 7 or 8 seater MPV. Count every suitcase and hand bag,
-              as luggage can matter as much as seats.
+              Choose a saloon, executive, estate, MPV 6, MPV 7 or 8 seater minibus. Count every
+              suitcase and hand bag, as luggage can matter as much as seats.
             </p>
           </div>
 

@@ -56,11 +56,16 @@ const QUOTE_STEPS = [
 ] as const;
 
 const CORPORATE_VEHICLE_COPY: Record<string, string> = {
-  saloon: 'Up to 4 passengers, 2 suitcases and 2 hand bags. A practical choice for one or two travellers.',
-  estate: 'Up to 4 passengers, 4 suitcases and 2 hand bags. Useful for longer trips or bulkier cases.',
-  'mpv-6': 'Up to 6 passengers, 4 suitcases and 4 hand bags.',
+  saloon:
+    'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. A practical choice for one to three travellers.',
+  executive:
+    'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. Suited to client visits and business airport transfers.',
+  estate:
+    'Up to 4 passengers plus 4 standard suitcases (23kg max). Useful for longer trips or bulkier cases.',
+  'mpv-6':
+    'Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.',
   'mpv-7': 'Up to 7 passengers, 5 suitcases and 4 hand bags.',
-  'mpv-8': 'Up to 8 passengers, 8 suitcases and 8 hand bags.',
+  'mpv-8': '8 passengers plus up to 8 standard suitcases (23kg max).',
 };
 
 const CORPORATE_FAQS = [
@@ -537,6 +542,9 @@ export default function CorporateTravelPage() {
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6F8]">
                     {!failed ? (
                       <picture>
+                        {vehicle.imageAvifSrc && (
+                          <source type="image/avif" srcSet={vehicle.imageAvifSrc} />
+                        )}
                         <source type="image/webp" srcSet={vehicle.imageWebpSrc} />
                         <img
                           src={vehicle.imageSrc}

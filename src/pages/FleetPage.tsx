@@ -29,8 +29,8 @@ export default function FleetPage() {
   return (
     <>
       <SeoHead
-        title="Our Fleet – Saloon, Estate & MPV Categories | GO CAB UK"
-        description="Compare GO CAB UK fleet vehicle categories: Saloon, Estate, MPV 6 Seater, MPV 7 Seater, and MPV 8 Seater for direct UK airport transfers."
+        title="Our Fleet – Saloon, Executive, Estate & MPV Categories | GO CAB UK"
+        description="Compare GO CAB UK fleet vehicle categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus for direct UK airport transfers."
         canonicalPath="/our-fleet"
         ogImage={`${SITE_CONFIG.domain}/src/assets/images/fleet_saloon_1797707585281.jpg`}
         ogImageAlt="Dark blue saloon private hire vehicle representing the GO CAB UK fleet categories"
@@ -57,8 +57,8 @@ export default function FleetPage() {
         <section className="mt-14">
           <h2 className="text-2xl font-bold text-[#10243A]">Capacity Comparison Guide</h2>
           <p className="mt-2 text-sm text-[#506072]">
-            Luggage figures are typical guidance for standard medium suitcases. Mention pushchairs,
-            wheelchairs, golf bags, or extra-large trunks inside your enquiry notes.
+            Luggage figures are for standard suitcases (23kg max). Mention pushchairs, wheelchairs,
+            golf bags, or extra-large trunks inside your enquiry notes.
           </p>
 
           <div className="mt-5 overflow-x-auto rounded-lg border border-[#DCE3EA]">
@@ -66,9 +66,7 @@ export default function FleetPage() {
               <thead className="bg-[#F3F6F8] text-[#10243A]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Category</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Max Passengers</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Typical Suitcases</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Hand Bags</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Passenger &amp; Luggage Capacity</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Best For</th>
                 </tr>
               </thead>
@@ -78,9 +76,10 @@ export default function FleetPage() {
                     <td className="px-4 py-3 font-semibold text-[#10243A] whitespace-nowrap">
                       {v.name}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxPassengers}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxSuitcases}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#202B38]">{v.maxHandLuggage}</td>
+                    <td className="px-4 py-3 tabular-nums text-[#202B38]">
+                      {v.capacityNote ??
+                        `Up to ${v.maxPassengers} passengers, ${v.maxSuitcases} suitcases and ${v.maxHandLuggage} hand bags.`}
+                    </td>
                     <td className="px-4 py-3 text-[#506072]">{v.idealFor}</td>
                   </tr>
                 ))}

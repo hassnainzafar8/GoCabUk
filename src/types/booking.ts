@@ -2,6 +2,7 @@ export type JourneyType = 'one-way' | 'return';
 
 export type VehicleCategoryId =
   | 'saloon'
+  | 'executive'
   | 'estate'
   | 'mpv-6'
   | 'mpv-7'
@@ -183,10 +184,12 @@ export interface VehicleCategory {
   maxPassengers: number;
   maxSuitcases: number;
   maxHandLuggage: number;
+  capacityNote?: string;
   idealFor: string;
   description: string;
   exampleModels: string;
   imageSrc: string;
+  imageAvifSrc?: string;
   imageWebpSrc: string;
   imageAlt: string;
 }

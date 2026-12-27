@@ -647,10 +647,14 @@ export default function DestinationsHubPage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
-                  A saloon or estate carries up to four passengers, with the estate offering more
-                  luggage room. Larger parties can choose an MPV for six, seven or eight people.
-                  Tell us about every bag, pushchair and child seat, because a full passenger load
-                  does not always leave space for large cases. You can compare them on the{' '}
+                  A saloon or executive car carries up to three passengers plus three standard
+                  suitcases (23kg max), or four passengers plus hand luggage. An estate takes up to
+                  four passengers plus four standard suitcases (23kg max). Larger parties can choose
+                  an MPV 6 (up to five passengers plus five suitcases, or six with hand luggage),
+                  MPV 7 or an 8 seater minibus (eight passengers plus up to eight standard
+                  suitcases, 23kg max). Tell us about every bag, pushchair and child seat, because a
+                  full passenger load does not always leave space for large cases. You can compare
+                  them on the{' '}
                   <Link
                     to="/our-fleet"
                     className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}

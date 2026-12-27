@@ -272,7 +272,7 @@ export default function DestinationDetailPage({
                   to="/our-fleet"
                   className="font-medium text-[#10243A] underline underline-offset-4 hover:text-[#0F7E69]"
                 >
-                  Saloon, Estate &amp; MPV Fleet
+                  Saloon, Executive, Estate &amp; MPV Fleet
                 </Link>
               </div>
             </section>

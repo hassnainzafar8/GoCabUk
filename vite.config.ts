@@ -157,7 +157,8 @@ export default defineConfig(() => {
                   seo.canonicalPath === '/birmingham-airport-transfers/' ||
                   seo.canonicalPath === '/bristol-airport-transfers/' ||
                   seo.canonicalPath === '/corporate-travel' ||
-                  seo.canonicalPath === '/destinations'
+                  seo.canonicalPath === '/destinations' ||
+                  seo.canonicalPath === '/destinations/birmingham'
                   ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
                   : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )
@@ -171,6 +172,22 @@ export default defineConfig(() => {
                 '<div id="root"></div>',
                 () => `<div id="root" data-prerender-path="${esc(prerenderPath)}">${bodyHtml}</div>`
               );
+
+            const heroPreloadSizes: Record<string, string> = {
+              '/': '(max-width: 640px) 100vw, 1024px',
+              '/airport-transfers': '(max-width: 1023px) 100vw, 480px',
+              '/heathrow-airport-transfers/': '(max-width: 1024px) 100vw, 440px',
+              '/birmingham-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
+              '/bristol-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
+              '/corporate-travel': '(max-width: 1023px) 100vw, 480px',
+              '/destinations': '(max-width: 1023px) 100vw, 592px',
+              '/destinations/birmingham': '(max-width: 1023px) 100vw, 592px',
+            };
+            const preloadSizes = heroPreloadSizes[seo.canonicalPath];
+            if (preloadSizes) {
+              const preloadTag = `    <link rel="preload" as="image" type="image/avif" imagesrcset="/src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w" imagesizes="${preloadSizes}" fetchpriority="high" />\n`;
+              html = html.replace('</head>', `${preloadTag}  </head>`);
+            }
 
             return html;
           };

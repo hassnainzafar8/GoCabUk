@@ -50,12 +50,15 @@ const TRANSPORT_COMPARISON = [
 
 const BRS_VEHICLE_COPY: Record<string, string> = {
   saloon:
-    'Up to 4 passengers, 2 suitcases and 2 hand bags. Usually a sensible choice for one or two people, including short business trips.',
+    'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. Usually a sensible choice for one to three people, including short business trips.',
+  executive:
+    'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. A comfortable option for business and airport journeys.',
   estate:
-    'Up to 4 passengers, 4 suitcases and 2 hand bags. The extra boot space helps with longer holidays.',
-  'mpv-6': 'Up to 6 passengers, 4 suitcases and 4 hand bags.',
+    'Up to 4 passengers plus 4 standard suitcases (23kg max). The extra boot space helps with longer holidays.',
+  'mpv-6':
+    'Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.',
   'mpv-7': 'Up to 7 passengers, 5 suitcases and 4 hand bags.',
-  'mpv-8': 'Up to 8 passengers, 8 suitcases and 8 hand bags.',
+  'mpv-8': '8 passengers plus up to 8 standard suitcases (23kg max).',
 };
 
 const BOOKING_STEPS = [
@@ -105,7 +108,7 @@ const BRS_FAQS = [
   {
     question: 'Can I book for a group with lots of luggage?',
     answer:
-      'Yes, you can request a 6, 7 or 8 seater. However, give accurate bag numbers, since a full vehicle may not take every large case.',
+      'Yes, you can request an MPV 6, MPV 7 Seater or 8 Seater Minibus. However, give accurate bag numbers, since a full vehicle may not take every large case.',
   },
   {
     question: 'Can I travel at night or on a bank holiday?',
@@ -565,6 +568,9 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6F8]">
                     {!failed ? (
                       <picture>
+                        {vehicle.imageAvifSrc && (
+                          <source type="image/avif" srcSet={vehicle.imageAvifSrc} />
+                        )}
                         <source type="image/webp" srcSet={vehicle.imageWebpSrc} />
                         <img
                           src={vehicle.imageSrc}

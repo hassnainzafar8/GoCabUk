@@ -19,6 +19,7 @@ final class PublicController
 {
     private const ALLOWED_VEHICLE_PREFS = [
         'saloon',
+        'executive',
         'estate',
         'mpv-6',
         'mpv-7',
@@ -169,6 +170,7 @@ final class PublicController
         if ($vehiclePref !== 'recommend' && $passengers > 0) {
             $fallbackMaxPax = [
                 'saloon' => 4,
+                'executive' => 4,
                 'estate' => 4,
                 'mpv-6' => 6,
                 'mpv-7' => 7,
@@ -176,10 +178,11 @@ final class PublicController
             ];
             $fallbackNames = [
                 'saloon' => 'Saloon',
+                'executive' => 'Executive',
                 'estate' => 'Estate',
-                'mpv-6' => 'MPV 6 Seater',
+                'mpv-6' => 'MPV 6',
                 'mpv-7' => 'MPV 7 Seater',
-                'mpv-8' => 'MPV 8 Seater',
+                'mpv-8' => '8 Seater Minibus',
             ];
             $vcStmt = $this->pdo->prepare(
                 'SELECT id, name, max_passengers FROM vehicle_categories WHERE slug = :slug AND is_active = 1 LIMIT 1'

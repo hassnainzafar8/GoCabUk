@@ -192,7 +192,7 @@
         ]
       },
       "stats": {
-        "byte_size": 58948,
+        "byte_size": 69199,
         "word_count": 1223,
         "h1_count": 1,
         "h2_count": 7,
@@ -211,7 +211,7 @@
         ]
       },
       "source_file": "dist/index.html",
-      "source_checksum": "5bc6f543503ee24eefadc3aa34ed39f43682520145638abcd78506fce89cb309"
+      "source_checksum": "d1d5d493039b07611fa5f8301debef9be9373c85bed712bf74dd5c7b21aeb715"
     },
     {
       "path": "/about-us",
@@ -289,7 +289,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 17398,
+        "byte_size": 17813,
         "word_count": 467,
         "h1_count": 1,
         "h2_count": 5,
@@ -307,7 +307,7 @@
         ]
       },
       "source_file": "dist/about-us/index.html",
-      "source_checksum": "ec31ebc3b546a3e5982a660ae42b473773df5b25817ab3a81e02bd0cad3f6f5a"
+      "source_checksum": "6a74aba927858a50d5588c94bc59b5a9af99e113b5db47c482e00148799665e3"
     },
     {
       "path": "/airport-transfers",
@@ -1015,12 +1015,12 @@
         {
           "id": "p_4ffc7e65d4",
           "type": "paragraph",
-          "text": "For example, we offer saloon, estate and 6, 7 or 8 seater MPV categories. However, the right choice depends on both passengers and luggage, so please list every large case when you enquire. You can compare the options on our fleet page. Families may also find our family airport transfers guide helpful, while business travellers can visit corporate travel.",
+          "text": "For example, we offer saloon, executive, estate, MPV 6, MPV 7 and 8 seater minibus categories. However, the right choice depends on both passengers and luggage, so please list every large case when you enquire. You can compare the options on our fleet page. Families may also find our family airport transfers guide helpful, while business travellers can visit corporate travel.",
           "align": "left",
           "runs": [
             {
               "type": "text",
-              "text": "For example, we offer saloon, estate and 6, 7 or 8 seater MPV categories. However, the right choice depends on both passengers and luggage, so please list every large case when you enquire. You can compare the options on"
+              "text": "For example, we offer saloon, executive, estate, MPV 6, MPV 7 and 8 seater minibus categories. However, the right choice depends on both passengers and luggage, so please list every large case when you enquire. You can compare the options on"
             },
             {
               "type": "text",
@@ -1148,7 +1148,7 @@
         ]
       },
       "stats": {
-        "byte_size": 54967,
+        "byte_size": 54966,
         "word_count": 768,
         "h1_count": 1,
         "h2_count": 6,
@@ -1167,7 +1167,7 @@
         ]
       },
       "source_file": "dist/airport-transfers/index.html",
-      "source_checksum": "e12c8f6219682e0b3526c77fd04f0a18fd95cde84f7299a1c2958225620a28c5"
+      "source_checksum": "c8382e448c489b965cc4c1491caed2c3db9ecffe320a47bc49996266eb9dacf9"
     },
     {
       "path": "/birmingham-airport-transfers/",
@@ -1589,7 +1589,7 @@
         {
           "id": "p_76336e49ea",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 2 suitcases and 2 hand bags.",
+          "text": "Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage.",
           "align": "left"
         },
         {
@@ -1608,7 +1608,7 @@
         {
           "id": "p_f7cae8b624",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 4 suitcases and 2 hand bags.",
+          "text": "Up to 4 passengers plus 4 standard suitcases (23kg max).",
           "align": "left"
         },
         {
@@ -1627,7 +1627,7 @@
         {
           "id": "p_82dcb452d6",
           "type": "paragraph",
-          "text": "Up to 6 passengers, 4 suitcases and 4 hand bags.",
+          "text": "Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.",
           "align": "left"
         },
         {
@@ -1660,12 +1660,12 @@
           "id": "h_becb294442",
           "type": "heading",
           "level": 3,
-          "text": "MPV 8 Seater"
+          "text": "8 Seater Minibus"
         },
         {
           "id": "p_96e03ad51a",
           "type": "paragraph",
-          "text": "Up to 8 passengers, 8 suitcases and 8 hand bags.",
+          "text": "8 passengers plus up to 8 standard suitcases (23kg max).",
           "align": "left"
         },
         {
@@ -1963,7 +1963,7 @@
         ]
       },
       "stats": {
-        "byte_size": 57463,
+        "byte_size": 60660,
         "word_count": 846,
         "h1_count": 1,
         "h2_count": 11,
@@ -1982,7 +1982,7 @@
         ]
       },
       "source_file": "dist/birmingham-airport-transfers/index.html",
-      "source_checksum": "3a9e9b22337234864388eff6fc7e1ed5933f52cf5c11a254bd0b2606bc2132b7"
+      "source_checksum": "a02ab62b0461d95374146f7a05e014a403c159e348b6a86710eeb40dda97a597"
     },
     {
       "path": "/book",
@@ -2042,7 +2042,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 22704,
+        "byte_size": 24451,
         "word_count": 182,
         "h1_count": 1,
         "h2_count": 1,
@@ -2059,7 +2059,7 @@
         ]
       },
       "source_file": "dist/book/index.html",
-      "source_checksum": "8560ac3d71292501aa7eb2f4db56108b49fa3dd20ab8bff37086d533b97a042e"
+      "source_checksum": "0a9f961e3e6d126e396fafbaefdd278d5ed5aec9a8a4622ced2ce9223a019e1e"
     },
     {
       "path": "/bristol-airport-transfers/",
@@ -2634,7 +2634,7 @@
         {
           "id": "p_36d77e67fc",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 2 suitcases and 2 hand bags. Usually a sensible choice for one or two people, including short business trips.",
+          "text": "Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. Usually a sensible choice for one to three people, including short business trips.",
           "align": "left"
         },
         {
@@ -2653,7 +2653,7 @@
         {
           "id": "p_024ab26032",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 4 suitcases and 2 hand bags. The extra boot space helps with longer holidays.",
+          "text": "Up to 4 passengers plus 4 standard suitcases (23kg max). The extra boot space helps with longer holidays.",
           "align": "left"
         },
         {
@@ -2672,7 +2672,7 @@
         {
           "id": "p_40c86c235e",
           "type": "paragraph",
-          "text": "Up to 6 passengers, 4 suitcases and 4 hand bags.",
+          "text": "Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.",
           "align": "left"
         },
         {
@@ -2705,12 +2705,12 @@
           "id": "h_c08162ed86",
           "type": "heading",
           "level": 3,
-          "text": "MPV 8 Seater"
+          "text": "8 Seater Minibus"
         },
         {
           "id": "p_b2fa3b9475",
           "type": "paragraph",
-          "text": "Up to 8 passengers, 8 suitcases and 8 hand bags.",
+          "text": "8 passengers plus up to 8 standard suitcases (23kg max).",
           "align": "left"
         },
         {
@@ -2945,7 +2945,7 @@
             },
             {
               "question": "Can I book for a group with lots of luggage?",
-              "answer": "Yes, you can request a 6, 7 or 8 seater. However, give accurate bag numbers, since a full vehicle may not take every large case."
+              "answer": "Yes, you can request an MPV 6, MPV 7 Seater or 8 Seater Minibus. However, give accurate bag numbers, since a full vehicle may not take every large case."
             },
             {
               "question": "Can I travel at night or on a bank holiday?",
@@ -2996,7 +2996,7 @@
         ]
       },
       "stats": {
-        "byte_size": 60195,
+        "byte_size": 63137,
         "word_count": 1425,
         "h1_count": 1,
         "h2_count": 10,
@@ -3015,7 +3015,7 @@
         ]
       },
       "source_file": "dist/bristol-airport-transfers/index.html",
-      "source_checksum": "ca51c82af1569760d3fe33b4ae945e8a7eae1ba2d17fb37f9b1f67451a4db66a"
+      "source_checksum": "22430edf6db0d7f3a9c5c0e8e6847342b7cef574c81595898ed24c09fb86fa39"
     },
     {
       "path": "/cancellation-policy",
@@ -3064,7 +3064,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 11392,
+        "byte_size": 11364,
         "word_count": 109,
         "h1_count": 1,
         "h2_count": 3,
@@ -3081,7 +3081,7 @@
         ]
       },
       "source_file": "dist/cancellation-policy/index.html",
-      "source_checksum": "61fe0655a808011e9474f8232fe7e5a8ce2b32453bdcdd97b6540a026c6bf81d"
+      "source_checksum": "2420df82d93112e1aa722b2c0804c41169ea973d0aef55045dff6063efe69726"
     },
     {
       "path": "/contact-us",
@@ -3140,7 +3140,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 14390,
+        "byte_size": 14348,
         "word_count": 92,
         "h1_count": 1,
         "h2_count": 1,
@@ -3157,7 +3157,7 @@
         ]
       },
       "source_file": "dist/contact-us/index.html",
-      "source_checksum": "8653b3293b427f371e569ba7dd87f28eccda3b4068a06542781f1f330f1aea47"
+      "source_checksum": "e303b0cab56a7e1873a78fd9989da9721d2a3eb3c3a8eea80716c5e236edf732"
     },
     {
       "path": "/corporate-travel",
@@ -3697,7 +3697,7 @@
         {
           "id": "p_7e0ffee09f",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 2 suitcases and 2 hand bags. A practical choice for one or two travellers.",
+          "text": "Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. A practical choice for one to three travellers.",
           "align": "left"
         },
         {
@@ -3716,7 +3716,7 @@
         {
           "id": "p_2cf24dffa1",
           "type": "paragraph",
-          "text": "Up to 4 passengers, 4 suitcases and 2 hand bags. Useful for longer trips or bulkier cases.",
+          "text": "Up to 4 passengers plus 4 standard suitcases (23kg max). Useful for longer trips or bulkier cases.",
           "align": "left"
         },
         {
@@ -3735,7 +3735,7 @@
         {
           "id": "p_ca2503a720",
           "type": "paragraph",
-          "text": "Up to 6 passengers, 4 suitcases and 4 hand bags.",
+          "text": "Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.",
           "align": "left"
         },
         {
@@ -3768,12 +3768,12 @@
           "id": "h_cea21060c3",
           "type": "heading",
           "level": 3,
-          "text": "MPV 8 Seater"
+          "text": "8 Seater Minibus"
         },
         {
           "id": "p_76fcd89633",
           "type": "paragraph",
-          "text": "Up to 8 passengers, 8 suitcases and 8 hand bags.",
+          "text": "8 passengers plus up to 8 standard suitcases (23kg max).",
           "align": "left"
         },
         {
@@ -3916,7 +3916,7 @@
         ]
       },
       "stats": {
-        "byte_size": 50253,
+        "byte_size": 53171,
         "word_count": 1048,
         "h1_count": 1,
         "h2_count": 11,
@@ -3935,7 +3935,7 @@
         ]
       },
       "source_file": "dist/corporate-travel/index.html",
-      "source_checksum": "bffa24666f5b9be1c339c12339f2075cb884f01b6c7ef9211f8ed8592939f7d3"
+      "source_checksum": "62705becc64b29396920fc8b7b15f080fd35c54922f1465dd5c581cd0c1c4e4a"
     },
     {
       "path": "/destinations",
@@ -4761,7 +4761,7 @@
         ]
       },
       "stats": {
-        "byte_size": 66670,
+        "byte_size": 66928,
         "word_count": 1365,
         "h1_count": 1,
         "h2_count": 11,
@@ -4779,7 +4779,7 @@
         ]
       },
       "source_file": "dist/destinations/index.html",
-      "source_checksum": "b261791b4df4bce3b60d065b60645348e7cc4cd89774a19347fb7d64b2ac0cb0"
+      "source_checksum": "fb0211fb164631f071e84812a61e7b5bef92e11d7dc60cfcaa25bbc69154d3de"
     },
     {
       "path": "/destinations/birmingham",
@@ -4787,42 +4787,42 @@
       "parent_path": "/destinations",
       "page_type": "static_override",
       "template": "destination_detail",
-      "source_component": "src/pages/DestinationDetailPage.tsx",
+      "source_component": "src/pages/BirminghamDestinationPage.tsx",
       "is_homepage": 0,
       "is_locked_system_route": 1,
       "status": "published",
       "render_mode": "prerender_static",
-      "content_coverage": "meta_only",
+      "content_coverage": "full",
       "content_verified_at": null,
-      "title": "Birmingham Private Hire & Airport Transfers",
-      "h1": "Birmingham Private Hire & Airport Transfers",
+      "title": "Birmingham Private Hire Transfers and Airport Travel",
+      "h1": "Birmingham Private Hire Transfers and Airport Travel",
       "seo": {
-        "seo_title": "Birmingham Airport & Heathrow Transfers | GO CAB UK",
-        "meta_description": "Pre-book direct Birmingham private hire transfers for Heathrow Airport, BHX, NEC events & Solihull with the GO CAB UK own fleet. Request a written quote.",
+        "seo_title": "Birmingham Private Hire Transfers & NEC Travel | GO CAB UK",
+        "meta_description": "Birmingham private hire transfers to Heathrow, BHX, the NEC and beyond. Saloons to 8-seaters, with a written fixed-fare quote and nothing to pay to enquire.",
+        "focus_keyphrase": "Birmingham private hire transfers",
         "canonical_url": "https://gocabuk.co.uk/destinations/birmingham",
         "robots_index": "index",
         "robots_follow": "follow",
-        "og_title": "Birmingham Airport & Heathrow Transfers | GO CAB UK",
-        "og_description": "Pre-book direct Birmingham private hire transfers for Heathrow Airport, BHX, NEC events & Solihull with the GO CAB UK own fleet. Request a written quote.",
-        "og_image_url": "https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+        "og_title": "Birmingham Private Hire Transfers & NEC Travel | GO CAB UK",
+        "og_description": "Birmingham private hire transfers to Heathrow, BHX, the NEC and beyond. Saloons to 8-seaters, with a written fixed-fare quote and nothing to pay to enquire.",
+        "og_image_url": "https://gocabuk.co.uk/images/birmingham-private-hire-transfers.jpg",
+        "og_image_alt": "Private hire saloon at a UK airport, illustrating Birmingham private hire transfers",
         "breadcrumb_label": "Birmingham",
         "schema_json": {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "Service",
-              "name": "Birmingham Private Hire & Airport Transfers",
-              "description": "Pre-book direct Birmingham private hire transfers for Heathrow Airport, BHX, NEC events & Solihull with the GO CAB UK own fleet. Request a written quote.",
+              "@type": "WebPage",
+              "@id": "https://gocabuk.co.uk/destinations/birmingham#webpage",
+              "name": "Birmingham Private Hire Transfers & NEC Travel | GO CAB UK",
+              "description": "Birmingham private hire transfers to Heathrow, BHX, the NEC and beyond. Saloons to 8-seaters, with a written fixed-fare quote and nothing to pay to enquire.",
               "url": "https://gocabuk.co.uk/destinations/birmingham",
-              "provider": {
-                "@type": "Organization",
+              "inLanguage": "en-GB",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://gocabuk.co.uk/#website",
                 "name": "GO CAB UK",
-                "url": "https://gocabuk.co.uk/",
-                "description": "Direct UK private hire taxi and airport transfer company operating its own fleet and drivers, with Heathrow Airport transfers as our primary focus."
-              },
-              "areaServed": {
-                "@type": "City",
-                "name": "Birmingham"
+                "url": "https://gocabuk.co.uk/"
               }
             },
             {
@@ -4849,33 +4849,18 @@
               ]
             },
             {
-              "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Do you cover Solihull, Sutton Coldfield, and nearby towns?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Enter your exact postcode in the booking enquiry form and our team will confirm availability across our own fleet."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Are the NEC and Birmingham Airport inside the Birmingham Clean Air Zone?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. The Clean Air Zone applies inside the A4540 Middleway Ring Road in central Birmingham. The NEC, Birmingham International station, Birmingham Airport, M42, and M40 sit outside the charging zone."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Can business teams request quotes for NEC to Heathrow Airport transfers?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Share your event end time, venue hall, passenger count, and any exhibition equipment so our team can confirm a suitable vehicle and send a direct written quotation."
-                  }
-                }
-              ]
+              "@type": "Service",
+              "serviceType": "Private hire transfers",
+              "provider": {
+                "@type": "Organization",
+                "@id": "https://gocabuk.co.uk/#organization",
+                "name": "GO CAB UK",
+                "url": "https://gocabuk.co.uk/"
+              },
+              "areaServed": {
+                "@type": "City",
+                "name": "Birmingham"
+              }
             }
           ]
         },
@@ -4883,48 +4868,372 @@
           "/",
           "/destinations",
           "/heathrow-airport-transfers/",
-          "/book?pickup=Birmingham&destination=Heathrow%20Airport",
-          "/manchester-airport-transfers/",
-          "/book?pickup=Birmingham&destination=Manchester%20Airport",
           "/birmingham-airport-transfers/",
-          "/book?pickup=Birmingham&destination=Birmingham%20Airport",
-          "/routes/heathrow-to-central-london",
-          "/privacy-policy",
-          "/book?pickup=Birmingham",
-          "/our-fleet",
-          "/contact-us",
-          "/services/airport-transfers",
+          "/manchester-airport-transfers/",
           "/services/long-distance-transfers",
+          "/corporate-travel",
+          "/our-fleet",
           "/services/family-airport-transfers",
-          "/corporate-travel"
+          "/privacy-policy"
         ],
         "sitemap_include": 1
       },
       "media_references": {
-        "images": [],
-        "picture_srcsets": []
+        "images": [
+          {
+            "src": "/images/birmingham-private-hire-transfers.jpg",
+            "alt": "Private hire saloon at a UK airport, illustrating Birmingham private hire transfers",
+            "width": 1200,
+            "height": 670
+          }
+        ],
+        "picture_srcsets": [
+          "/src/assets/images/hero_uk_transfer_720.avif",
+          "/src/assets/images/hero_uk_transfer_1200.avif",
+          "/src/assets/images/hero_uk_transfer_720.webp",
+          "/src/assets/images/hero_uk_transfer_1200.webp"
+        ]
       },
       "stats": {
-        "byte_size": 38749,
-        "word_count": 945,
+        "byte_size": 48328,
+        "word_count": 1079,
         "h1_count": 1,
-        "h2_count": 13,
+        "h2_count": 8,
         "h3_count": 0,
-        "img_count": 0,
-        "srcset_count": 0,
+        "img_count": 1,
+        "srcset_count": 2,
         "form_count": 1,
-        "table_count": 0,
-        "button_count": 4,
-        "internal_link_count": 17,
-        "faq_schema_present": true,
+        "table_count": 1,
+        "button_count": 3,
+        "internal_link_count": 10,
+        "faq_schema_present": false,
         "schema_types": [
-          "Service",
+          "WebPage",
           "BreadcrumbList",
-          "FAQPage"
+          "Service"
         ]
       },
       "source_file": "dist/destinations/birmingham/index.html",
-      "source_checksum": "5a6d4082a5f8c629bb5fac8606e84dbc0cd7ce27b66e431040fbf89146f424ee"
+      "source_checksum": "d3b85e0be7271ce45983c2087ea4baf8e38f80056891eac08720a686505ad41b",
+      "blocks": [
+        {
+          "id": "bham-intro",
+          "type": "paragraph",
+          "text": "GO CAB UK arranges Birmingham private hire transfers to Heathrow, Birmingham Airport, the NEC and addresses further afield, using our own vehicles and drivers. Send us your journey details and a person will review them, then reply with a written fixed-fare quote. You pay nothing to ask."
+        },
+        {
+          "id": "bham-cta-hero",
+          "type": "button",
+          "label": "Request a Birmingham quote",
+          "href": "#quote",
+          "variant": "primary"
+        },
+        {
+          "id": "bham-hero-img",
+          "type": "image",
+          "src": "https://gocabuk.co.uk/images/birmingham-private-hire-transfers.jpg",
+          "alt": "Private hire saloon at a UK airport, illustrating Birmingham private hire transfers",
+          "width": 1200,
+          "height": 670
+        },
+        {
+          "id": "bham-h2-heathrow",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham to Heathrow Airport and back"
+        },
+        {
+          "id": "bham-p-h1",
+          "type": "paragraph",
+          "text": "There is no direct train from Birmingham to Heathrow. A direct coach can suit a solo traveller with light luggage, but a private car makes more sense when you have several cases, children or an early flight from a home address outside the centre."
+        },
+        {
+          "id": "bham-p-h2",
+          "type": "paragraph",
+          "text": "The road journey usually follows the M42 and M40 before joining the M25. Allow a generous margin, because congestion on any of these can change the timing. Please give us your terminal (2, 3, 4 or 5) and flight number."
+        },
+        {
+          "id": "bham-p-h3",
+          "type": "paragraph",
+          "text": "Travelling home from Heathrow? We can collect you there and take you to your door in Birmingham or the wider West Midlands. If you need both directions, put the two dates in one request. Our Heathrow Airport transfer guide explains the terminal side of the journey.",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Travelling home from Heathrow? We can collect you there and take you to your door in Birmingham or the wider West Midlands. If you need both directions, put the two dates in one request. Our "
+            },
+            {
+              "type": "link",
+              "text": "Heathrow Airport transfer guide",
+              "href": "/heathrow-airport-transfers/"
+            },
+            {
+              "type": "text",
+              "text": " explains the terminal side of the journey."
+            }
+          ]
+        },
+        {
+          "id": "bham-h2-airports",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham Airport, Manchester Airport and longer journeys"
+        },
+        {
+          "id": "bham-p-a1",
+          "type": "paragraph",
+          "text": "Birmingham Airport (BHX) sits east of the city, next to Birmingham International station. For terminal pick-up points, drop-off charges and flight arrivals, read our guide to Birmingham Airport transfers.",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Birmingham Airport (BHX) sits east of the city, next to Birmingham International station. For terminal pick-up points, drop-off charges and flight arrivals, read our "
+            },
+            {
+              "type": "link",
+              "text": "guide to Birmingham Airport transfers",
+              "href": "/birmingham-airport-transfers/"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "bham-p-a2",
+          "type": "paragraph",
+          "text": "Some flights are only available, or better timed, from Manchester. That journey normally uses the M6, and our Manchester Airport guide covers the arrival and departure details. For destinations away from the airports, see long-distance private hire.",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Some flights are only available, or better timed, from Manchester. That journey normally uses the M6, and our "
+            },
+            {
+              "type": "link",
+              "text": "Manchester Airport guide",
+              "href": "/manchester-airport-transfers/"
+            },
+            {
+              "type": "text",
+              "text": " covers the arrival and departure details. For destinations away from the airports, see "
+            },
+            {
+              "type": "link",
+              "text": "long-distance private hire",
+              "href": "/services/long-distance-transfers"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "bham-h2-nec",
+          "type": "heading",
+          "level": 2,
+          "text": "NEC, Resorts World and Birmingham International"
+        },
+        {
+          "id": "bham-p-n1",
+          "type": "paragraph",
+          "text": "The NEC is signposted from the M42, M40 and M6, and Resorts World is next to it. Private hire vehicles like ours can use the NEC's Piazza drop-off and pick-up area or the Atrium entrance, so tell us which hall you need and when your event finishes. Show traffic can be heavy, particularly at opening and closing times."
+        },
+        {
+          "id": "bham-p-n2",
+          "type": "paragraph",
+          "text": "Arriving by train? Birmingham International is about five minutes' walk from the NEC. From the airport, the free Air-Rail Link reaches the station in roughly 90 seconds, although it does not run between 00:30 and 03:30."
+        },
+        {
+          "id": "bham-p-n3",
+          "type": "paragraph",
+          "text": "Exhibitors should list display stands, sample cases and other bulky items. A team of four with equipment may need an MPV rather than a car."
+        },
+        {
+          "id": "bham-h2-areas",
+          "type": "heading",
+          "level": 2,
+          "text": "Private hire across Birmingham and the West Midlands"
+        },
+        {
+          "id": "bham-p-r1",
+          "type": "paragraph",
+          "text": "In the city centre, journeys often start at hotels, offices around Colmore Row and Brindleyplace, the ICC, or New Street, Moor Street and Snow Hill stations. Digbeth and the Jewellery Quarter are within easy reach of the centre, but their side streets make an exact address or entrance helpful."
+        },
+        {
+          "id": "bham-p-r2",
+          "type": "paragraph",
+          "text": "Further out, Edgbaston takes in the University of Birmingham, so term-time trips may involve far more luggage than usual. Solihull and Sutton Coldfield are mainly door-to-door collections, and a full postcode lets us check the route properly. We can also quote for other West Midlands addresses."
+        },
+        {
+          "id": "bham-p-r3",
+          "type": "paragraph",
+          "text": "Birmingham's Clean Air Zone covers the area inside the A4540 Middleway ring road, but not the Middleway itself. It operates all day, every day. The NEC and Birmingham Airport are outside it. check the official Clean Air Zone information",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Birmingham's Clean Air Zone covers the area inside the A4540 Middleway ring road, but not the Middleway itself. It operates all day, every day. The NEC and Birmingham Airport are outside it. "
+            },
+            {
+              "type": "link",
+              "text": "check the official Clean Air Zone information",
+              "href": "https://www.tfwm.org.uk/plan-your-journey/ways-to-travel/driving-in-the-west-midlands/birmingham-clean-air-zone/"
+            }
+          ]
+        },
+        {
+          "id": "bham-p-r4",
+          "type": "paragraph",
+          "text": "For business visitors, we provide booking references and receipts for expense records. Read more about corporate travel if you arrange journeys for colleagues or clients.",
+          "runs": [
+            {
+              "type": "text",
+              "text": "For business visitors, we provide booking references and receipts for expense records. Read more about "
+            },
+            {
+              "type": "link",
+              "text": "corporate travel",
+              "href": "/corporate-travel"
+            },
+            {
+              "type": "text",
+              "text": " if you arrange journeys for colleagues or clients."
+            }
+          ]
+        },
+        {
+          "id": "bham-h2-vehicles",
+          "type": "heading",
+          "level": 2,
+          "text": "Vehicles for Birmingham private hire transfers"
+        },
+        {
+          "id": "bham-p-v1",
+          "type": "paragraph",
+          "text": "Count the bags as carefully as the passengers."
+        },
+        {
+          "id": "bham-tbl-vehicles",
+          "type": "table",
+          "caption": "Typical passenger and luggage capacities for Birmingham private hire vehicles",
+          "headers": [
+            "Vehicle",
+            "Passengers",
+            "Suitcases",
+            "Hand bags"
+          ],
+          "rows": [
+            [
+              "Saloon",
+              "4",
+              "2",
+              "2"
+            ],
+            [
+              "Estate",
+              "4",
+              "4",
+              "2"
+            ],
+            [
+              "MPV 6",
+              "6",
+              "4",
+              "4"
+            ],
+            [
+              "MPV 7",
+              "7",
+              "5",
+              "4"
+            ],
+            [
+              "8 Seater Minibus",
+              "8",
+              "8",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "bham-p-v2",
+          "type": "paragraph",
+          "text": "These are typical figures for standard suitcases (23kg max). In the MPV 7 Seater, luggage space changes when all seven seats are used. Compare the vehicles. Child seats are available, so tell us each child's age when you enquire. Our family airport transfer guide has more on travelling with children.",
+          "runs": [
+            {
+              "type": "text",
+              "text": "These are typical figures for standard suitcases (23kg max). In the MPV 7 Seater, luggage space changes when all seven seats are used. "
+            },
+            {
+              "type": "link",
+              "text": "Compare the vehicles",
+              "href": "/our-fleet"
+            },
+            {
+              "type": "text",
+              "text": ". Child seats are available, so tell us each child's age when you enquire. Our "
+            },
+            {
+              "type": "link",
+              "text": "family airport transfer guide",
+              "href": "/services/family-airport-transfers"
+            },
+            {
+              "type": "text",
+              "text": " has more on travelling with children."
+            }
+          ]
+        },
+        {
+          "id": "bham-p-v3",
+          "type": "paragraph",
+          "text": "For airport pick-ups we offer meet and greet, flight tracking and 50 minutes of free waiting time. Cover is available 24 hours a day, seven days a week."
+        },
+        {
+          "id": "bham-h2-quote",
+          "type": "heading",
+          "level": 2,
+          "text": "Request a quote for your Birmingham transfer"
+        },
+        {
+          "id": "bham-p-q1",
+          "type": "paragraph",
+          "text": "One form covers all our Birmingham private hire transfers. Tell us the pick-up and destination addresses, date, time, passenger numbers and luggage. Add your flight number for airport journeys. We will review the request and send a written quote; your journey is confirmed once you accept it."
+        },
+        {
+          "id": "bham-h2-faqs",
+          "type": "heading",
+          "level": 2,
+          "text": "Birmingham private hire transfers: common questions"
+        },
+        {
+          "id": "bham-faq-block",
+          "type": "faq",
+          "items": [
+            {
+              "question": "Do you collect from Solihull and Sutton Coldfield?",
+              "answer": "Yes, you can request a quote from either. Enter the full postcode so we can confirm availability for your date."
+            },
+            {
+              "question": "Can you take our team from the NEC to Heathrow?",
+              "answer": "Send us the hall, finishing time, number of passengers and any exhibition equipment. We will suggest a suitable vehicle in your written quote."
+            },
+            {
+              "question": "Are the NEC and Birmingham Airport in the Clean Air Zone?",
+              "answer": "No. Both are well outside the Middleway ring road."
+            },
+            {
+              "question": "How much notice should I give?",
+              "answer": "Send your request as early as you can, especially for dates with a major NEC show. Early-morning departures are easier to plan in advance too."
+            }
+          ]
+        },
+        {
+          "id": "bham-link-destinations",
+          "type": "internal_link",
+          "label": "See all the cities we cover",
+          "href": "/destinations"
+        }
+      ]
     },
     {
       "path": "/destinations/bristol",
@@ -5017,7 +5326,7 @@
                   "name": "Can families book a single MPV from Bristol to Heathrow Airport?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Request an MPV 6, 7, or 8 Seater and enter exact passenger and suitcase numbers so our team can match a suitable vehicle from our own fleet."
+                    "text": "Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and enter exact passenger and suitcase numbers so our team can match a suitable vehicle from our own fleet."
                   }
                 }
               ]
@@ -5050,7 +5359,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 37772,
+        "byte_size": 39658,
         "word_count": 948,
         "h1_count": 1,
         "h2_count": 13,
@@ -5069,7 +5378,7 @@
         ]
       },
       "source_file": "dist/destinations/bristol/index.html",
-      "source_checksum": "540f3115da112aa5723d2da68a11670aec6cd3c44e5d411b2539ff56dfbc5a9a"
+      "source_checksum": "24e829c73aa7c51e278461a76d92798dd7164344d624086e09e65c1977490a39"
     },
     {
       "path": "/destinations/cambridge",
@@ -5162,7 +5471,7 @@
                   "name": "Can colleagues travelling from Cambridge science parks share an MPV?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Request an MPV 6, 7, or 8 Seater and enter passenger and suitcase counts so our team can confirm fleet availability and prepare a single written quotation."
+                    "text": "Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and enter passenger and suitcase counts so our team can confirm fleet availability and prepare a single written quotation."
                   }
                 }
               ]
@@ -5198,7 +5507,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 38117,
+        "byte_size": 40002,
         "word_count": 949,
         "h1_count": 1,
         "h2_count": 12,
@@ -5217,7 +5526,7 @@
         ]
       },
       "source_file": "dist/destinations/cambridge/index.html",
-      "source_checksum": "907e119108b22a8bb159852909237bd30ce0a8ea6e4fa3a57ac59ad06198297d"
+      "source_checksum": "baaa98761f84572b34cb8928558916d2188a9a3211d93175347fc3a89c3546b1"
     },
     {
       "path": "/destinations/cardiff",
@@ -5343,7 +5652,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 38105,
+        "byte_size": 39918,
         "word_count": 913,
         "h1_count": 1,
         "h2_count": 13,
@@ -5362,7 +5671,7 @@
         ]
       },
       "source_file": "dist/destinations/cardiff/index.html",
-      "source_checksum": "1da624e5c786a2c74ff9950fb0e54671a79c1274fe9ad28ef38b869d0a2afc8c"
+      "source_checksum": "e1e6f298ad42987649c5d92b0f4470fce8d2dae938dd42a16545caf670b3f84c"
     },
     {
       "path": "/destinations/edinburgh",
@@ -5455,7 +5764,7 @@
                   "name": "Can groups request an MPV for golf bags or Heathrow long-distance enquiries?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Select MPV 6, 7, or 8 Seater and note golf clubs, suitcases, and your exact destination (including Heathrow Airport) so our team can check fleet availability and send a written quotation."
+                    "text": "Yes. Select MPV 6, MPV 7, or 8 Seater Minibus and note golf clubs, suitcases, and your exact destination (including Heathrow Airport) so our team can check fleet availability and send a written quotation."
                   }
                 }
               ]
@@ -5487,7 +5796,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 37268,
+        "byte_size": 39106,
         "word_count": 895,
         "h1_count": 1,
         "h2_count": 12,
@@ -5506,7 +5815,7 @@
         ]
       },
       "source_file": "dist/destinations/edinburgh/index.html",
-      "source_checksum": "4e6944c5599f657848d264cb420997bffbb6931efea7571d637d903be3cc3c39"
+      "source_checksum": "70e7f5d77d718671500282f48a0fe8379d5f93a295b08b620be4189ee3abcf48"
     },
     {
       "path": "/destinations/glasgow",
@@ -5631,7 +5940,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 36077,
+        "byte_size": 37901,
         "word_count": 870,
         "h1_count": 1,
         "h2_count": 11,
@@ -5650,7 +5959,7 @@
         ]
       },
       "source_file": "dist/destinations/glasgow/index.html",
-      "source_checksum": "a13a826c4f9762ea707b3a5eac7b1a936cd40aec02a93095468bb0eba0966310"
+      "source_checksum": "139ead6b759bc6d7fcc5a2c9e933a8d1149bdba9b9ea86c8d0f1249a25acb01a"
     },
     {
       "path": "/destinations/leeds",
@@ -5776,7 +6085,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 37579,
+        "byte_size": 39478,
         "word_count": 911,
         "h1_count": 1,
         "h2_count": 13,
@@ -5795,7 +6104,7 @@
         ]
       },
       "source_file": "dist/destinations/leeds/index.html",
-      "source_checksum": "79f31abda66a8ea55d26d0706b827d115a8f422c4e083e4846cb648e788b2b8a"
+      "source_checksum": "178c95cf9fc796dd9d2e43c557b7418101ecbb2483c7ff95d3568ca4ad2aa44b"
     },
     {
       "path": "/destinations/liverpool",
@@ -5921,7 +6230,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 36901,
+        "byte_size": 38729,
         "word_count": 904,
         "h1_count": 1,
         "h2_count": 12,
@@ -5940,7 +6249,7 @@
         ]
       },
       "source_file": "dist/destinations/liverpool/index.html",
-      "source_checksum": "d6221e8fc79b34e4e2b64f978c5ce68c4bb1ca5a20b2f8c9b4dc71b5ffd9864f"
+      "source_checksum": "917e9ede58d81cc8a7957e0d6985be4583cd6804d9917365d100c5cce41529ba"
     },
     {
       "path": "/destinations/london",
@@ -6072,7 +6381,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 40469,
+        "byte_size": 42381,
         "word_count": 1031,
         "h1_count": 1,
         "h2_count": 13,
@@ -6091,7 +6400,7 @@
         ]
       },
       "source_file": "dist/destinations/london/index.html",
-      "source_checksum": "b7741b290390588182b4792de7a9c01c77589bce64b56256a35af2a5c3a45d1e"
+      "source_checksum": "8d5e2cba3db1ebaa206df93c97245f733e6d13034480c216c7e31b9b1939cdcf"
     },
     {
       "path": "/destinations/manchester",
@@ -6165,10 +6474,10 @@
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "Can groups request an 8-seater MPV in Manchester?",
+                  "name": "Can groups request an 8 Seater Minibus in Manchester?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Select MPV 8 Seater and enter your passenger and suitcase count so our team can confirm vehicle availability across our own fleet."
+                    "text": "Yes. Select 8 Seater Minibus (8 passengers plus up to 8 standard suitcases, 23kg max) and enter your passenger and suitcase count so our team can confirm vehicle availability across our own fleet."
                   }
                 },
                 {
@@ -6217,7 +6526,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 37211,
+        "byte_size": 39185,
         "word_count": 897,
         "h1_count": 1,
         "h2_count": 12,
@@ -6236,7 +6545,7 @@
         ]
       },
       "source_file": "dist/destinations/manchester/index.html",
-      "source_checksum": "2e55fb7a1a8ba7e4932180fb35144527c09deb95947fa1b5dfe1cc792575e38a"
+      "source_checksum": "747adc868c3b231c526aa42f9c7dcb0ceeca7d2e4cea06a9c65aa9a4899b662c"
     },
     {
       "path": "/destinations/nottingham",
@@ -6313,7 +6622,7 @@
                   "name": "Do you handle group enquiries from Nottingham?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Request an MPV 6, 7 or 8 Seater and share exact luggage counts for an accurate manual quotation."
+                    "text": "Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and share exact luggage counts for an accurate manual quotation."
                   }
                 },
                 {
@@ -6364,7 +6673,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 38446,
+        "byte_size": 40311,
         "word_count": 936,
         "h1_count": 1,
         "h2_count": 13,
@@ -6383,7 +6692,7 @@
         ]
       },
       "source_file": "dist/destinations/nottingham/index.html",
-      "source_checksum": "923dc60ada8f319ebc6397658e395ebc10ce0d821ed41b4d52ed473403020ea6"
+      "source_checksum": "ecf75dd493e9db08cfb87648bd31dce98ace9784e81a4342f4ec7b7e671fcd26"
     },
     {
       "path": "/destinations/oxford",
@@ -6512,7 +6821,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 38520,
+        "byte_size": 40286,
         "word_count": 957,
         "h1_count": 1,
         "h2_count": 13,
@@ -6531,7 +6840,7 @@
         ]
       },
       "source_file": "dist/destinations/oxford/index.html",
-      "source_checksum": "a21acb652866d1c8f2be2f5156e0c1336ac4e2c570d67dd23efb89faf0421c8e"
+      "source_checksum": "87247fa203f4995b29454f936d8cfad09384e4531adcad455ce5df4ba15e8a1e"
     },
     {
       "path": "/destinations/sheffield",
@@ -6657,7 +6966,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 38563,
+        "byte_size": 40437,
         "word_count": 934,
         "h1_count": 1,
         "h2_count": 13,
@@ -6676,7 +6985,7 @@
         ]
       },
       "source_file": "dist/destinations/sheffield/index.html",
-      "source_checksum": "8d84a41792a5b5bf83450a81f21b920d916ce2f5b125e52077a7deba85963f1f"
+      "source_checksum": "a316c7a49a347598e3a4ab501fd9ef526afde4a3c1f92c9dff1ae6d4b5741006"
     },
     {
       "path": "/edinburgh-airport-transfers/",
@@ -6777,7 +7086,7 @@
                   "name": "Can we book an Estate or MPV for golf bags from Edinburgh Airport?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. List the exact count of golf bags alongside standard suitcases in the booking form so GO CAB UK quotes the right vehicle from our own fleet—such as an Estate, MPV 6, MPV 7, or MPV 8."
+                    "text": "Yes. List the exact count of golf bags alongside standard suitcases in the booking form so GO CAB UK quotes the right vehicle from our own fleet—such as an Estate, MPV 6, MPV 7, or 8 Seater Minibus."
                   }
                 },
                 {
@@ -6848,7 +7157,7 @@
         ]
       },
       "stats": {
-        "byte_size": 55296,
+        "byte_size": 58142,
         "word_count": 1731,
         "h1_count": 1,
         "h2_count": 13,
@@ -6867,7 +7176,7 @@
         ]
       },
       "source_file": "dist/edinburgh-airport-transfers/index.html",
-      "source_checksum": "412bc4aa57e77d761e57e52df3ab33e7d04284f1eaa5035e9464f776ac84a76f"
+      "source_checksum": "86aa579491448cf1d8aa9dcfe75cfdda443c52f53cbbaa4463133d55582fb959"
     },
     {
       "path": "/gatwick-airport-transfers/",
@@ -7044,7 +7353,7 @@
         ]
       },
       "stats": {
-        "byte_size": 61875,
+        "byte_size": 64780,
         "word_count": 1896,
         "h1_count": 1,
         "h2_count": 13,
@@ -7063,7 +7372,7 @@
         ]
       },
       "source_file": "dist/gatwick-airport-transfers/index.html",
-      "source_checksum": "a643c95a273954f5143d31c79c7d7cadf3388f7a4613d87f78cd006864b9b460"
+      "source_checksum": "855cd09d4be81f22fed75cfdf1725bc048956e0fa2edf59a5f958d2630ab46d7"
     },
     {
       "path": "/glasgow-airport-transfers/",
@@ -7172,7 +7481,7 @@
                   "name": "Which vehicles are available for families and groups travelling through Glasgow?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "GO CAB UK operates its own fleet across five categories: Saloon, Estate, MPV 6, MPV 7, and MPV 8. Let us know your passenger numbers, suitcases, and any pushchairs or bulky bags so we recommend the right fit."
+                    "text": "GO CAB UK operates its own fleet across six categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus. Let us know your passenger numbers, suitcases, and any pushchairs or bulky bags so we recommend the right fit."
                   }
                 }
               ]
@@ -7235,7 +7544,7 @@
         ]
       },
       "stats": {
-        "byte_size": 54433,
+        "byte_size": 57313,
         "word_count": 1702,
         "h1_count": 1,
         "h2_count": 13,
@@ -7254,7 +7563,7 @@
         ]
       },
       "source_file": "dist/glasgow-airport-transfers/index.html",
-      "source_checksum": "c86cc45ceeaf9c0d8bd6ba35e8f634bfebcfab9dabf1a8ff33cbc49830041ca3"
+      "source_checksum": "4eab75551b9707bd4ad0051d7860c8f8392efe57fb450c5b8256a1e4d99974b1"
     },
     {
       "path": "/heathrow-airport-transfers/",
@@ -7411,7 +7720,7 @@
                   "name": "Which vehicle size should I pick for Heathrow private hire with suitcases?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "A Saloon fits 4 passengers and 2 suitcases; an Estate holds 4 passengers and 4 suitcases. MPV 6, 7, or 8 seaters suit larger groups or extra bags. If unsure, choose vehicle recommendation and list bulky items."
+                    "text": "A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage; an Estate holds up to 4 passengers plus 4 standard suitcases (23kg max). MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles suit larger groups or extra bags. If unsure, choose vehicle recommendation and list bulky items."
                   }
                 }
               ]
@@ -7488,7 +7797,7 @@
         ]
       },
       "stats": {
-        "byte_size": 74427,
+        "byte_size": 77613,
         "word_count": 2465,
         "h1_count": 1,
         "h2_count": 13,
@@ -7507,7 +7816,7 @@
         ]
       },
       "source_file": "dist/heathrow-airport-transfers/index.html",
-      "source_checksum": "164abfdc6b24a57c5a5dee4d4adef211c0381e1a4d84b9c22b787058a9f2272d"
+      "source_checksum": "ac8db9b41efd6029772e1498a781c0ba6f6849e62b92eb9a371945b623af15e6"
     },
     {
       "path": "/london-city-airport-transfers/",
@@ -7616,7 +7925,7 @@
                   "name": "Does GO CAB UK run London City transfers with its own fleet?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. GO CAB UK operates its own fleet with our own drivers and manages every enquiry, written quote, and confirmed booking directly. Choose from Saloon, Estate, MPV 6, MPV 7, or MPV 8 vehicles according to your passengers and luggage."
+                    "text": "Yes. GO CAB UK operates its own fleet with our own drivers and manages every enquiry, written quote, and confirmed booking directly. Choose from Saloon, Executive, Estate, MPV 6, MPV 7, or 8 Seater Minibus vehicles according to your passengers and luggage."
                   }
                 }
               ]
@@ -7681,7 +7990,7 @@
         ]
       },
       "stats": {
-        "byte_size": 56088,
+        "byte_size": 58962,
         "word_count": 1851,
         "h1_count": 1,
         "h2_count": 13,
@@ -7700,7 +8009,7 @@
         ]
       },
       "source_file": "dist/london-city-airport-transfers/index.html",
-      "source_checksum": "3c6a7c22ddf9326079690cd03433342a0e7a47156539f5e58930781324e55493"
+      "source_checksum": "7efaa1f64f66f9327c9eb994299db6c07efef3ea0edef4d7a1d9a0ede897a6d1"
     },
     {
       "path": "/luton-airport-transfers/",
@@ -7809,7 +8118,7 @@
                   "name": "Which vehicle should I choose for holiday suitcases and pushchairs?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "A Saloon suits up to 2 suitcases, while an Estate carries up to 4. Choose an MPV 6, 7, or 8 seater — or select vehicle recommendation — if carrying pushchairs, ski gear, or multiple large cases."
+                    "text": "A Saloon or Executive car carries up to 3 standard suitcases (23kg max) with 3 passengers (or 4 with hand luggage), while an Estate carries up to 4 standard suitcases with 4 passengers. Choose an MPV 6, MPV 7, or 8 Seater Minibus — or select vehicle recommendation — if carrying pushchairs, ski gear, or multiple large cases."
                   }
                 }
               ]
@@ -7875,7 +8184,7 @@
         ]
       },
       "stats": {
-        "byte_size": 58327,
+        "byte_size": 61493,
         "word_count": 1762,
         "h1_count": 1,
         "h2_count": 13,
@@ -7894,7 +8203,7 @@
         ]
       },
       "source_file": "dist/luton-airport-transfers/index.html",
-      "source_checksum": "fff53a281af9852e20cf63db1c456fb8531ecdbf43c640ebfff1abd4d420fe53"
+      "source_checksum": "54242466f9e7568521940010a42d4735e0f3201ea7d7e9262b1885ba8bd3b2bc"
     },
     {
       "path": "/manchester-airport-transfers/",
@@ -8070,7 +8379,7 @@
         ]
       },
       "stats": {
-        "byte_size": 60827,
+        "byte_size": 63742,
         "word_count": 1851,
         "h1_count": 1,
         "h2_count": 13,
@@ -8089,7 +8398,7 @@
         ]
       },
       "source_file": "dist/manchester-airport-transfers/index.html",
-      "source_checksum": "18c256aea7514e4f13ba30722c27363144a6c982dc54bcfb6c43ca4ad75cca03"
+      "source_checksum": "6b8af14282fd39b3b5c0e0c03d17a10897c4b65d50d1f2900df0256e7c9b6a3b"
     },
     {
       "path": "/our-fleet",
@@ -8107,13 +8416,13 @@
       "title": "Our Fleet Categories",
       "h1": "Our Fleet Categories",
       "seo": {
-        "seo_title": "Our Fleet – Saloon, Estate & MPV Categories | GO CAB UK",
-        "meta_description": "Compare GO CAB UK fleet vehicle categories: Saloon, Estate, MPV 6 Seater, MPV 7 Seater, and MPV 8 Seater for direct UK airport transfers.",
+        "seo_title": "Our Fleet – Saloon, Executive, Estate & MPV Categories | GO CAB UK",
+        "meta_description": "Compare GO CAB UK fleet vehicle categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus for direct UK airport transfers.",
         "canonical_url": "https://gocabuk.co.uk/our-fleet",
         "robots_index": "index",
         "robots_follow": "follow",
-        "og_title": "Our Fleet – Saloon, Estate & MPV Categories | GO CAB UK",
-        "og_description": "Compare GO CAB UK fleet vehicle categories: Saloon, Estate, MPV 6 Seater, MPV 7 Seater, and MPV 8 Seater for direct UK airport transfers.",
+        "og_title": "Our Fleet – Saloon, Executive, Estate & MPV Categories | GO CAB UK",
+        "og_description": "Compare GO CAB UK fleet vehicle categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus for direct UK airport transfers.",
         "og_image_url": "https://gocabuk.co.uk/src/assets/images/fleet_saloon_1797707585281.jpg",
         "breadcrumb_label": "Our Fleet",
         "schema_json": {
@@ -8187,7 +8496,7 @@
         ]
       },
       "stats": {
-        "byte_size": 22152,
+        "byte_size": 23301,
         "word_count": 471,
         "h1_count": 1,
         "h2_count": 7,
@@ -8204,7 +8513,7 @@
         ]
       },
       "source_file": "dist/our-fleet/index.html",
-      "source_checksum": "b5d1e1de7da4753f4775f41ff16be318f1b11320a4be2556c3fb78d30f6e645d"
+      "source_checksum": "3a26aa6b9db21f021c6c2b137eaa358680de3e2fa4d3d1e51a587454f26d8bb2"
     },
     {
       "path": "/our-services",
@@ -8274,7 +8583,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 18980,
+        "byte_size": 18969,
         "word_count": 326,
         "h1_count": 1,
         "h2_count": 7,
@@ -8291,7 +8600,7 @@
         ]
       },
       "source_file": "dist/our-services/index.html",
-      "source_checksum": "079a1a92db7fd976c03bfc2d8f9123bcf87494377b7e15aa7f2ced636a81ea1c"
+      "source_checksum": "0b9b809f8c4ad85846f3cc7a7ed9e91ac8e8e767a4271b5301cd125f7a2c4970"
     },
     {
       "path": "/privacy-policy",
@@ -8340,7 +8649,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 12106,
+        "byte_size": 12078,
         "word_count": 179,
         "h1_count": 1,
         "h2_count": 4,
@@ -8357,7 +8666,7 @@
         ]
       },
       "source_file": "dist/privacy-policy/index.html",
-      "source_checksum": "a048beeacf92d58914c63ae91c32067e5b7adbbd7cd57434f43a22ff58b756ce"
+      "source_checksum": "53ad36240b0218caa6b444b2309865b51e3a503d53132630f1822cd463bf2369"
     },
     {
       "path": "/routes/gatwick-to-brighton",
@@ -8489,7 +8798,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 41913,
+        "byte_size": 43752,
         "word_count": 1074,
         "h1_count": 1,
         "h2_count": 10,
@@ -8508,7 +8817,7 @@
         ]
       },
       "source_file": "dist/routes/gatwick-to-brighton/index.html",
-      "source_checksum": "b0dcd2f283bda2f93113f3ca893f6a1f6f5d0ca10cf0706179580a602f2e0702"
+      "source_checksum": "ea2a379cdf3c8a9ba3fc69eb098b44d1361839bec78c74d96c9b0104e88c61c7"
     },
     {
       "path": "/routes/gatwick-to-heathrow",
@@ -8642,7 +8951,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 41146,
+        "byte_size": 43010,
         "word_count": 1111,
         "h1_count": 1,
         "h2_count": 11,
@@ -8661,7 +8970,7 @@
         ]
       },
       "source_file": "dist/routes/gatwick-to-heathrow/index.html",
-      "source_checksum": "2993b0db08bc48673d2e55481cda767b8294ad1c1b213720f2fd100128009f75"
+      "source_checksum": "2bacc0af080e6d95302cb5dcca017246ce001aec1d7f968b52cab11ab24d45c6"
     },
     {
       "path": "/routes/heathrow-to-central-london",
@@ -8795,7 +9104,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 41919,
+        "byte_size": 43843,
         "word_count": 1169,
         "h1_count": 1,
         "h2_count": 11,
@@ -8814,7 +9123,7 @@
         ]
       },
       "source_file": "dist/routes/heathrow-to-central-london/index.html",
-      "source_checksum": "612d10d06cb3c7ed1ec7c07b098c102104bc36ae27cff61b4ea4c9a516e78ca9"
+      "source_checksum": "59dcff2233359691deca3ae52ef4a7f4bb1061cb1de5e6c81e9da8b0315a1dc8"
     },
     {
       "path": "/routes/heathrow-to-gatwick",
@@ -8948,7 +9257,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 40965,
+        "byte_size": 42796,
         "word_count": 1104,
         "h1_count": 1,
         "h2_count": 10,
@@ -8967,7 +9276,7 @@
         ]
       },
       "source_file": "dist/routes/heathrow-to-gatwick/index.html",
-      "source_checksum": "a40bf076f0e51cca57eece6da1602a13b059177d6e50e617e90dcc7008d1141e"
+      "source_checksum": "6f4d7dfea642b14ffbe0055b49c6151c0961e477dba6a4d542bef95089ce477a"
     },
     {
       "path": "/routes/heathrow-to-manchester",
@@ -9068,7 +9377,7 @@
                   "name": "Is an Estate or MPV recommended for student moves with boxes?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Standard Saloon boots hold up to two suitcases. If travelling with extra bags, storage boxes, or bedding from Heathrow to Manchester halls, select Estate, an MPV category, or \"Recommend the right vehicle\" and list approximate items."
+                    "text": "Yes. Standard Saloon boots hold up to 3 standard suitcases (23kg max) with up to 3 passengers. If travelling with 4 passengers and checked cases, extra bags, storage boxes, or bedding from Heathrow to Manchester halls, select Estate, an MPV category, 8 Seater Minibus, or \"Recommend the right vehicle\" and list approximate items."
                   }
                 },
                 {
@@ -9101,7 +9410,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 41597,
+        "byte_size": 43555,
         "word_count": 1133,
         "h1_count": 1,
         "h2_count": 11,
@@ -9120,7 +9429,7 @@
         ]
       },
       "source_file": "dist/routes/heathrow-to-manchester/index.html",
-      "source_checksum": "f1cef3a50ef0098c7dc49006ac7ee1674d002f5544d0c9e6e16dcd3d0ceaa2b9"
+      "source_checksum": "5d3006909cc63f40497b369e51d2199bb1f5a94993ce0bb00370e0d627964a0a"
     },
     {
       "path": "/services/airport-transfers",
@@ -9252,7 +9561,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 36455,
+        "byte_size": 38818,
         "word_count": 635,
         "h1_count": 1,
         "h2_count": 8,
@@ -9271,7 +9580,7 @@
         ]
       },
       "source_file": "dist/services/airport-transfers/index.html",
-      "source_checksum": "8779fea4073b24f4788ea6f59008ce7ac410710130480a4779ca095798c5caf7"
+      "source_checksum": "4a36aa334ad9d70a31087e206aa4bf267e5d0a4adb1b21aaa81e9a6315815cf0"
     },
     {
       "path": "/services/city-to-city-transfers",
@@ -9386,7 +9695,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 31521,
+        "byte_size": 33825,
         "word_count": 371,
         "h1_count": 1,
         "h2_count": 7,
@@ -9405,7 +9714,7 @@
         ]
       },
       "source_file": "dist/services/city-to-city-transfers/index.html",
-      "source_checksum": "446f8eeb9f859f2fa67ac8233f4d9f76a922105df303d91cc61e589722390959"
+      "source_checksum": "c483980bbd17ba08828359a4839157dfb22c6d573bc57447c0e79fea6922922a"
     },
     {
       "path": "/services/family-airport-transfers",
@@ -9424,12 +9733,12 @@
       "h1": "Family Airport Transfers",
       "seo": {
         "seo_title": "Family Airport Transfers – MPV & Estate Taxis | GO CAB UK",
-        "meta_description": "Book spacious estate cars and 6, 7, or 8 seater MPVs for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
+        "meta_description": "Book spacious estate cars, MPV 6, MPV 7, and 8 seater minibuses for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
         "canonical_url": "https://gocabuk.co.uk/services/family-airport-transfers",
         "robots_index": "index",
         "robots_follow": "follow",
         "og_title": "Family Airport Transfers – MPV & Estate Taxis | GO CAB UK",
-        "og_description": "Book spacious estate cars and 6, 7, or 8 seater MPVs for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
+        "og_description": "Book spacious estate cars, MPV 6, MPV 7, and 8 seater minibuses for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
         "og_image_url": "https://gocabuk.co.uk/src/assets/images/fleet_mpv7_1797707585476.jpg",
         "breadcrumb_label": "Family Airport Transfers",
         "schema_json": {
@@ -9438,7 +9747,7 @@
             {
               "@type": "Service",
               "name": "Family Airport Transfers",
-              "description": "Book spacious estate cars and 6, 7, or 8 seater MPVs for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
+              "description": "Book spacious estate cars, MPV 6, MPV 7, and 8 seater minibuses for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.",
               "url": "https://gocabuk.co.uk/services/family-airport-transfers",
               "provider": {
                 "@type": "Organization",
@@ -9511,7 +9820,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 30557,
+        "byte_size": 32632,
         "word_count": 406,
         "h1_count": 1,
         "h2_count": 6,
@@ -9530,7 +9839,7 @@
         ]
       },
       "source_file": "dist/services/family-airport-transfers/index.html",
-      "source_checksum": "e6cb90691c54e709e02883de334c0847f8c812f8ce8c40f0420cc7d76109bfbd"
+      "source_checksum": "be4a461c6d1b457062c8f7733d1a6cad0f61a573e8d8c4803ef61c8f82809c52"
     },
     {
       "path": "/services/long-distance-transfers",
@@ -9642,7 +9951,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 32159,
+        "byte_size": 34522,
         "word_count": 428,
         "h1_count": 1,
         "h2_count": 7,
@@ -9661,7 +9970,7 @@
         ]
       },
       "source_file": "dist/services/long-distance-transfers/index.html",
-      "source_checksum": "cac9ba803807dcb7399a656b56add2f57568447a57b83d3bbf407db060566305"
+      "source_checksum": "f53b1c2814b85a6a296e3c07518482e8dfffb1e49af42700347ec1a9c59eb897"
     },
     {
       "path": "/services/private-taxi-transfers",
@@ -9769,7 +10078,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 30590,
+        "byte_size": 32813,
         "word_count": 380,
         "h1_count": 1,
         "h2_count": 7,
@@ -9788,7 +10097,7 @@
         ]
       },
       "source_file": "dist/services/private-taxi-transfers/index.html",
-      "source_checksum": "4a53fff74850167c0feacfc7e65ae1a925ebafd65d3d9d466bc42b9ed236018f"
+      "source_checksum": "975654043344e733be93c0da81e81dd0119de7a3fd4a5e90911de3e781f85d23"
     },
     {
       "path": "/stansted-airport-transfers/",
@@ -9897,7 +10206,7 @@
                   "name": "Which vehicle fits a family of five travelling to Stansted with checked bags?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Choose MPV 6, 7, or 8 Seater (or select vehicle recommendation) and enter exact checked suitcases, hand luggage, and pushchair details so we verify space manually before quoting."
+                    "text": "Choose MPV 6, MPV 7 Seater, or 8 Seater Minibus (or select vehicle recommendation) and enter exact checked suitcases, hand luggage, and pushchair details so we verify space manually before quoting."
                   }
                 }
               ]
@@ -9962,7 +10271,7 @@
         ]
       },
       "stats": {
-        "byte_size": 55855,
+        "byte_size": 58717,
         "word_count": 1726,
         "h1_count": 1,
         "h2_count": 13,
@@ -9981,7 +10290,7 @@
         ]
       },
       "source_file": "dist/stansted-airport-transfers/index.html",
-      "source_checksum": "1b13abda2efb59733c35813048f4a414c448bfd01467f5e2e741995b793ae8cb"
+      "source_checksum": "8f8ae1b1b11665ad354627e84aa204c15156e417036b0b6b3afdb2029ef6cd5e"
     },
     {
       "path": "/terms-and-conditions",
@@ -10030,7 +10339,7 @@
         "picture_srcsets": []
       },
       "stats": {
-        "byte_size": 12253,
+        "byte_size": 12225,
         "word_count": 187,
         "h1_count": 1,
         "h2_count": 5,
@@ -10047,7 +10356,7 @@
         ]
       },
       "source_file": "dist/terms-and-conditions/index.html",
-      "source_checksum": "15bbdbc080ee8d3680c816f9a604f0df400d384f0312d97a9ad34385cded1bf7"
+      "source_checksum": "877e520984304f03a83f53221dd0d2e4687576d4514b53da39d78cd65eea714e"
     }
   ]
 }

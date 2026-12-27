@@ -139,11 +139,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 [overflow-anchor:none]">
         {children}
       </main>
 
-      <footer className="border-t border-[#DCE3EA] bg-[#10243A] text-white">
+      <footer className="border-t border-[#DCE3EA] bg-[#10243A] text-white [overflow-anchor:none]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>

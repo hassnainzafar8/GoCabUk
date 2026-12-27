@@ -199,7 +199,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
                   to="/our-fleet"
                   className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
                 >
-                  Compare saloon, estate &amp; MPV vehicles for this route
+                  Compare saloon, executive, estate &amp; MPV vehicles for this route
                 </Link>
               </div>
             </section>

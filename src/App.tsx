@@ -6,7 +6,7 @@ import { DESTINATIONS } from './data/destinations';
 import { ROUTES } from './data/routes';
 import { SERVICES } from './data/services';
 import HomePage from './pages/HomePage';
-import { RouterProvider, useRouter } from './router/RouterContext';
+import { RouterProvider, scrollPageToTopInstant, useRouter } from './router/RouterContext';
 import type { AirportPageData } from './types/booking';
 
 // Shared dynamic import loaders so the initial prerendered route can be resolved
@@ -17,6 +17,7 @@ const loadBirminghamAirportPage = () => import('./pages/BirminghamAirportPage');
 const loadBristolAirportPage = () => import('./pages/BristolAirportPage');
 const loadHeathrowAirportPage = () => import('./pages/HeathrowAirportPage');
 const loadDestinationsHubPage = () => import('./pages/DestinationsHubPage');
+const loadBirminghamDestinationPage = () => import('./pages/BirminghamDestinationPage');
 const loadDestinationDetailPage = () => import('./pages/DestinationDetailPage');
 const loadRouteDetailPage = () => import('./pages/RouteDetailPage');
 const loadServicesHubPage = () => import('./pages/ServicesHubPage');
@@ -35,6 +36,7 @@ const BirminghamAirportPage = lazy(loadBirminghamAirportPage);
 const BristolAirportPage = lazy(loadBristolAirportPage);
 const HeathrowAirportPage = lazy(loadHeathrowAirportPage);
 const DestinationsHubPage = lazy(loadDestinationsHubPage);
+const BirminghamDestinationPage = lazy(loadBirminghamDestinationPage);
 const DestinationDetailPage = lazy(loadDestinationDetailPage);
 const RouteDetailPage = lazy(loadRouteDetailPage);
 const ServicesHubPage = lazy(loadServicesHubPage);
@@ -125,6 +127,10 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
     }
   }
 
+  if (pathname === '/destinations/birmingham') {
+    return { pathname, Component: (await loadBirminghamDestinationPage()).default };
+  }
+
   if (pathname.startsWith('/destinations/')) {
     const slug = pathname.slice('/destinations/'.length);
     if (DESTINATIONS.some((d) => d.slug === slug)) {
@@ -185,7 +191,7 @@ function LegacyAirportRedirect({
 
 function PageFallback() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-busy="true">
+    <div className="mx-auto min-h-screen max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-busy="true">
       <div className="h-6 w-48 rounded bg-[#F3F6F8]" />
       <div className="mt-4 h-10 w-3/4 max-w-xl rounded bg-[#F3F6F8]" />
       <div className="mt-4 h-4 w-full max-w-2xl rounded bg-[#F3F6F8]" />
@@ -193,8 +199,22 @@ function PageFallback() {
   );
 }
 
+function ScrollOnRouteReady({ pathname, hash }: { pathname: string; hash: string }) {
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    scrollPageToTopInstant();
+  }, [pathname, hash]);
+  return null;
+}
+
 function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null }) {
-  const { pathname } = useRouter();
+  const { pathname, hash } = useRouter();
   const isPreloaded = preloadedRoute && preloadedRoute.pathname === pathname;
   const Preloaded = isPreloaded ? preloadedRoute.Component : null;
 
@@ -250,6 +270,10 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
       if (airport) return <LegacyAirportRedirect airport={airport} preloaded={preloadedRoute} />;
     }
 
+    if (pathname === '/destinations/birmingham') {
+      return Preloaded ? <Preloaded /> : <BirminghamDestinationPage />;
+    }
+
     if (pathname.startsWith('/destinations/')) {
       const slug = pathname.slice('/destinations/'.length);
       const destination = DESTINATIONS.find((d) => d.slug === slug);
@@ -283,7 +307,14 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
 
   return (
     <Layout>
-      {Preloaded ? renderPage() : <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>}
+      {Preloaded ? (
+        renderPage()
+      ) : (
+        <Suspense fallback={<PageFallback />}>
+          {renderPage()}
+          <ScrollOnRouteReady pathname={pathname} hash={hash} />
+        </Suspense>
+      )}
     </Layout>
   );
 }

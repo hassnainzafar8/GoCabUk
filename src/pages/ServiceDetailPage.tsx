@@ -164,17 +164,19 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
             <section>
               <h2 className="text-xl font-semibold text-[#10243A]">Typical Vehicle Options</h2>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <ul className="mt-3 space-y-2 text-sm">
                 {recommendedFleet.map((v) => (
-                  <Link
-                    key={v.id}
-                    to={`/book?vehicle=${v.id}`}
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                  >
-                    {v.name} (up to {v.maxPassengers} pax)
-                  </Link>
+                  <li key={v.id} className="text-[#506072]">
+                    <Link
+                      to={`/book?vehicle=${v.id}`}
+                      className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                    >
+                      {v.name}
+                    </Link>
+                    {v.capacityNote ? ` — ${v.capacityNote}` : ` (up to ${v.maxPassengers} pax)`}
+                  </li>
                 ))}
-              </div>
+              </ul>
               <p className="mt-3 text-sm text-[#506072]">
                 Compare passenger and luggage capacities across all vehicle classes on{' '}
                 <Link

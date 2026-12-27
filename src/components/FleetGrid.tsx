@@ -37,6 +37,9 @@ export function FleetGrid({
             <div className="relative aspect-[4/3] w-full bg-[#F3F6F8] overflow-hidden">
               {!failed ? (
                 <picture>
+                  {vehicle.imageAvifSrc && (
+                    <source type="image/avif" srcSet={vehicle.imageAvifSrc} />
+                  )}
                   <source type="image/webp" srcSet={vehicle.imageWebpSrc} />
                   <img
                     src={vehicle.imageSrc}
@@ -60,12 +63,16 @@ export function FleetGrid({
 
             <div className="flex flex-1 flex-col p-5">
               <HeadingTag className="text-lg font-semibold text-[#10243A]">{vehicle.name}</HeadingTag>
-              <p className="mt-1.5 text-sm text-[#506072] tabular-nums">
-                Up to {vehicle.maxPassengers} passengers
-                <span aria-hidden="true"> · </span>
-                {vehicle.maxSuitcases} suitcases
-                <span aria-hidden="true"> · </span>
-                {vehicle.maxHandLuggage} hand bags
+              <p className="mt-1.5 text-sm text-[#506072] leading-snug">
+                {vehicle.capacityNote ?? (
+                  <span className="tabular-nums">
+                    Up to {vehicle.maxPassengers} passengers
+                    <span aria-hidden="true"> · </span>
+                    {vehicle.maxSuitcases} suitcases
+                    <span aria-hidden="true"> · </span>
+                    {vehicle.maxHandLuggage} hand bags
+                  </span>
+                )}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#202B38]">
                 {compact ? vehicle.idealFor : vehicle.description}

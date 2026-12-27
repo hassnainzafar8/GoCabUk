@@ -93,14 +93,24 @@ export function BookingForm({
     [vehiclePreference]
   );
 
-  // Non-blocking advisory when luggage exceeds typical guide capacity (boot space varies with seating)
+  // Non-blocking advisory when passengers + checked suitcases exceed typical guide capacity
   const luggageAdvisory = useMemo(() => {
     if (!selectedVehicle) return '';
+    if (
+      (selectedVehicle.id === 'saloon' || selectedVehicle.id === 'executive') &&
+      passengers === 4 &&
+      suitcases > 0
+    ) {
+      return `${selectedVehicle.name}: ${selectedVehicle.capacityNote} Consider selecting an Estate, MPV 6, or "Recommend for my group" if carrying checked suitcases.`;
+    }
+    if (selectedVehicle.id === 'mpv-6' && passengers === 6 && suitcases > 0) {
+      return `${selectedVehicle.name}: ${selectedVehicle.capacityNote} Consider selecting a larger vehicle or "Recommend for my group" if carrying checked suitcases.`;
+    }
     const exceedsSuitcases = suitcases > selectedVehicle.maxSuitcases;
     const exceedsHand = handLuggage > selectedVehicle.maxHandLuggage;
     if (!exceedsSuitcases && !exceedsHand) return '';
-    return `${selectedVehicle.name} typically carries up to ${selectedVehicle.maxSuitcases} suitcases and ${selectedVehicle.maxHandLuggage} hand bags depending on seats occupied. Consider selecting a larger vehicle or "Recommend for my group", or note exact bag sizes below.`;
-  }, [selectedVehicle, suitcases, handLuggage]);
+    return `${selectedVehicle.name}: ${selectedVehicle.capacityNote ?? `Typically carries up to ${selectedVehicle.maxSuitcases} suitcases and ${selectedVehicle.maxHandLuggage} hand bags.`} Consider selecting a larger vehicle or "Recommend for my group", or note exact bag sizes below.`;
+  }, [selectedVehicle, passengers, suitcases, handLuggage]);
 
   const handleSwapLocations = () => {
     setPickupLocation(destination);
@@ -792,13 +802,17 @@ export function BookingForm({
             <option value="recommend">Recommend for my group</option>
             {FLEET_CATEGORIES.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.id === 'mpv-6'
-                  ? 'MPV 6 (up to 6 passengers)'
-                  : v.id === 'mpv-7'
-                    ? 'MPV 7 (up to 7 passengers)'
-                    : v.id === 'mpv-8'
-                      ? 'MPV 8 (up to 8 passengers)'
-                      : `${v.name} (up to ${v.maxPassengers} passengers)`}
+                {v.id === 'saloon'
+                  ? 'Saloon (up to 3 pax + 3 suitcases, or 4 + hand luggage)'
+                  : v.id === 'executive'
+                    ? 'Executive (up to 3 pax + 3 suitcases, or 4 + hand luggage)'
+                    : v.id === 'estate'
+                      ? 'Estate (up to 4 pax + 4 suitcases, 23kg max)'
+                      : v.id === 'mpv-6'
+                        ? 'MPV 6 (up to 5 pax + 5 suitcases, or 6 + hand luggage)'
+                        : v.id === 'mpv-7'
+                          ? 'MPV 7 (up to 7 passengers)'
+                          : '8 Seater Minibus (8 pax + up to 8 suitcases, 23kg max)'}
               </option>
             ))}
           </select>

@@ -24,7 +24,7 @@ export const SERVICES: ServicePageData[] = [
       'Optional flight number tracking noted when preparing your pickup plan',
       'Terminal pickup instructions and operator contact details issued after confirmation',
     ],
-    suggestedVehicles: ['saloon', 'estate', 'mpv-6', 'mpv-7', 'mpv-8'],
+    suggestedVehicles: ['saloon', 'executive', 'estate', 'mpv-6', 'mpv-7', 'mpv-8'],
     processSteps: [
       {
         step: '01',
@@ -102,9 +102,9 @@ export const SERVICES: ServicePageData[] = [
       'Simple one-way or return journey enquiry form',
       'Fixed-fare quotation confirmed before dispatch',
       'Honest coverage checks for local and regional pickups',
-      'Choice of saloon, estate, or MPV seating',
+      'Choice of saloon, executive, estate, or MPV seating',
     ],
-    suggestedVehicles: ['saloon', 'estate', 'mpv-6'],
+    suggestedVehicles: ['saloon', 'executive', 'estate', 'mpv-6'],
     faqs: [
       {
         question: 'Is GO CAB UK a metered street-hail taxi service?',
@@ -136,7 +136,7 @@ export const SERVICES: ServicePageData[] = [
       'Estate and MPV options for heavy luggage loads',
       'Flexible departure times arranged around your schedule',
     ],
-    suggestedVehicles: ['saloon', 'estate', 'mpv-6', 'mpv-7', 'mpv-8'],
+    suggestedVehicles: ['saloon', 'executive', 'estate', 'mpv-6', 'mpv-7', 'mpv-8'],
     faqs: [
       {
         question: 'Can we request a rest stop during a long-distance drive?',
@@ -168,7 +168,7 @@ export const SERVICES: ServicePageData[] = [
       'Optional additional stops noted during quotation',
       'Direct journey fulfilment using our own fleet, subject to availability',
     ],
-    suggestedVehicles: ['saloon', 'estate', 'mpv-6', 'mpv-7'],
+    suggestedVehicles: ['saloon', 'executive', 'estate', 'mpv-6', 'mpv-7'],
     faqs: [
       {
         question: 'Can I book a return city-to-city trip on a different day?',
@@ -181,11 +181,11 @@ export const SERVICES: ServicePageData[] = [
     slug: 'family-airport-transfers',
     title: 'Family Airport Transfers',
     shortDescription:
-      'Spacious estate cars and 6 to 8 seater MPVs suited for children, pushchairs, and holiday luggage.',
+      'Spacious estate cars, MPVs, and 8 seater minibuses suited for children, pushchairs, and holiday luggage.',
     h1: 'Family Airport Transfers',
     seoTitle: 'Family Airport Transfers – MPV & Estate Taxis | GO CAB UK',
     metaDescription:
-      'Book spacious estate cars and 6, 7, or 8 seater MPVs for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.',
+      'Book spacious estate cars, MPV 6, MPV 7, and 8 seater minibuses for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.',
     intro:
       'Keeping the whole family, cabin bags, checked suitcases, and a folding buggy together makes the start and end of a holiday far less stressful. Tell us your exact group and luggage details so we can recommend the right vehicle size.',
     whoItSuits: [
@@ -195,7 +195,7 @@ export const SERVICES: ServicePageData[] = [
       'Long-haul trips with larger suitcase allowances',
     ],
     includedHighlights: [
-      'Estate, MPV 6, MPV 7, and MPV 8 categories available where covered',
+      'Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus categories available where covered',
       'Space check performed manually before quotation',
       'Child seat requirements can be requested in advance (subject to availability)',
       'Direct kerb-to-door convenience at both ends of your flight',

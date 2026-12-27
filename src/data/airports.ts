@@ -135,7 +135,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Which vehicle size should I pick for Heathrow private hire with suitcases?',
         answer:
-          'A Saloon fits 4 passengers and 2 suitcases; an Estate holds 4 passengers and 4 suitcases. MPV 6, 7, or 8 seaters suit larger groups or extra bags. If unsure, choose vehicle recommendation and list bulky items.',
+          'A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage; an Estate holds up to 4 passengers plus 4 standard suitcases (23kg max). MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles suit larger groups or extra bags. If unsure, choose vehicle recommendation and list bulky items.',
       },
     ],
   },
@@ -204,7 +204,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Choosing the Right Vehicle & Booking Process',
         paragraphs: [
-          'A Saloon suits up to 4 passengers and 2 suitcases, ideal for short city breaks or solo business flyers. An Estate accommodates up to 4 passengers and 4 suitcases, while MPV 6, 7, and 8 seater vehicles let larger families keep everyone, checked bags, and folding pushchairs together.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage—ideal for short city breaks or solo business flyers. An Estate accommodates up to 4 passengers plus 4 standard suitcases (23kg max), while MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles let larger families keep everyone, checked bags, and folding pushchairs together.',
           'Every enquiry is reviewed manually so our team can confirm vehicle space, fleet availability, and any airport charges before emailing your fixed-fare written quotation. No payment is taken on enquiry.',
         ],
       },
@@ -335,7 +335,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Vehicle Categories & Manual Quotation Process',
         paragraphs: [
-          'Low-cost European flights often mix light weekend bags with family holiday suitcases. A Saloon fits up to 4 passengers and 2 suitcases; an Estate holds up to 4 passengers and 4 suitcases. MPV 6, 7, and 8 seater vehicles suit families, ski bags, or larger groups travelling together.',
+          'Low-cost European flights often mix light weekend bags with family holiday suitcases. A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage; an Estate holds up to 4 passengers plus 4 standard suitcases (23kg max). MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles suit families, ski bags, or larger groups travelling together.',
           'Submit your date, flight number, passenger count, and luggage total for a manually reviewed fixed-fare written quotation. No payment is taken on enquiry.',
         ],
       },
@@ -392,7 +392,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Which vehicle should I choose for holiday suitcases and pushchairs?',
         answer:
-          'A Saloon suits up to 2 suitcases, while an Estate carries up to 4. Choose an MPV 6, 7, or 8 seater — or select vehicle recommendation — if carrying pushchairs, ski gear, or multiple large cases.',
+          'A Saloon or Executive car carries up to 3 standard suitcases (23kg max) with 3 passengers (or 4 with hand luggage), while an Estate carries up to 4 standard suitcases with 4 passengers. Choose an MPV 6, MPV 7, or 8 Seater Minibus — or select vehicle recommendation — if carrying pushchairs, ski gear, or multiple large cases.',
       },
     ],
   },
@@ -454,7 +454,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Vehicle Suitability & Booking Confirmation',
         paragraphs: [
-          'Choose a Saloon for up to 4 passengers and 2 suitcases, an Estate for up to 4 passengers and 4 suitcases, or MPV 6, 7, and 8 seater vehicles for groups and extra bags. Note folding pushchairs or oversized luggage inside the enquiry form.',
+          'Choose a Saloon or Executive car for up to 3 passengers plus 3 standard suitcases (23kg max), or 4 with hand luggage; an Estate for up to 4 passengers plus 4 standard suitcases (23kg max); or an MPV 6, MPV 7, or 8 Seater Minibus for groups and extra bags. Note folding pushchairs or oversized luggage inside the enquiry form.',
           'Submitting an enquiry takes no payment. We review your terminal timing, postcode, and luggage count manually before emailing a fixed-fare written quotation.',
         ],
       },
@@ -510,7 +510,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Which vehicle fits a family of five travelling to Stansted with checked bags?',
         answer:
-          'Choose MPV 6, 7, or 8 Seater (or select vehicle recommendation) and enter exact checked suitcases, hand luggage, and pushchair details so we verify space manually before quoting.',
+          'Choose MPV 6, MPV 7 Seater, or 8 Seater Minibus (or select vehicle recommendation) and enter exact checked suitcases, hand luggage, and pushchair details so we verify space manually before quoting.',
       },
     ],
   },
@@ -571,7 +571,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Our Own Fleet, Vehicle Categories & Direct Booking',
         paragraphs: [
-          'GO CAB UK operates its own fleet and its own drivers—your booking is handled directly by us from quotation to completion. Choose a Saloon for up to 4 passengers and 2 suitcases, an Estate for up to 4 passengers and 4 suitcases, or an MPV 6, MPV 7, or MPV 8 when travelling with colleagues, family, or extra luggage.',
+          'GO CAB UK operates its own fleet and its own drivers—your booking is handled directly by us from quotation to completion. Choose a Saloon or Executive car for up to 3 passengers plus 3 standard suitcases (23kg max), or 4 with hand luggage; an Estate for up to 4 passengers plus 4 standard suitcases (23kg max); or an MPV 6, MPV 7, or 8 Seater Minibus when travelling with colleagues, family, or extra luggage.',
           'To get your airport transfer quote, enter your flight details, postcode, passenger count, and luggage above. We review every enquiry manually and send a clear written quotation; your booking is only confirmed once you accept the quote and receive confirmation from GO CAB UK. No payment is taken on enquiry.',
         ],
       },
@@ -625,7 +625,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Does GO CAB UK run London City transfers with its own fleet?',
         answer:
-          'Yes. GO CAB UK operates its own fleet with our own drivers and manages every enquiry, written quote, and confirmed booking directly. Choose from Saloon, Estate, MPV 6, MPV 7, or MPV 8 vehicles according to your passengers and luggage.',
+          'Yes. GO CAB UK operates its own fleet with our own drivers and manages every enquiry, written quote, and confirmed booking directly. Choose from Saloon, Executive, Estate, MPV 6, MPV 7, or 8 Seater Minibus vehicles according to your passengers and luggage.',
       },
     ],
   },
@@ -695,7 +695,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Vehicle Suitability & Quotation Process',
         paragraphs: [
-          'Long-haul and family flights through Manchester often involve extra bags or pushchairs. A Saloon fits up to 4 passengers and 2 suitcases; an Estate holds up to 4 passengers and 4 suitcases. MPV 6, 7, and 8 seater vehicles suit groups sharing a single transfer across the M56 or M62.',
+          'Long-haul and family flights through Manchester often involve extra bags or pushchairs. A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage; an Estate holds up to 4 passengers plus 4 standard suitcases (23kg max). MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles suit groups sharing a single transfer across the M56 or M62.',
           'Every request is reviewed manually to confirm operator availability, vehicle sizing, and any airport charges before emailing your fixed-fare written quote. No payment is taken on enquiry.',
         ],
       },
@@ -714,7 +714,7 @@ export const AIRPORTS: AirportPageData[] = [
         distanceNote: 'Approx. 36–53 road miles',
         corridor: 'M56 / M62 trans-Pennine corridor',
         description:
-          'Popular regional airport links for families, students, and small groups sharing a saloon, estate, or MPV vehicle.',
+          'Popular regional airport links for families, students, and small groups sharing a saloon, executive, estate, or MPV vehicle.',
         destinationPrefill: 'Liverpool',
       },
     ],
@@ -815,7 +815,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Choosing a Vehicle & Booking Enquiry Process',
         paragraphs: [
-          'A Saloon suits up to 4 passengers and 2 suitcases (business flyers or couples). An Estate provides space for up to 4 passengers and 4 suitcases, while MPV 6, 7, and 8 seater vehicles help families, holiday groups, or exhibition teams keep passengers and luggage together.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage (business flyers or couples). An Estate provides space for up to 4 passengers plus 4 standard suitcases (23kg max), while MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles help families, holiday groups, or exhibition teams keep passengers and luggage together.',
           'No payment is taken when submitting an enquiry. Our team checks fleet availability and vehicle capacity manually before emailing your written fixed-fare quotation.',
         ],
       },
@@ -934,7 +934,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Our Own Fleet, Vehicle Categories & Booking Process',
         paragraphs: [
-          'GO CAB UK is a direct transport company operating its own vehicles and drivers, managing every booking and customer conversation ourselves. Select a Saloon (up to 4 passengers, 2 suitcases), an Estate (up to 4 passengers, 4 suitcases), or an MPV 6, MPV 7, or MPV 8 for larger families and groups.',
+          'GO CAB UK is a direct transport company operating its own vehicles and drivers, managing every booking and customer conversation ourselves. Select a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max), or an MPV 6, MPV 7, or 8 Seater Minibus for larger families and groups.',
           'Use the enquiry form to book your airport transfer directly: share your flight number, postcode, passenger count, and luggage details. We send a written quotation after manual review, and your journey is confirmed only once you accept our quote and receive confirmation from GO CAB UK.',
         ],
       },
@@ -988,7 +988,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Which vehicle size should I choose for Bristol Airport holiday luggage?',
         answer:
-          'Choose a Saloon for up to 4 passengers and 2 suitcases, an Estate for up to 4 passengers and 4 suitcases, or an MPV 6, MPV 7, or MPV 8 when travelling with a family group, pushchairs, or extra checked bags.',
+          'Choose a Saloon or Executive car for up to 3 passengers plus 3 standard suitcases (23kg max), or 4 with hand luggage; an Estate for up to 4 passengers plus 4 standard suitcases (23kg max); or an MPV 6, MPV 7, or 8 Seater Minibus when travelling with a family group, pushchairs, or extra checked bags.',
       },
     ],
   },
@@ -1051,7 +1051,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Our Own Fleet, Vehicle Categories & Direct Booking',
         paragraphs: [
-          'When you contact GO CAB UK, you deal directly with us—our own vehicles, our own drivers, and our own customer support team. Select a Saloon (up to 4 passengers, 2 suitcases), an Estate (up to 4 passengers, 4 suitcases—helpful for golf bags or ski gear), or an MPV 6, MPV 7, or MPV 8 for families and touring groups.',
+          'When you contact GO CAB UK, you deal directly with us—our own vehicles, our own drivers, and our own customer support team. Select a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max—helpful for golf bags or ski gear), or an MPV 6, MPV 7, or 8 Seater Minibus for families and touring groups.',
           'Submit your journey details to get your airport transfer quote. There is no payment taken on enquiry and no automated instant pricing; our team reviews your details manually and sends a written quote, confirming your booking only after you accept.',
         ],
       },
@@ -1099,7 +1099,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Can we book an Estate or MPV for golf bags from Edinburgh Airport?',
         answer:
-          'Yes. List the exact count of golf bags alongside standard suitcases in the booking form so GO CAB UK quotes the right vehicle from our own fleet—such as an Estate, MPV 6, MPV 7, or MPV 8.',
+          'Yes. List the exact count of golf bags alongside standard suitcases in the booking form so GO CAB UK quotes the right vehicle from our own fleet—such as an Estate, MPV 6, MPV 7, or 8 Seater Minibus.',
       },
       {
         question: 'How does booking confirmation work for Edinburgh Airport transfers?',
@@ -1167,7 +1167,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         heading: 'Our Own Fleet, Vehicle Categories & Direct Booking',
         paragraphs: [
-          'Your Glasgow Airport transfer is arranged directly with GO CAB UK—our own fleet, our own drivers, and direct customer communication from enquiry to arrival. Choose a Saloon (up to 4 passengers, 2 suitcases), an Estate (up to 4 passengers, 4 suitcases), or an MPV 6, MPV 7, or MPV 8 for families and larger groups.',
+          'Your Glasgow Airport transfer is arranged directly with GO CAB UK—our own fleet, our own drivers, and direct customer communication from enquiry to arrival. Choose a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max), or an MPV 6, MPV 7, or 8 Seater Minibus for families and larger groups.',
           'To request your written quote, submit your pickup, destination, flight details, passenger count, and luggage in the form above. Your booking is confirmed once you accept our written quote and receive confirmation directly from GO CAB UK.',
         ],
       },
@@ -1220,7 +1220,7 @@ export const AIRPORTS: AirportPageData[] = [
       {
         question: 'Which vehicles are available for families and groups travelling through Glasgow?',
         answer:
-          'GO CAB UK operates its own fleet across five categories: Saloon, Estate, MPV 6, MPV 7, and MPV 8. Let us know your passenger numbers, suitcases, and any pushchairs or bulky bags so we recommend the right fit.',
+          'GO CAB UK operates its own fleet across six categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus. Let us know your passenger numbers, suitcases, and any pushchairs or bulky bags so we recommend the right fit.',
       },
     ],
   },

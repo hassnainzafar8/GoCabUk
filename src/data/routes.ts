@@ -61,7 +61,7 @@ export const ROUTES: RoutePageData[] = [
       {
         heading: 'Choosing a Vehicle for Your London Journey',
         paragraphs: [
-          'As a general guide, a Saloon suits up to 4 passengers with 2 suitcases, while an Estate accommodates up to 4 passengers with 4 suitcases. MPV 6, 7, and 8 seater vehicles help families and small groups keep everyone and all checked luggage together in one vehicle.',
+          'As a general guide, a Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate accommodates up to 4 passengers plus 4 standard suitcases (23kg max). MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, and 8 Seater Minibus vehicles help families and small groups keep everyone and all checked luggage together in one vehicle.',
           'All journeys are operated directly with the GO CAB UK fleet following a manual review of your enquiry. Nothing is charged when you request a quote.',
         ],
       },
@@ -168,7 +168,7 @@ export const ROUTES: RoutePageData[] = [
       {
         heading: 'Vehicle Suitability for Connecting Travellers',
         paragraphs: [
-          'Inter-airport flyers often carry full long-haul baggage allowances. A Saloon fits light luggage for up to 4 passengers (2 suitcases), while an Estate handles up to 4 passengers and 4 suitcases more comfortably. Families or groups should select MPV 6, 7, or 8 seater categories and note pushchairs or oversized bags.',
+          'Inter-airport flyers often carry full long-haul baggage allowances. A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate handles up to 4 passengers plus 4 standard suitcases (23kg max). Families or groups should select MPV 6, MPV 7, or 8 Seater Minibus categories and note pushchairs or oversized bags.',
           'Every enquiry is reviewed manually so our team can confirm fleet availability and email a written quotation stating known parking or drop-off fees before you commit.',
         ],
       },
@@ -280,7 +280,7 @@ export const ROUTES: RoutePageData[] = [
       {
         heading: 'Choosing a Vehicle for Onward International Flights',
         paragraphs: [
-          'Long-haul departures from Heathrow frequently involve larger suitcases, cabin bags, or family pushchairs. A Saloon fits up to 4 passengers and 2 suitcases, an Estate handles up to 4 passengers and 4 suitcases, and MPV 6, 7, or 8 seater categories suit bigger groups.',
+          'Long-haul departures from Heathrow frequently involve larger suitcases, cabin bags, or family pushchairs. A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage; an Estate handles up to 4 passengers plus 4 standard suitcases (23kg max); and MPV 6, MPV 7, or 8 Seater Minibus categories suit bigger groups.',
           'Submit your journey details to request a manual availability check and written fixed-fare quotation directly from GO CAB UK. No payment is taken on enquiry.',
         ],
       },
@@ -392,7 +392,7 @@ export const ROUTES: RoutePageData[] = [
       {
         heading: 'Vehicle Comfort & Luggage Capacity',
         paragraphs: [
-          'Space matters noticeably on a roughly 200-mile drive. A Saloon fits 1–4 passengers with up to 2 suitcases, though 2–3 passengers with lighter bags generally ride more comfortably over long motorway distances. Choose an Estate for extra suitcase space, or MPV 6, 7, and 8 seater vehicles for groups, families, and university move-in luggage.',
+          'Space matters noticeably on a roughly 200-mile drive. A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers with hand luggage only. Choose an Estate for up to 4 passengers plus 4 standard suitcases (23kg max), or MPV 6, MPV 7, and 8 Seater Minibus vehicles for groups, families, and university move-in luggage.',
           'Submit your journey details to request a manual fixed-fare written quotation with no payment taken upfront.',
         ],
       },
@@ -442,7 +442,7 @@ export const ROUTES: RoutePageData[] = [
       {
         question: 'Is an Estate or MPV recommended for student moves with boxes?',
         answer:
-          'Yes. Standard Saloon boots hold up to two suitcases. If travelling with extra bags, storage boxes, or bedding from Heathrow to Manchester halls, select Estate, an MPV category, or "Recommend the right vehicle" and list approximate items.',
+          'Yes. Standard Saloon boots hold up to 3 standard suitcases (23kg max) with up to 3 passengers. If travelling with 4 passengers and checked cases, extra bags, storage boxes, or bedding from Heathrow to Manchester halls, select Estate, an MPV category, 8 Seater Minibus, or "Recommend the right vehicle" and list approximate items.',
       },
       {
         question: 'Can I request a return quote from Manchester back to Heathrow?',
@@ -504,7 +504,7 @@ export const ROUTES: RoutePageData[] = [
       {
         heading: 'Choosing a Vehicle for Visitors, Students & Groups',
         paragraphs: [
-          'A Saloon suits couples or conference delegates with up to 2 suitcases (up to 4 passengers). An Estate gives extra boot capacity (up to 4 suitcases) for student term-start luggage or longer coastal stays. MPV 6, 7, and 8 seater vehicles let families, wedding guests, or group visitors travel together directly from Gatwick.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. An Estate gives extra boot capacity (up to 4 passengers plus 4 standard suitcases, 23kg max) for student term-start luggage or longer coastal stays. MPV 6, MPV 7, and 8 Seater Minibus vehicles let families, wedding guests, or group visitors travel together directly from Gatwick.',
           'Submit your travel details for a manual availability check and written fixed-fare quotation. No payment is taken on enquiry.',
         ],
       },

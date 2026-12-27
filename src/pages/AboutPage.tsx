@@ -3,11 +3,33 @@ import { buildBreadcrumbSchema, buildOrganizationSchema, SeoHead } from '../comp
 import { Link } from '../router/RouterContext';
 
 const VEHICLE_SUMMARY = [
-  { name: 'Saloon', detail: 'Ideal for everyday airport transfers and smaller groups.' },
-  { name: 'Estate', detail: 'Extra luggage space for passengers who need it.' },
-  { name: 'MPV 6', detail: 'Suitable for families and larger luggage requirements.' },
-  { name: 'MPV 7', detail: 'More space for group travel.' },
-  { name: 'MPV 8', detail: 'A practical option for larger groups.' },
+  {
+    name: 'Saloon',
+    detail:
+      'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage.',
+  },
+  {
+    name: 'Executive',
+    detail:
+      'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage.',
+  },
+  {
+    name: 'Estate',
+    detail: 'Up to 4 passengers plus 4 standard suitcases (23kg max).',
+  },
+  {
+    name: 'MPV 6',
+    detail:
+      'Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.',
+  },
+  {
+    name: 'MPV 7 Seater',
+    detail: 'Up to 7 passengers, 5 suitcases and 4 hand bags (luggage space varies with all 7 seats used).',
+  },
+  {
+    name: '8 Seater Minibus',
+    detail: '8 passengers plus up to 8 standard suitcases (23kg max).',
+  },
 ];
 
 const OTHER_AIRPORTS = [

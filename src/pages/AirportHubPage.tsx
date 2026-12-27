@@ -501,9 +501,9 @@ export default function AirportHubPage() {
             Choosing a Vehicle for Airport Transfers
           </h2>
           <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[#506072]">
-            For example, we offer saloon, estate and 6, 7 or 8 seater MPV categories. However, the
-            right choice depends on both passengers and luggage, so please list every large case
-            when you enquire. You can compare the options on{' '}
+            For example, we offer saloon, executive, estate, MPV 6, MPV 7 and 8 seater minibus
+            categories. However, the right choice depends on both passengers and luggage, so please
+            list every large case when you enquire. You can compare the options on{' '}
             <Link to="/our-fleet" className={INLINE_LINK}>
               our fleet
             </Link>{' '}

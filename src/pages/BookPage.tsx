@@ -7,6 +7,7 @@ import type { VehicleCategoryId } from '../types/booking';
 
 const ALLOWED_VEHICLES: VehicleCategoryId[] = [
   'saloon',
+  'executive',
   'estate',
   'mpv-6',
   'mpv-7',

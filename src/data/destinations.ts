@@ -50,7 +50,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Business, Family & Tourist Vehicle Selection',
         paragraphs: [
-          'A Saloon suits couples and solo business travellers with up to two checked suitcases, while an Estate provides extended boot room for extra bags or a folding pushchair. Groups travelling together to hotels or cruise departures can choose an MPV 6, 7, or 8 Seater to keep passengers and suitcases in one vehicle from the GO CAB UK fleet.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate holds up to 4 passengers plus 4 standard suitcases (23kg max). Groups travelling together to hotels or cruise departures can choose an MPV 6 (up to 5 passengers plus 5 suitcases, or 6 with hand luggage), MPV 7, or 8 Seater Minibus (8 passengers plus up to 8 suitcases, 23kg max) to keep passengers and luggage in one vehicle from the GO CAB UK fleet.',
           'Add child seat notes, bulky equipment, or exact suitcase counts in the enquiry form so our team recommends the most practical vehicle inside your written quote.',
         ],
       },
@@ -137,7 +137,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Student, Business & Group Vehicle Choices',
         paragraphs: [
-          'Students arriving with trunks and cabin bags often find an Estate more practical than a standard Saloon, while travelling families and project teams frequently request an MPV 6, 7, or 8 Seater to share one vehicle. Always list your exact number of large suitcases and hand luggage pieces when submitting your enquiry.',
+          'Students arriving with trunks and cabin bags often find an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max) more practical than a standard Saloon or Executive car, while travelling families and project teams frequently request an MPV 6, MPV 7, or 8 Seater Minibus to share one vehicle. Always list your exact number of large suitcases and hand luggage pieces when submitting your enquiry.',
           'Early-morning football or concert weekends can tighten motorway access around Trafford and Salford Quays, so sharing hotel check-out or flight check-in details helps our team suggest practical pickup timing when planning your trip.',
           'Because we do not offer instant automated estimates, every Manchester request is reviewed directly by our team to confirm fleet availability and issue a clear fixed-fare quote before booking.',
         ],
@@ -148,9 +148,9 @@ export const DESTINATIONS: DestinationPageData[] = [
     includeCorporateLink: true,
     faqs: [
       {
-        question: 'Can groups request an 8-seater MPV in Manchester?',
+        question: 'Can groups request an 8 Seater Minibus in Manchester?',
         answer:
-          'Yes. Select MPV 8 Seater and enter your passenger and suitcase count so our team can confirm vehicle availability across our own fleet.',
+          'Yes. Select 8 Seater Minibus (8 passengers plus up to 8 standard suitcases, 23kg max) and enter your passenger and suitcase count so our team can confirm vehicle availability across our own fleet.',
       },
       {
         question: 'Do you handle direct transfers between Manchester and Heathrow Airport?',
@@ -213,7 +213,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Choosing Vehicles for Exhibition & Group Travel',
         paragraphs: [
-          'Exhibitors travelling with display cases, banners, and sample bags should select an Estate or MPV rather than a standard Saloon. Larger families and corporate teams can request an MPV 6, 7, or 8 Seater so colleagues and suitcases travel together comfortably in one vehicle from our own fleet.',
+          'Exhibitors travelling with display cases, banners, and sample bags should select an Estate or MPV rather than a standard Saloon. Larger families and corporate teams can request an MPV 6, MPV 7, or 8 Seater Minibus so colleagues and suitcases travel together comfortably in one vehicle from our own fleet.',
           'Provide full dimensions or item notes in the additional requirements field so GO CAB UK confirms a genuinely suitable vehicle before issuing your written quote.',
         ],
       },
@@ -300,7 +300,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Choosing Vehicles for Families, Students & Groups',
         paragraphs: [
-          'A standard Saloon handles solo travellers and couples with light bags, while an Estate provides extra room for cruise luggage or term-time packing. Larger families and corporate parties can request an MPV 6, 7, or 8 Seater to stay together in one GO CAB UK vehicle.',
+          'A Saloon or Executive car carries up to 3 passengers plus 3 standard suitcases (23kg max), or 4 with hand luggage, while an Estate provides room for up to 4 passengers plus 4 standard suitcases (23kg max). Larger families and corporate parties can request an MPV 6, MPV 7, or 8 Seater Minibus to stay together in one GO CAB UK vehicle.',
           'Note child seats, mobility aids, or bulky suitcases in the enquiry form so our team recommends the right vehicle inside your written quotation. Return flights and multi-leg trips can be submitted together in a single request.',
         ],
       },
@@ -375,7 +375,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicle & Luggage Planning for Groups & Students',
         paragraphs: [
-          'Solo executives with cabin bags typically choose a Saloon, whereas students moving halls or families packing for long-haul flights benefit from an Estate’s deeper boot. For teams, sports groups, and larger families, an MPV 6, 7, or 8 Seater keeps everyone and their suitcases together in a single vehicle.',
+          'Solo executives with cabin bags typically choose a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), whereas students moving halls or families packing for long-haul flights benefit from an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max). For teams, sports groups, and larger families, an MPV 6, MPV 7, or 8 Seater Minibus keeps everyone and their suitcases together in a single vehicle.',
           'Adding notes about oversized boxes, pushchairs, or extra hand luggage helps GO CAB UK quote an accurately sized vehicle from the outset. Early advance requests are especially sensible during graduation weeks, major Headingley fixtures, and holiday travel peaks.',
           'When coordinating outbound and return flights together, enter both travel dates in a single return enquiry so our team reviews fleet availability and issues one clear written quotation with no payment taken up front.',
         ],
@@ -458,7 +458,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Practical Vehicle Choices for Luggage & Groups',
         paragraphs: [
-          'Holidaymakers, university students, and business teams often underestimate suitcase space when booking standard cars. Choose a Saloon for light luggage, an Estate for extra suitcases or a pushchair, or an MPV 6, 7, or 8 Seater to keep the whole party in one GO CAB UK vehicle.',
+          'Holidaymakers, university students, and business teams often underestimate suitcase space when booking standard cars. Choose a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max), or an MPV 6, MPV 7, or 8 Seater Minibus to keep the whole party in one GO CAB UK vehicle.',
           'Direct enquiries are reviewed manually by our team, who check fleet availability, note any relevant urban zone access rules, and return a clear written quotation before you commit.',
           'If you are unsure which category fits best, select the option for our team to recommend a vehicle and include accurate passenger, suitcase, and hand-luggage counts.',
         ],
@@ -488,7 +488,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         question: 'Can families book a single MPV from Bristol to Heathrow Airport?',
         answer:
-          'Yes. Request an MPV 6, 7, or 8 Seater and enter exact passenger and suitcase numbers so our team can match a suitable vehicle from our own fleet.',
+          'Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and enter exact passenger and suitcase numbers so our team can match a suitable vehicle from our own fleet.',
       },
     ],
   },
@@ -541,7 +541,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Luggage Planning for Students & Visiting Families',
         paragraphs: [
-          'International students moving into Oxford halls often travel with oversized trunks, garment bags, and cabin cases that exceed a standard Saloon boot. An Estate handles extra checked luggage comfortably for up to four passengers, while visiting families can book an MPV 6, 7, or 8 Seater to stay together in one vehicle.',
+          'International students moving into Oxford halls often travel with oversized trunks, garment bags, and cabin cases that exceed a standard Saloon boot. An Estate handles up to 4 passengers plus 4 standard suitcases (23kg max), while visiting families can book an MPV 6, MPV 7, or 8 Seater Minibus to stay together in one vehicle.',
           'Always note extra boxes, musical instruments, or folding pushchairs when requesting your direct written quote from GO CAB UK. No payment is taken until you review and accept the quotation.',
         ],
       },
@@ -623,7 +623,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicles for Academic, Business & Family Journeys',
         paragraphs: [
-          'Select a Saloon for light business bags, an Estate for extra term-time suitcases, or an MPV 6, 7, or 8 Seater for family groups and conference teams sharing one vehicle from our own fleet. Every request receives a manual review and clear written quotation before confirmation.',
+          'Select a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max), or an MPV 6, MPV 7, or 8 Seater Minibus for family groups and conference teams sharing one vehicle from our own fleet. Every request receives a manual review and clear written quotation before confirmation.',
           'When travelling during busy university arrival weekends, May Week, or international symposiums, share your preferred pickup window and flight details early so our team can check vehicle availability across our own fleet.',
           'Include child seat notes, extra luggage counts, and return flight numbers in a single enquiry when booking both outbound and landing legs together.',
         ],
@@ -646,7 +646,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         question: 'Can colleagues travelling from Cambridge science parks share an MPV?',
         answer:
-          'Yes. Request an MPV 6, 7, or 8 Seater and enter passenger and suitcase counts so our team can confirm fleet availability and prepare a single written quotation.',
+          'Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and enter passenger and suitcase counts so our team can confirm fleet availability and prepare a single written quotation.',
       },
     ],
   },
@@ -699,7 +699,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicle Guidance for Student, Family & Group Trips',
         paragraphs: [
-          'A Saloon suits one to four passengers travelling light, while an Estate accommodates extra suitcases for extended stays or university moves. Families and colleagues travelling together frequently select an MPV 6, 7, or 8 Seater so everyone shares a single vehicle from the GO CAB UK fleet.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate accommodates up to 4 passengers plus 4 standard suitcases (23kg max). Families and colleagues travelling together frequently select an MPV 6, MPV 7, or 8 Seater Minibus so everyone shares a single vehicle from the GO CAB UK fleet.',
           'Submitting accurate passenger, checked-suitcase, and hand-luggage totals allows our team to confirm the right category inside your written quotation. Advance enquiries are especially helpful during September arrivals, graduation weekends, and school holiday departures.',
           'If your group is travelling from multiple addresses in Nottingham or Beeston, mention each pickup postcode inside the additional notes box so our team plans the route and confirms vehicle availability accurately.',
         ],
@@ -719,7 +719,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         question: 'Do you handle group enquiries from Nottingham?',
         answer:
-          'Yes. Request an MPV 6, 7 or 8 Seater and share exact luggage counts for an accurate manual quotation.',
+          'Yes. Request an MPV 6, MPV 7, or 8 Seater Minibus and share exact luggage counts for an accurate manual quotation.',
       },
       {
         question: 'Can I request a direct Nottingham to Heathrow Airport transfer?',
@@ -782,7 +782,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Selecting the Right Vehicle for Luggage & Groups',
         paragraphs: [
-          'Choose a Saloon for light business or couple travel, or an Estate when carrying extra suitcases, folding buggies, or student boxes. Larger families, sports parties, and travelling colleagues can request an MPV 6, 7, or 8 Seater to keep passengers and checked bags together in one vehicle from our own fleet.',
+          'Choose a Saloon or Executive car (up to 3 passengers plus 3 standard suitcases, or 4 with hand luggage), or an Estate (up to 4 passengers plus 4 standard suitcases, 23kg max) when carrying extra bags, folding buggies, or student boxes. Larger families, sports parties, and travelling colleagues can request an MPV 6, MPV 7, or 8 Seater Minibus to keep passengers and checked bags together in one vehicle from our own fleet.',
           'Let our team know about return flights or oversized items inside the enquiry form so your direct written quote covers everything clearly. No card payment is taken on enquiry, and confirmed pickups come directly from GO CAB UK with clear meeting instructions.',
         ],
       },
@@ -869,7 +869,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicle Choices for Cross-Border & Group Travel',
         paragraphs: [
-          'Standard Saloon cars suit solo travellers and couples travelling with light bags, while an Estate accommodates extra suitcases for extended trips or university terms. Groups, families, and corporate teams can select an MPV 6, 7, or 8 Seater to travel together in one vehicle from our own fleet.',
+          'Saloon and Executive cars carry up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate accommodates up to 4 passengers plus 4 standard suitcases (23kg max). Groups, families, and corporate teams can select an MPV 6, MPV 7, or 8 Seater Minibus to travel together in one vehicle from our own fleet.',
           'Note child seats, extra boxes, or stadium event timings in your enquiry form so GO CAB UK quotes an accurately matched vehicle with no hidden guesswork. Return Wales-to-England itineraries can be submitted in one request so both travel dates are confirmed in writing together.',
         ],
       },
@@ -956,7 +956,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicle Guidance for Luggage, Festivals & Groups',
         paragraphs: [
-          'A Saloon suits solo travellers and couples with cabin bags or light luggage, while an Estate provides welcome boot depth for extra suitcases or academic trunks. Visiting families, wedding guests, and golf groups carrying clubs frequently select an MPV 6, 7, or 8 Seater to travel together in one GO CAB UK vehicle.',
+          'A Saloon or Executive car suits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate handles up to 4 passengers plus 4 standard suitcases (23kg max). Visiting families, wedding guests, and golf groups carrying clubs frequently select an MPV 6, MPV 7, or 8 Seater Minibus to travel together in one GO CAB UK vehicle.',
           'During peak summer festival periods and holiday weekends, submitting enquiries well ahead helps our team review availability across our own fleet.',
           'Include exact counts for checked suitcases, golf bags, and hand luggage—along with return flight numbers if needed—so your direct written quotation reflects a vehicle that fits everything comfortably.',
         ],
@@ -985,7 +985,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         question: 'Can groups request an MPV for golf bags or Heathrow long-distance enquiries?',
         answer:
-          'Yes. Select MPV 6, 7, or 8 Seater and note golf clubs, suitcases, and your exact destination (including Heathrow Airport) so our team can check fleet availability and send a written quotation.',
+          'Yes. Select MPV 6, MPV 7, or 8 Seater Minibus and note golf clubs, suitcases, and your exact destination (including Heathrow Airport) so our team can check fleet availability and send a written quotation.',
       },
     ],
   },
@@ -1038,7 +1038,7 @@ export const DESTINATIONS: DestinationPageData[] = [
       {
         heading: 'Vehicle Selection for Families, Students & Touring',
         paragraphs: [
-          'A Saloon fits couples and solo executives with light cabin luggage, while an Estate provides extra boot capacity for student trunks or extended stays. Larger families, concert visitors, and touring parties can book an MPV 6, 7, or 8 Seater to share one vehicle from the GO CAB UK fleet.',
+          'A Saloon or Executive car fits up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage, while an Estate provides up to 4 passengers plus 4 standard suitcases (23kg max). Larger families, concert visitors, and touring parties can book an MPV 6, MPV 7, or 8 Seater Minibus to share one vehicle from the GO CAB UK fleet.',
           'Adding child seat notes, sports equipment, or exact suitcase totals in the enquiry form helps our team prepare an accurate written quote before confirmation.',
           'If you are unsure which category best suits your party, select the option for our team to recommend a vehicle and share your pickup postcode, airport terminal, and luggage list directly.',
         ],
