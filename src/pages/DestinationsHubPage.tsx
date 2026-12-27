@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -15,6 +15,8 @@ const HERO_IMAGE_ALT = 'Dark blue saloon at a UK airport arrivals area for an ai
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+const FOCUS_RING_DARK =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243A]';
 
 interface AirportCellItem {
   label: string;
@@ -187,7 +189,7 @@ const REGION_GROUPS: ReadonlyArray<RegionGroup> = [
     id: 'northern-england',
     heading: 'Northern England airport transfer destinations',
     jumpLabel: 'Northern England',
-    cols: 'sm:grid-cols-2 lg:grid-cols-3',
+    cols: 'sm:grid-cols-2',
     cities: [
       {
         name: 'Manchester',
@@ -342,15 +344,15 @@ export default function DestinationsHubPage() {
 
       {/* Hero */}
       <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Destinations' }]} />
 
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="mt-2 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+              <h1 className="text-balance text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.625rem] lg:leading-[1.12]">
                 Airport Transfer Destinations Across the UK
               </h1>
-              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
+              <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#202B38] sm:text-[1.0625rem]">
                 GO CAB UK arranges private hire for 13 cities in England, Wales and Scotland, using
                 its own fleet and drivers. Below, our airport transfer destinations are grouped by
                 region, so you can find your city, see which airports usually serve it and open the
@@ -358,16 +360,16 @@ export default function DestinationsHubPage() {
                 depends on your flight.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                 <Link
                   to="/book"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Request a written quote
                 </Link>
                 <a
                   href="#cities"
-                  className={`inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-semibold text-[#10243A] underline underline-offset-4 hover:text-[#0F7E69] sm:justify-start ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] items-center justify-center px-1 text-sm font-semibold text-[#10243A] underline decoration-[#0F7E69] decoration-2 underline-offset-4 transition-colors hover:text-[#0F7E69] motion-reduce:transition-none sm:justify-start ${FOCUS_RING}`}
                 >
                   Find your city
                 </a>
@@ -375,7 +377,7 @@ export default function DestinationsHubPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_3px_rgba(16,36,58,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -404,302 +406,348 @@ export default function DestinationsHubPage() {
         </div>
       </section>
 
-      {/* Jump to region row */}
+      {/* Jump to region bar */}
       <nav aria-label="Jump to region" className="border-b border-[#DCE3EA] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm sm:px-6 lg:px-8">
-          <span className="font-semibold text-[#10243A]">Jump to:</span>
-          {REGION_GROUPS.map((group, idx) => (
-            <span key={group.id} className="inline-flex items-center gap-4">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+            Jump to:
+          </span>
+          <div className="flex items-center whitespace-nowrap">
+            {REGION_GROUPS.map((group) => (
               <a
+                key={group.id}
                 href={`#${group.id}`}
-                className={`inline-flex min-h-[44px] items-center text-[#506072] underline-offset-4 hover:text-[#0F7E69] hover:underline ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3.5 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {group.jumpLabel}
               </a>
-              {idx < REGION_GROUPS.length - 1 && (
-                <span aria-hidden="true" className="text-[#DCE3EA]">
-                  |
-                </span>
-              )}
-            </span>
-          ))}
+            ))}
+          </div>
         </div>
       </nav>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
-        {/* Choosing your airport transfer destination */}
-        <section className="max-w-[70ch]">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Choosing your airport transfer destination
-          </h2>
-          <div className="mt-3 space-y-4 text-base leading-relaxed text-[#506072]">
-            <p>
-              Start with whichever end of the journey is less familiar. If you know your city but
-              want to compare airports, use the city guide. On the other hand, if your flight is
-              already booked, our{' '}
-              <Link
-                to="/airport-transfers"
-                className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-              >
-                directory of airport transfer guides
-              </Link>{' '}
-              is the quicker route because it is organised by airport. Route guides cover a handful
-              of specific journeys between two places.
-            </p>
-            <p>
-              Cities outside this list are not ruled out. Send us both postcodes and we will tell
-              you whether we can quote.
-            </p>
-          </div>
-        </section>
+      {/* Band 1: Overview & Airport Lookup */}
+      <div className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Choosing your airport transfer destination */}
+            <section className="lg:col-span-5 lg:sticky lg:top-24">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.875rem] sm:leading-tight">
+                Choosing your airport transfer destination
+              </h2>
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+                <p>
+                  Start with whichever end of the journey is less familiar. If you know your city
+                  but want to compare airports, use the city guide. On the other hand, if your
+                  flight is already booked, our{' '}
+                  <Link
+                    to="/airport-transfers"
+                    className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  >
+                    directory of airport transfer guides
+                  </Link>{' '}
+                  is the quicker route because it is organised by airport. Route guides cover a
+                  handful of specific journeys between two places.
+                </p>
+                <p>
+                  Cities outside this list are not ruled out. Send us both postcodes and we will
+                  tell you whether we can quote.
+                </p>
+              </div>
+            </section>
 
-        {/* Airport table */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Which airport serves each destination?
-          </h2>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
-            Flight times and fares matter as much as distance, so travellers often look beyond their
-            nearest airport. This table shows the airports our city guides cover.
-          </p>
+            {/* Airport lookup table */}
+            <section className="lg:col-span-7">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.875rem] sm:leading-tight">
+                Which airport serves each destination?
+              </h2>
+              <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">
+                Flight times and fares matter as much as distance, so travellers often look beyond
+                their nearest airport. This table shows the airports our city guides cover.
+              </p>
 
-          {/* Desktop / Tablet Table */}
-          <div className="mt-6 hidden overflow-hidden rounded-lg border border-[#DCE3EA] bg-white sm:block">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Airports commonly requested by city</caption>
-              <thead className="bg-[#F3F6F8] text-[#10243A]">
-                <tr>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
-                    City
-                  </th>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
-                    Airports commonly requested
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#DCE3EA] text-[#506072]">
-                {AIRPORT_TABLE_ROWS.map((row) => (
-                  <tr key={row.city}>
-                    <th scope="row" className="px-5 py-3.5 font-semibold text-[#10243A]">
-                      <Link
-                        to={row.cityTo}
-                        className={`text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              {/* Desktop / Tablet Table */}
+              <div className="mt-6 hidden overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_2px_rgba(16,36,58,0.04)] sm:block">
+                <table className="w-full border-collapse text-left text-sm">
+                  <caption className="sr-only">Airports commonly requested by city</caption>
+                  <thead className="bg-[#F3F6F8] text-[#10243A]">
+                    <tr>
+                      <th
+                        scope="col"
+                        className="w-[28%] border-b border-[#DCE3EA] px-5 py-3 font-semibold"
                       >
-                        {row.city}
-                      </Link>
-                    </th>
-                    <td className="px-5 py-3.5">
-                      {row.airports.map((airport, idx) => (
-                        <span key={`${row.city}-${airport.label}`}>
-                          {airport.to ? (
-                            <Link
-                              to={airport.to}
-                              className={`font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-                            >
-                              {airport.label}
-                            </Link>
-                          ) : (
-                            airport.label
-                          )}
-                          {idx < row.airports.length - 1 ? ', ' : ''}
-                        </span>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        City
+                      </th>
+                      <th
+                        scope="col"
+                        className="border-b border-[#DCE3EA] px-5 py-3 font-semibold"
+                      >
+                        Airports commonly requested
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E6ECF1] text-[#506072]">
+                    {AIRPORT_TABLE_ROWS.map((row) => (
+                      <tr key={row.city} className="transition-colors hover:bg-[#F8FAFC]">
+                        <th
+                          scope="row"
+                          className="whitespace-nowrap px-5 py-3 font-semibold text-[#10243A]"
+                        >
+                          <Link
+                            to={row.cityTo}
+                            className={`text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                          >
+                            {row.city}
+                          </Link>
+                        </th>
+                        <td className="px-5 py-3 leading-relaxed">
+                          {row.airports.map((airport, idx) => (
+                            <span key={`${row.city}-${airport.label}`}>
+                              {airport.to ? (
+                                <Link
+                                  to={airport.to}
+                                  className={`font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                                >
+                                  {airport.label}
+                                </Link>
+                              ) : (
+                                airport.label
+                              )}
+                              {idx < row.airports.length - 1 ? ', ' : ''}
+                            </span>
+                          ))}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-          {/* Mobile Stacked Rows */}
-          <ul className="mt-6 divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white sm:hidden">
-            {AIRPORT_TABLE_ROWS.map((row) => (
-              <li key={row.city} className="px-4 py-3.5 text-sm">
-                <Link
-                  to={row.cityTo}
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-                >
-                  {row.city}
-                </Link>
-                <p className="mt-1 text-[#506072]">
-                  {row.airports.map((airport) => airport.label).join(', ')}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Regional city card groups */}
-        {REGION_GROUPS.map((group) => (
-          <section
-            key={group.id}
-            id={group.id}
-            className="scroll-mt-20 border-t border-[#DCE3EA] pt-12"
-          >
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-              {group.heading}
-            </h2>
-
-            <div className={`mt-6 grid grid-cols-1 gap-5 ${group.cols}`}>
-              {group.cities.map((city) => (
-                <article
-                  key={city.name}
-                  className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white p-6"
-                >
-                  <h3 className="text-lg font-semibold text-[#10243A]">{city.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">{city.body}</p>
-                  <div className="mt-auto pt-4">
+              {/* Mobile Stacked Rows */}
+              <ul className="mt-6 divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white sm:hidden">
+                {AIRPORT_TABLE_ROWS.map((row) => (
+                  <li key={row.city} className="px-4 py-3.5 text-sm">
                     <Link
-                      to={city.to}
-                      className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                      to={row.cityTo}
+                      className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
                     >
-                      {city.linkLabel}
+                      {row.city}
                     </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
+                    <p className="mt-1 leading-relaxed text-[#506072]">
+                      {row.airports.map((airport) => airport.label).join(', ')}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
 
-        {/* Between cities and airports */}
-        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Airport transfers between cities and airports
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#506072]">
-            Some journeys connect two flights, while others link a regional home with a long-haul
-            departure. Changing airports needs particular care: separate tickets may mean collecting
-            bags and checking in again, so leave a generous margin and confirm your airline&apos;s
-            cut-off times.
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-[#506072]">
-            We have published guides for these routes:
-          </p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-[#506072]">
-            {ROUTE_LINKS.map((route) => (
-              <li key={route.to}>
+      {/* Band 2: Regional City Directory */}
+      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl space-y-14 px-4 py-14 sm:px-6 lg:space-y-16 lg:px-8 lg:py-20">
+          {REGION_GROUPS.map((group) => (
+            <section key={group.id} id={group.id} className="scroll-mt-20">
+              <div className="border-b border-[#DCE3EA] pb-3.5">
+                <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem]">
+                  {group.heading}
+                </h2>
+              </div>
+
+              <div className={`mt-6 grid grid-cols-1 gap-5 lg:gap-6 ${group.cols}`}>
+                {group.cities.map((city) => (
+                  <article
+                    key={city.name}
+                    className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white p-6 transition-colors hover:border-[#B6C5D3] motion-reduce:transition-none"
+                  >
+                    <h3 className="text-lg font-semibold tracking-tight text-[#10243A]">
+                      {city.name}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#506072]">{city.body}</p>
+                    <div className="mt-auto pt-5">
+                      <div className="border-t border-[#EDF1F5] pt-3">
+                        <Link
+                          to={city.to}
+                          className={`group/link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
+                        >
+                          <span>{city.linkLabel}</span>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {/* Band 3: Intercity Routes & Vehicles */}
+      <div className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
+            {/* Between cities and airports */}
+            <section className="lg:col-span-6 lg:pr-12">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+                Airport transfers between cities and airports
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#506072]">
+                Some journeys connect two flights, while others link a regional home with a
+                long-haul departure. Changing airports needs particular care: separate tickets may
+                mean collecting bags and checking in again, so leave a generous margin and confirm
+                your airline&apos;s cut-off times.
+              </p>
+              <p className="mt-5 text-sm font-semibold text-[#10243A]">
+                We have published guides for these routes:
+              </p>
+              <ul className="mt-2.5 divide-y divide-[#E6ECF1] border-y border-[#E6ECF1]">
+                {ROUTE_LINKS.map((route) => (
+                  <li key={route.to}>
+                    <Link
+                      to={route.to}
+                      className={`group/route flex min-h-[46px] items-center justify-between gap-4 py-2.5 text-[15px] font-semibold text-[#0F7E69] transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
+                    >
+                      <span className="underline underline-offset-4">{route.label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[#506072] transition-all group-hover/route:translate-x-0.5 group-hover/route:text-[#10243A] motion-reduce:transition-none"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-base leading-relaxed text-[#506072]">
+                For other intercity trips, read about{' '}
                 <Link
-                  to={route.to}
+                  to="/services/city-to-city-transfers"
                   className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
                 >
-                  {route.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-base leading-relaxed text-[#506072]">
-            For other intercity trips, read about{' '}
-            <Link
-              to="/services/city-to-city-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              city-to-city private hire
-            </Link>{' '}
-            or{' '}
-            <Link
-              to="/services/long-distance-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              long-distance transfers
-            </Link>
-            .
-          </p>
-        </section>
-
-        {/* Vehicles and booking */}
-        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Vehicles and booking for airport transfers
-          </h2>
-          <div className="mt-3 space-y-4 text-base leading-relaxed text-[#506072]">
-            <p>
-              A saloon or estate carries up to four passengers, with the estate offering more
-              luggage room. Larger parties can choose an MPV for six, seven or eight people. Tell us
-              about every bag, pushchair and child seat, because a full passenger load does not
-              always leave space for large cases. You can compare them on the{' '}
-              <Link
-                to="/our-fleet"
-                className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-              >
-                fleet page
-              </Link>
-              .
-            </p>
-            <p>
-              Meet and greet, flight tracking and child seats are available, and we include 50
-              minutes of free waiting time. Cover runs 24 hours a day, seven days a week.
-            </p>
-            <p>
-              Families can find more in our{' '}
-              <Link
-                to="/services/family-airport-transfers"
-                className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-              >
-                family airport transfer guide
-              </Link>
-              , while employers arranging staff travel should see{' '}
-              <Link
-                to="/corporate-travel"
-                className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-              >
-                business and corporate travel
-              </Link>
-              .
-            </p>
-          </div>
-        </section>
-
-        {/* FAQs */}
-        <section className="max-w-4xl border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Airport transfer destinations: common questions
-          </h2>
-          <div className="mt-5 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
-            {DESTINATIONS_FAQS.map((item, idx) => (
-              <details key={`dest-faq-${idx}`} className="group py-1">
-                <summary
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] ${FOCUS_RING}`}
+                  city-to-city private hire
+                </Link>{' '}
+                or{' '}
+                <Link
+                  to="/services/long-distance-transfers"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
                 >
-                  <span>{item.question}</span>
-                  <ChevronDown
-                    className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[#506072]">
-                  {item.answer}
+                  long-distance transfers
+                </Link>
+                .
+              </p>
+            </section>
+
+            {/* Vehicles and booking */}
+            <section className="border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+                Vehicles and booking for airport transfers
+              </h2>
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+                <p>
+                  A saloon or estate carries up to four passengers, with the estate offering more
+                  luggage room. Larger parties can choose an MPV for six, seven or eight people.
+                  Tell us about every bag, pushchair and child seat, because a full passenger load
+                  does not always leave space for large cases. You can compare them on the{' '}
+                  <Link
+                    to="/our-fleet"
+                    className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  >
+                    fleet page
+                  </Link>
+                  .
                 </p>
-              </details>
-            ))}
+                <p>
+                  Meet and greet, flight tracking and child seats are available, and we include 50
+                  minutes of free waiting time. Cover runs 24 hours a day, seven days a week.
+                </p>
+                <p>
+                  Families can find more in our{' '}
+                  <Link
+                    to="/services/family-airport-transfers"
+                    className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  >
+                    family airport transfer guide
+                  </Link>
+                  , while employers arranging staff travel should see{' '}
+                  <Link
+                    to="/corporate-travel"
+                    className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  >
+                    business and corporate travel
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      {/* Band 4: FAQs */}
+      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+                Airport transfer destinations: common questions
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
+                {DESTINATIONS_FAQS.map((item, idx) => (
+                  <details key={`dest-faq-${idx}`} className="group py-1">
+                    <summary
+                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                    >
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
+      </div>
 
-        {/* Closing */}
-        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Request a quote for your airport transfer
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#506072]">
-            Send us your pick-up point, destination, date, time, flight number, passengers and
-            luggage. We will reply with a written quote for you to consider.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      {/* Band 5: Closing Call to Action */}
+      <section className="bg-[#10243A]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-16">
+          <div className="max-w-[60ch]">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-[1.875rem] sm:leading-tight">
+              Request a quote for your airport transfer
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#D4DFEA]">
+              Send us your pick-up point, destination, date, time, flight number, passengers and
+              luggage. We will reply with a written quote for you to consider.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               to="/book"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#13967D] motion-reduce:transition-none sm:w-auto ${FOCUS_RING_DARK}`}
             >
               Request a written quote
             </Link>
             <Link
               to="/contact-us"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-5 py-2.5 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-white/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 motion-reduce:transition-none sm:w-auto ${FOCUS_RING_DARK}`}
             >
               Contact us
             </Link>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

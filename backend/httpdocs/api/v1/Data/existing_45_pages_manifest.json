@@ -4761,7 +4761,7 @@
         ]
       },
       "stats": {
-        "byte_size": 52804,
+        "byte_size": 66670,
         "word_count": 1365,
         "h1_count": 1,
         "h2_count": 11,
@@ -4779,7 +4779,7 @@
         ]
       },
       "source_file": "dist/destinations/index.html",
-      "source_checksum": "8a3d2fc41d8aa0040c1b2c98793720590439c54d34e959b64556f1da53300af2"
+      "source_checksum": "b261791b4df4bce3b60d065b60645348e7cc4cd89774a19347fb7d64b2ac0cb0"
     },
     {
       "path": "/destinations/birmingham",
