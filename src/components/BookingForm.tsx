@@ -22,6 +22,7 @@ export interface BookingFormProps {
   ctaLabel?: string;
   id?: string;
   groupedLayout?: boolean;
+  notesHelperText?: string;
 }
 
 type FormErrors = Partial<Record<string, string>>;
@@ -41,6 +42,7 @@ export function BookingForm({
   ctaLabel = 'Get My Quote',
   id = 'booking-form',
   groupedLayout = false,
+  notesHelperText,
 }: BookingFormProps) {
   const { pathname } = useRouter();
   const submitLockRef = useRef(false);
@@ -958,8 +960,14 @@ export function BookingForm({
                 clearFieldError('additionalRequirements');
               }}
               aria-invalid={!!errors.additionalRequirements}
+              aria-describedby={notesHelperText ? `${id}-notes-help` : undefined}
               className={textareaClass(!!errors.additionalRequirements)}
             />
+            {notesHelperText && (
+              <p id={`${id}-notes-help`} className="mt-1 text-xs text-[#506072]">
+                {notesHelperText}
+              </p>
+            )}
             {errors.additionalRequirements && (
               <p role="alert" className={errorText}>
                 {errors.additionalRequirements}

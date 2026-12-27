@@ -3164,44 +3164,38 @@
       "slug": "corporate-travel",
       "parent_path": "/",
       "page_type": "static_override",
-      "template": "corporate",
+      "template": "corporate_travel",
       "source_component": "src/pages/CorporateTravelPage.tsx",
       "is_homepage": 0,
       "is_locked_system_route": 1,
       "status": "published",
       "render_mode": "prerender_static",
-      "content_coverage": "meta_only",
+      "content_coverage": "full_blocks",
       "content_verified_at": null,
-      "title": "Corporate Travel & Business Transfers",
-      "h1": "Corporate Travel & Business Transfers",
+      "title": "Corporate Airport Transfers and Business Travel",
+      "h1": "Corporate Airport Transfers and Business Travel",
       "seo": {
-        "seo_title": "Corporate Travel & Business Airport Transfers | GO CAB UK",
-        "meta_description": "Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK. Request quotes for staff travel, conferences, and client pickups.",
+        "seo_title": "Corporate Airport Transfers & Business Travel | GO CAB UK",
+        "meta_description": "Corporate airport transfers and business travel from a direct UK operator, with our own fleet, written fixed-fare quotes, booking references and receipts.",
+        "focus_keyphrase": "corporate airport transfers",
         "canonical_url": "https://gocabuk.co.uk/corporate-travel",
         "robots_index": "index",
         "robots_follow": "follow",
-        "og_title": "Corporate Travel & Business Airport Transfers | GO CAB UK",
-        "og_description": "Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK. Request quotes for staff travel, conferences, and client pickups.",
+        "og_title": "Corporate Airport Transfers & Business Travel | GO CAB UK",
+        "og_description": "Corporate airport transfers and business travel from a direct UK operator, with our own fleet, written fixed-fare quotes, booking references and receipts.",
         "og_image_url": "https://gocabuk.co.uk/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+        "og_image_alt": "Private hire saloon for corporate airport transfers outside a UK terminal",
         "breadcrumb_label": "Corporate Travel",
         "schema_json": {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "Service",
-              "name": "Corporate Travel & Business Transfers",
-              "description": "Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK.",
+              "@type": "WebPage",
+              "@id": "https://gocabuk.co.uk/corporate-travel#webpage",
               "url": "https://gocabuk.co.uk/corporate-travel",
-              "provider": {
-                "@type": "Organization",
-                "name": "GO CAB UK",
-                "url": "https://gocabuk.co.uk/",
-                "description": "Direct UK private hire taxi and airport transfer company operating its own fleet and drivers, with Heathrow Airport transfers as our primary focus."
-              },
-              "areaServed": {
-                "@type": "Country",
-                "name": "United Kingdom"
-              }
+              "name": "Corporate Airport Transfers & Business Travel | GO CAB UK",
+              "description": "Corporate airport transfers and business travel from a direct UK operator, with our own fleet, written fixed-fare quotes, booking references and receipts.",
+              "inLanguage": "en-GB"
             },
             {
               "@type": "BreadcrumbList",
@@ -3219,40 +3213,729 @@
                   "item": "https://gocabuk.co.uk/corporate-travel"
                 }
               ]
+            },
+            {
+              "@type": "Service",
+              "name": "Corporate airport transfers",
+              "serviceType": "Private hire for business travel",
+              "provider": {
+                "@type": "Organization",
+                "@id": "https://gocabuk.co.uk/#organization",
+                "name": "GO CAB UK",
+                "url": "https://gocabuk.co.uk/"
+              },
+              "areaServed": "United Kingdom",
+              "audience": {
+                "@type": "BusinessAudience"
+              }
             }
           ]
         },
         "internal_links": [
-          "/",
           "/contact-us?type=corporate",
-          "/privacy-policy"
+          "/heathrow-airport-transfers/",
+          "/gatwick-airport-transfers/",
+          "/luton-airport-transfers/",
+          "/stansted-airport-transfers/",
+          "/manchester-airport-transfers/",
+          "/birmingham-airport-transfers/",
+          "/bristol-airport-transfers/",
+          "/airport-transfers",
+          "/services/city-to-city-transfers",
+          "/services/long-distance-transfers",
+          "/cancellation-policy",
+          "/terms-and-conditions",
+          "/our-fleet",
+          "/our-services"
         ],
         "sitemap_include": 1
       },
+      "blocks": [
+        {
+          "id": "p_d5bb849043",
+          "type": "paragraph",
+          "text": "GO CAB UK provides corporate airport transfers and business journeys with its own fleet and drivers. You deal directly with the operator, so the people who quote your journey are the people who run it. Send us the details for a member of staff, a visiting client or a small team, and we will check availability before giving you a written fixed-fare quote.",
+          "align": "left"
+        },
+        {
+          "id": "btn_039b4d67f0",
+          "type": "button",
+          "label": "Request a Business Quote",
+          "href": "#quote-form",
+          "variant": "primary"
+        },
+        {
+          "id": "btn_81d5da0a4a",
+          "type": "button",
+          "label": "Send a corporate enquiry",
+          "href": "/contact-us?type=corporate",
+          "variant": "primary"
+        },
+        {
+          "id": "img_98c96a15f9",
+          "type": "image",
+          "src": "/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+          "alt": "Private hire saloon for corporate airport transfers outside a UK terminal",
+          "caption": ""
+        },
+        {
+          "id": "h_7a6663c80a",
+          "type": "heading",
+          "level": 2,
+          "text": "Request a Business Journey Quote"
+        },
+        {
+          "id": "emb_d66ca4c321",
+          "type": "system_embed",
+          "embed_key": "booking_form",
+          "embed": "booking_form",
+          "heading": "Request a Business Journey Quote"
+        },
+        {
+          "id": "h_cf446e5cbb",
+          "type": "heading",
+          "level": 2,
+          "text": "Who Books Our Corporate Airport Transfers?"
+        },
+        {
+          "id": "p_6514460a46",
+          "type": "paragraph",
+          "text": "This service is designed for the person who has to get somebody else to the right place. That might be an office manager arranging a director's early flight, a university department expecting a visiting academic, or a conference organiser with speakers arriving on the same day. Business owners can, of course, book for themselves too. You do not need an account to request a quote.",
+          "align": "left"
+        },
+        {
+          "id": "h_476a81042d",
+          "type": "heading",
+          "level": 2,
+          "text": "Corporate Airport Transfers for Staff and Visitors"
+        },
+        {
+          "id": "p_6a987e66c3",
+          "type": "paragraph",
+          "text": "Airport journeys are where details matter most. Therefore, please send the flight number, terminal and passenger's mobile number where you can.",
+          "align": "left"
+        },
+        {
+          "id": "h_fdeb6e6ec4",
+          "type": "heading",
+          "level": 3,
+          "text": "Arrivals"
+        },
+        {
+          "id": "p_3e5062116e",
+          "type": "paragraph",
+          "text": "We offer meet and greet, and we track your flight. Airport pick-ups also include 50 minutes of free waiting time. Tell us if your visitor has not travelled to the UK before, so that we can make the meeting instructions especially clear.",
+          "align": "left"
+        },
+        {
+          "id": "h_63b434a555",
+          "type": "heading",
+          "level": 3,
+          "text": "Departures"
+        },
+        {
+          "id": "p_b3f6e6562a",
+          "type": "paragraph",
+          "text": "For outbound flights, give us the address, flight time and number of bags. In addition, say when your colleague would like to reach the terminal. Road conditions vary, so a sensible margin is worth building into the schedule.",
+          "align": "left"
+        },
+        {
+          "id": "h_9100e3b546",
+          "type": "heading",
+          "level": 3,
+          "text": "Airport transfers from Heathrow and beyond"
+        },
+        {
+          "id": "p_ec3ced6b06",
+          "type": "paragraph",
+          "text": "Heathrow Airport transfers are our main focus. We also cover Gatwick, Luton, Stansted, Manchester, Birmingham and Bristol. The airport directory lists the rest, including London City, Edinburgh and Glasgow.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "link",
+              "text": "Heathrow Airport transfers",
+              "href": "/heathrow-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "are our main focus. We also cover"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Gatwick",
+              "href": "/gatwick-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ","
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Luton",
+              "href": "/luton-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ","
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Stansted",
+              "href": "/stansted-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ","
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Manchester",
+              "href": "/manchester-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ","
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Birmingham",
+              "href": "/birmingham-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "and"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "Bristol",
+              "href": "/bristol-airport-transfers/",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ". The"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "airport directory",
+              "href": "/airport-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "lists the rest, including London City, Edinburgh and Glasgow."
+            }
+          ]
+        },
+        {
+          "id": "h_a5e8ecace1",
+          "type": "heading",
+          "level": 2,
+          "text": "Journeys Between Offices, Hotels and Cities"
+        },
+        {
+          "id": "p_65897ae1a6",
+          "type": "paragraph",
+          "text": "Not every work trip starts at an airport. You can request a car from your premises to a client meeting, from a hotel to an office, or between two cities. For instance, a direct journey may suit a project team carrying equipment to a site away from the station. However, rail is often quicker between central city stations, so compare both before deciding. Read more about city-to-city transfers and long-distance journeys.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Not every work trip starts at an airport. You can request a car from your premises to a client meeting, from a hotel to an office, or between two cities. For instance, a direct journey may suit a project team carrying equipment to a site away from the station. However, rail is often quicker between central city stations, so compare both before deciding. Read more about"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "city-to-city transfers",
+              "href": "/services/city-to-city-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "and"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "long-distance journeys",
+              "href": "/services/long-distance-transfers",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_4ff6834d92",
+          "type": "heading",
+          "level": 2,
+          "text": "Multi-Stop Schedules, Meetings and Events"
+        },
+        {
+          "id": "p_558379ca4c",
+          "type": "paragraph",
+          "text": "If a day involves several addresses, list each stop, the time you expect to arrive and roughly how long you will be there. Enter the first pick-up and final destination in the quote form, then add the remaining stops under additional requirements.",
+          "align": "left"
+        },
+        {
+          "id": "p_8e30400c1c",
+          "type": "paragraph",
+          "text": "For a conference, send one schedule showing who arrives where and when. This helps us see whether passengers can share a vehicle or need separate journeys. Availability and price are confirmed for the schedule you send, so please tell us about changes as early as possible.",
+          "align": "left"
+        },
+        {
+          "id": "h_7932cb2fa1",
+          "type": "heading",
+          "level": 2,
+          "text": "Booking Airport Transfers: What to Send Us"
+        },
+        {
+          "id": "p_378c2bea5e",
+          "type": "paragraph",
+          "text": "Copy this short brief into your message and fill in what you know.",
+          "align": "left"
+        },
+        {
+          "id": "lst_cbbf50c526",
+          "type": "list",
+          "ordered": false,
+          "style": "unordered",
+          "items": [
+            "Company or organisation name",
+            "Your own contact details, plus the passenger's",
+            "Date, pick-up time and full addresses",
+            "Flight number and terminal, if flying",
+            "Number of passengers, suitcases and hand bags",
+            "Extra stops and timings",
+            "Your internal reference or cost code",
+            "Any paperwork your finance team needs"
+          ]
+        },
+        {
+          "id": "p_295ea0c8e1",
+          "type": "paragraph",
+          "text": "On the quote form, add the company name, reference and paperwork needs under additional requirements.",
+          "align": "left"
+        },
+        {
+          "id": "h_e2423bcd8c",
+          "type": "heading",
+          "level": 2,
+          "text": "Quotes, Receipts and Expense Records"
+        },
+        {
+          "id": "lst_52f39c7815",
+          "type": "list",
+          "ordered": true,
+          "style": "ordered",
+          "items": [
+            "1Send the journey details. Sending a request takes no payment.",
+            "2We review it. Next, we check availability across our own vehicles and drivers.",
+            "3Receive a written quote. It gives a fixed fare for the journey described.",
+            "4Approve and confirm. The booking is only made once it has been confirmed."
+          ]
+        },
+        {
+          "id": "p_38b0732da1",
+          "type": "paragraph",
+          "text": "We provide booking references and receipts to help with expense claims. If your organisation requires something specific, such as a VAT invoice or a purchase order, raise it before confirming so that we can tell you whether it is possible. For cancellations, see our cancellation policy and terms and conditions.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "We provide booking references and receipts to help with expense claims. If your organisation requires something specific, such as a VAT invoice or a purchase order, raise it before confirming so that we can tell you whether it is possible. For cancellations, see our"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "cancellation policy",
+              "href": "/cancellation-policy",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "and"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "terms and conditions",
+              "href": "/terms-and-conditions",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "h_36025af65c",
+          "type": "heading",
+          "level": 2,
+          "text": "Arranging Regular Airport Transfers"
+        },
+        {
+          "id": "p_09fe762d3d",
+          "type": "paragraph",
+          "text": "Do you book the same airport run every month? Send us the usual addresses, travel days and expected frequency through the corporate enquiry form. We will then explain what we can arrange. Each journey is still subject to availability and confirmation.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "Do you book the same airport run every month? Send us the usual addresses, travel days and expected frequency through the"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "corporate enquiry form",
+              "href": "/contact-us?type=corporate",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ". We will then explain what we can arrange. Each journey is still subject to availability and confirmation."
+            }
+          ]
+        },
+        {
+          "id": "h_bebcce3958",
+          "type": "heading",
+          "level": 2,
+          "text": "Vehicles for Corporate Airport Transfers"
+        },
+        {
+          "id": "p_a099d1e9f4",
+          "type": "paragraph",
+          "text": "Capacity depends on luggage as much as people. Equipment cases, display stands and pushchairs should all be mentioned.",
+          "align": "left"
+        },
+        {
+          "id": "img_286069c35b",
+          "type": "image",
+          "src": "/src/assets/images/fleet_saloon_1797707585281.jpg",
+          "alt": "Silver saloon private hire car shown on a clean light grey background",
+          "caption": ""
+        },
+        {
+          "id": "h_90a3055543",
+          "type": "heading",
+          "level": 3,
+          "text": "Saloon"
+        },
+        {
+          "id": "p_7e0ffee09f",
+          "type": "paragraph",
+          "text": "Up to 4 passengers, 2 suitcases and 2 hand bags. A practical choice for one or two travellers.",
+          "align": "left"
+        },
+        {
+          "id": "img_4874166499",
+          "type": "image",
+          "src": "/src/assets/images/fleet_estate_1797707585079.jpg",
+          "alt": "Slate grey estate car with rear boot space suitable for airport luggage",
+          "caption": ""
+        },
+        {
+          "id": "h_57b2fada5b",
+          "type": "heading",
+          "level": 3,
+          "text": "Estate"
+        },
+        {
+          "id": "p_2cf24dffa1",
+          "type": "paragraph",
+          "text": "Up to 4 passengers, 4 suitcases and 2 hand bags. Useful for longer trips or bulkier cases.",
+          "align": "left"
+        },
+        {
+          "id": "img_b52974fb57",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv6_1797707585795.jpg",
+          "alt": "Dark navy blue 6-seater MPV people carrier for family transfers",
+          "caption": ""
+        },
+        {
+          "id": "h_374a7e5a9a",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 6 Seater"
+        },
+        {
+          "id": "p_ca2503a720",
+          "type": "paragraph",
+          "text": "Up to 6 passengers, 4 suitcases and 4 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_28d59bfe80",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv7_1797707585476.jpg",
+          "alt": "Silver 7-seater MPV people carrier for group airport transfers",
+          "caption": ""
+        },
+        {
+          "id": "h_7d8ff19129",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 7 Seater"
+        },
+        {
+          "id": "p_d8cb6f8c9e",
+          "type": "paragraph",
+          "text": "Up to 7 passengers, 5 suitcases and 4 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "img_0060033adc",
+          "type": "image",
+          "src": "/src/assets/images/fleet_mpv8_1797707586664.jpg",
+          "alt": "White 8-seater passenger transfer minibus van for group travel",
+          "caption": ""
+        },
+        {
+          "id": "h_cea21060c3",
+          "type": "heading",
+          "level": 3,
+          "text": "MPV 8 Seater"
+        },
+        {
+          "id": "p_76fcd89633",
+          "type": "paragraph",
+          "text": "Up to 8 passengers, 8 suitcases and 8 hand bags.",
+          "align": "left"
+        },
+        {
+          "id": "p_1f270234bb",
+          "type": "paragraph",
+          "text": "You can compare the categories on our fleet page. Meanwhile, our services shows the other journeys we handle.",
+          "align": "left",
+          "runs": [
+            {
+              "type": "text",
+              "text": "You can compare the categories on"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "our fleet page",
+              "href": "/our-fleet",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": ". Meanwhile,"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "link",
+              "text": "our services",
+              "href": "/our-services",
+              "new_tab": false
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "shows the other journeys we handle."
+            }
+          ]
+        },
+        {
+          "id": "h_1c89360b21",
+          "type": "heading",
+          "level": 2,
+          "text": "Questions About Corporate Airport Transfers"
+        },
+        {
+          "id": "h_cdd232d0bc",
+          "type": "heading",
+          "level": 2,
+          "text": "Tell Us About Your Next Journey"
+        },
+        {
+          "id": "p_68df0fc007",
+          "type": "paragraph",
+          "text": "Whether it is one visitor or a team of eight, a clear schedule is the best place to start. We will reply in writing about your corporate airport transfers or other business travel.",
+          "align": "left"
+        },
+        {
+          "id": "btn_954dbce81f",
+          "type": "button",
+          "label": "Request a Business Quote",
+          "href": "#quote-form",
+          "variant": "primary"
+        },
+        {
+          "id": "faq_06ea5e2c77",
+          "type": "faq",
+          "heading": "Questions About Corporate Airport Transfers",
+          "emit_schema": false,
+          "items": [
+            {
+              "question": "Can I book for someone else?",
+              "answer": "Yes. Give us your contact details and the passenger's, so that both the arrangements and the journey are clear."
+            },
+            {
+              "question": "Do you offer a company credit account?",
+              "answer": "We quote journey by journey through this page. If you need credit terms or periodic billing, ask us first and do not assume they are available."
+            },
+            {
+              "question": "Are you a broker?",
+              "answer": "No. We are a direct private-hire operator with our own fleet and drivers."
+            },
+            {
+              "question": "What happens if a meeting overruns?",
+              "answer": "Contact us as soon as you can. We will say what is possible and whether the change affects the price."
+            },
+            {
+              "question": "Can one vehicle collect people from different addresses?",
+              "answer": "Often it can be quoted that way. List every address, and we will confirm whether the route and vehicle are suitable."
+            },
+            {
+              "question": "Is this a chauffeur service?",
+              "answer": "We offer practical private hire for work journeys rather than a luxury chauffeur experience."
+            }
+          ]
+        }
+      ],
       "media_references": {
-        "images": [],
-        "picture_srcsets": []
+        "images": [
+          {
+            "src": "/src/assets/images/hero_uk_transfer_1797707585356.jpg",
+            "alt": "Private hire saloon for corporate airport transfers outside a UK terminal"
+          },
+          {
+            "src": "/src/assets/images/fleet_saloon_1797707585281.jpg",
+            "alt": "Silver saloon private hire car shown on a clean light grey background"
+          },
+          {
+            "src": "/src/assets/images/fleet_estate_1797707585079.jpg",
+            "alt": "Slate grey estate car with rear boot space suitable for airport luggage"
+          },
+          {
+            "src": "/src/assets/images/fleet_mpv6_1797707585795.jpg",
+            "alt": "Dark navy blue 6-seater MPV people carrier for family transfers"
+          },
+          {
+            "src": "/src/assets/images/fleet_mpv7_1797707585476.jpg",
+            "alt": "Silver 7-seater MPV people carrier for group airport transfers"
+          },
+          {
+            "src": "/src/assets/images/fleet_mpv8_1797707586664.jpg",
+            "alt": "White 8-seater passenger transfer minibus van for group travel"
+          }
+        ],
+        "picture_srcsets": [
+          "/src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w",
+          "/src/assets/images/hero_uk_transfer_720.webp 720w, /src/assets/images/hero_uk_transfer_1200.webp 1200w",
+          "/src/assets/images/fleet_saloon_1797707585281.webp",
+          "/src/assets/images/fleet_estate_1797707585079.webp",
+          "/src/assets/images/fleet_mpv6_1797707585795.webp",
+          "/src/assets/images/fleet_mpv7_1797707585476.webp",
+          "/src/assets/images/fleet_mpv8_1797707586664.webp"
+        ]
       },
       "stats": {
-        "byte_size": 26789,
-        "word_count": 279,
+        "byte_size": 50253,
+        "word_count": 1048,
         "h1_count": 1,
-        "h2_count": 3,
-        "h3_count": 0,
-        "img_count": 0,
-        "srcset_count": 0,
+        "h2_count": 11,
+        "h3_count": 8,
+        "img_count": 6,
+        "srcset_count": 7,
         "form_count": 1,
         "table_count": 0,
-        "button_count": 4,
-        "internal_link_count": 3,
+        "button_count": 10,
+        "internal_link_count": 15,
         "faq_schema_present": false,
         "schema_types": [
-          "Service",
-          "BreadcrumbList"
+          "WebPage",
+          "BreadcrumbList",
+          "Service"
         ]
       },
       "source_file": "dist/corporate-travel/index.html",
-      "source_checksum": "d42debff498bb4c1a85d54218a9f47bee09233a4063810ea499080ec5cb8f77d"
+      "source_checksum": "bffa24666f5b9be1c339c12339f2075cb884f01b6c7ef9211f8ed8592939f7d3"
     },
     {
       "path": "/destinations",

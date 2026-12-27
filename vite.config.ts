@@ -155,7 +155,8 @@ export default defineConfig(() => {
                 /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/s,
                 seo.canonicalPath === '/airport-transfers' ||
                   seo.canonicalPath === '/birmingham-airport-transfers/' ||
-                  seo.canonicalPath === '/bristol-airport-transfers/'
+                  seo.canonicalPath === '/bristol-airport-transfers/' ||
+                  seo.canonicalPath === '/corporate-travel'
                   ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
                   : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )

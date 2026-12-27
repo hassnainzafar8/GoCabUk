@@ -1,115 +1,651 @@
-import { Check } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { BookingForm } from '../components/BookingForm';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import {
-  buildBreadcrumbSchema,
-  buildOrganizationSchema,
-  SeoHead,
-} from '../components/SeoHead';
+import { SeoHead } from '../components/SeoHead';
+import { FLEET_CATEGORIES } from '../data/fleet';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { Link } from '../router/RouterContext';
+import type { VehicleCategoryId } from '../types/booking';
+
+const PAGE_TITLE = 'Corporate Airport Transfers & Business Travel | GO CAB UK';
+const PAGE_DESCRIPTION =
+  'Corporate airport transfers and business travel from a direct UK operator, with our own fleet, written fixed-fare quotes, booking references and receipts.';
+const CANONICAL_PATH = '/corporate-travel';
+const CANONICAL_URL = `${SITE_CONFIG.domain}${CANONICAL_PATH}`;
+const HERO_IMAGE_ALT = 'Private hire saloon for corporate airport transfers outside a UK terminal';
+const FORM_ID = 'quote-form';
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+
+const ENQUIRY_BRIEF_ITEMS = [
+  'Company or organisation name',
+  "Your own contact details, plus the passenger's",
+  'Date, pick-up time and full addresses',
+  'Flight number and terminal, if flying',
+  'Number of passengers, suitcases and hand bags',
+  'Extra stops and timings',
+  'Your internal reference or cost code',
+  'Any paperwork your finance team needs',
+] as const;
+
+const ENQUIRY_BRIEF_TEXT = ENQUIRY_BRIEF_ITEMS.map((item) => `- ${item}`).join('\n');
+
+const QUOTE_STEPS = [
+  {
+    step: '1',
+    title: 'Send the journey details.',
+    body: 'Sending a request takes no payment.',
+  },
+  {
+    step: '2',
+    title: 'We review it.',
+    body: 'Next, we check availability across our own vehicles and drivers.',
+  },
+  {
+    step: '3',
+    title: 'Receive a written quote.',
+    body: 'It gives a fixed fare for the journey described.',
+  },
+  {
+    step: '4',
+    title: 'Approve and confirm.',
+    body: 'The booking is only made once it has been confirmed.',
+  },
+] as const;
+
+const CORPORATE_VEHICLE_COPY: Record<string, string> = {
+  saloon: 'Up to 4 passengers, 2 suitcases and 2 hand bags. A practical choice for one or two travellers.',
+  estate: 'Up to 4 passengers, 4 suitcases and 2 hand bags. Useful for longer trips or bulkier cases.',
+  'mpv-6': 'Up to 6 passengers, 4 suitcases and 4 hand bags.',
+  'mpv-7': 'Up to 7 passengers, 5 suitcases and 4 hand bags.',
+  'mpv-8': 'Up to 8 passengers, 8 suitcases and 8 hand bags.',
+};
+
+const CORPORATE_FAQS = [
+  {
+    question: 'Can I book for someone else?',
+    answer:
+      "Yes. Give us your contact details and the passenger's, so that both the arrangements and the journey are clear.",
+  },
+  {
+    question: 'Do you offer a company credit account?',
+    answer:
+      'We quote journey by journey through this page. If you need credit terms or periodic billing, ask us first and do not assume they are available.',
+  },
+  {
+    question: 'Are you a broker?',
+    answer: 'No. We are a direct private-hire operator with our own fleet and drivers.',
+  },
+  {
+    question: 'What happens if a meeting overruns?',
+    answer:
+      'Contact us as soon as you can. We will say what is possible and whether the change affects the price.',
+  },
+  {
+    question: 'Can one vehicle collect people from different addresses?',
+    answer:
+      'Often it can be quoted that way. List every address, and we will confirm whether the route and vehicle are suitable.',
+  },
+  {
+    question: 'Is this a chauffeur service?',
+    answer: 'We offer practical private hire for work journeys rather than a luxury chauffeur experience.',
+  },
+] as const;
 
 export default function CorporateTravelPage() {
+  const [selectedVehicle, setSelectedVehicle] = useState<VehicleCategoryId>('recommend');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+
+  const jumpToForm = (vehicle?: VehicleCategoryId) => {
+    if (vehicle) setSelectedVehicle(vehicle);
+    const formEl = document.getElementById(FORM_ID);
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const targetInput = document.getElementById(
+        vehicle ? `${FORM_ID}-vehicle` : `${FORM_ID}-pickup`
+      );
+      if (targetInput) {
+        window.setTimeout(() => targetInput.focus({ preventScroll: true }), 250);
+      }
+    }
+  };
+
+  const handleCopyBrief = async () => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+      setCopyStatus('error');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(ENQUIRY_BRIEF_TEXT);
+      setCopyStatus('copied');
+      window.setTimeout(() => setCopyStatus('idle'), 3500);
+    } catch {
+      setCopyStatus('error');
+    }
+  };
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Service',
-        name: 'Corporate Travel & Business Transfers',
-        description:
-          'Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK.',
-        url: `${SITE_CONFIG.domain}/corporate-travel`,
-        provider: buildOrganizationSchema(),
-        areaServed: { '@type': 'Country', name: 'United Kingdom' },
+        '@type': 'WebPage',
+        '@id': `${CANONICAL_URL}#webpage`,
+        url: CANONICAL_URL,
+        name: PAGE_TITLE,
+        description: PAGE_DESCRIPTION,
+        inLanguage: 'en-GB',
       },
-      buildBreadcrumbSchema([
-        { name: 'Home', path: '/' },
-        { name: 'Corporate Travel', path: '/corporate-travel' },
-      ]),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.domain}/` },
+          { '@type': 'ListItem', position: 2, name: 'Corporate Travel', item: CANONICAL_URL },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: 'Corporate airport transfers',
+        serviceType: 'Private hire for business travel',
+        provider: {
+          '@type': 'Organization',
+          '@id': `${SITE_CONFIG.domain}/#organization`,
+          name: SITE_CONFIG.brandName,
+          url: `${SITE_CONFIG.domain}/`,
+        },
+        areaServed: 'United Kingdom',
+        audience: { '@type': 'BusinessAudience' },
+      },
     ],
   };
 
   return (
     <>
       <SeoHead
-        title="Corporate Travel & Business Airport Transfers | GO CAB UK"
-        description="Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK. Request quotes for staff travel, conferences, and client pickups."
-        canonicalPath="/corporate-travel"
+        title={PAGE_TITLE}
+        description={PAGE_DESCRIPTION}
+        canonicalPath={CANONICAL_PATH}
+        ogImageAlt={HERO_IMAGE_ALT}
         jsonLd={jsonLd}
       />
 
-      <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      {/* Hero: H1, intro, two buttons + hero image left, quote form right */}
+      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Corporate Travel' }]} />
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
-            Corporate Travel &amp; Business Transfers
-          </h1>
-          <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#506072]">
-            GO CAB UK focuses on reliable, fairly priced private hire journeys for small and
-            medium businesses, office managers, universities, and visiting teams — without luxury
-            chauffeur mark-ups.
-          </p>
+
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+                Corporate Airport Transfers and Business Travel
+              </h1>
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
+                GO CAB UK provides corporate airport transfers and business journeys with its own
+                fleet and drivers. You deal directly with the operator, so the people who quote your
+                journey are the people who run it. Send us the details for a member of staff, a
+                visiting client or a small team, and we will check availability before giving you a
+                written fixed-fare quote.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={`#${FORM_ID}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    jumpToForm();
+                  }}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                >
+                  Request a Business Quote
+                </a>
+                <Link
+                  to="/contact-us?type=corporate"
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                >
+                  Send a corporate enquiry
+                </Link>
+              </div>
+
+              <div className="mt-6 overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 480px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    sizes="(max-width: 1023px) 100vw, 480px"
+                  />
+                  <img
+                    src={SITE_CONFIG.heroImage}
+                    alt={HERO_IMAGE_ALT}
+                    width={1200}
+                    height={670}
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[1200/670] w-full object-cover object-[center_58%]"
+                  />
+                </picture>
+              </div>
+            </div>
+
+            <div id="corporate-booking-form" className="lg:col-span-7 scroll-mt-20">
+              <BookingForm
+                id={FORM_ID}
+                heading="Request a Business Journey Quote"
+                ctaLabel="Request a Business Quote"
+                initialVehicle={selectedVehicle}
+                groupedLayout
+                notesHelperText="Company name, extra stops, reference or paperwork needs"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-8">
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Built for Practical Business Travel</h2>
-              <ul className="mt-4 space-y-3 text-[15px] text-[#202B38]">
-                {[
-                  'Written fixed-fare quotations supplied before confirming any journey',
-                  'Receipts and clear booking references issued for expense tracking',
-                  'Saloon, Estate, and MPV 6–8 seater vehicles for solo travellers or project teams',
-                  'Airport arrival pickups and intercity trips operated directly with our own fleet',
-                  'Direct email coordination for multi-stop schedules and conference logistics',
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#0F7E69] mt-1" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
+        {/* Who Books */}
+        <section className="max-w-[70ch]">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Who Books Our Corporate Airport Transfers?
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            This service is designed for the person who has to get somebody else to the right place.
+            That might be an office manager arranging a director&apos;s early flight, a university
+            department expecting a visiting academic, or a conference organiser with speakers
+            arriving on the same day. Business owners can, of course, book for themselves too. You
+            do not need an account to request a quote.
+          </p>
+        </section>
 
-            <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-              <h2 className="text-lg font-semibold text-[#10243A]">
-                Business Account Enquiries
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                If your organisation arranges regular staff airport transfers or visiting-guest
-                pickups, let us know your primary postcodes and expected travel frequency so our team
-                can confirm availability across our own fleet.
+        {/* Corporate Airport Transfers for Staff and Visitors */}
+        <section className="border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Corporate Airport Transfers for Staff and Visitors
+          </h2>
+          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+            Airport journeys are where details matter most. Therefore, please send the flight
+            number, terminal and passenger&apos;s mobile number where you can.
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div>
+              <h3 className="text-lg font-semibold text-[#10243A]">Arrivals</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                We offer meet and greet, and we track your flight. Airport pick-ups also include 50
+                minutes of free waiting time. Tell us if your visitor has not travelled to the UK
+                before, so that we can make the meeting instructions especially clear.
               </p>
-              <p className="mt-3 text-sm text-[#506072]">
-                Corporate desk placeholder:{' '}
-                <a
-                  href={`mailto:${SITE_CONFIG.contactPlaceholders.corporateEmail}`}
-                  className="font-semibold text-[#0F7E69] underline underline-offset-4"
-                >
-                  {SITE_CONFIG.contactPlaceholders.corporateEmail}
-                </a>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold text-[#10243A]">Departures</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                For outbound flights, give us the address, flight time and number of bags. In
+                addition, say when your colleague would like to reach the terminal. Road conditions
+                vary, so a sensible margin is worth building into the schedule.
               </p>
-              <div className="mt-4">
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold text-[#10243A]">
+                Airport transfers from Heathrow and beyond
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
                 <Link
-                  to="/contact-us?type=corporate"
-                  className="inline-flex items-center rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654] transition-colors"
+                  to="/heathrow-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
                 >
-                  Discuss a business enquiry
+                  Heathrow Airport transfers
+                </Link>{' '}
+                are our main focus. We also cover{' '}
+                <Link
+                  to="/gatwick-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Gatwick
                 </Link>
-              </div>
-            </section>
+                ,{' '}
+                <Link
+                  to="/luton-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Luton
+                </Link>
+                ,{' '}
+                <Link
+                  to="/stansted-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Stansted
+                </Link>
+                ,{' '}
+                <Link
+                  to="/manchester-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Manchester
+                </Link>
+                ,{' '}
+                <Link
+                  to="/birmingham-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Birmingham
+                </Link>{' '}
+                and{' '}
+                <Link
+                  to="/bristol-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Bristol
+                </Link>
+                . The{' '}
+                <Link
+                  to="/airport-transfers"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  airport directory
+                </Link>{' '}
+                lists the rest, including London City, Edinburgh and Glasgow.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Journeys Between Offices, Hotels and Cities */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Journeys Between Offices, Hotels and Cities
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            Not every work trip starts at an airport. You can request a car from your premises to a
+            client meeting, from a hotel to an office, or between two cities. For instance, a direct
+            journey may suit a project team carrying equipment to a site away from the station.
+            However, rail is often quicker between central city stations, so compare both before
+            deciding. Read more about{' '}
+            <Link
+              to="/services/city-to-city-transfers"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              city-to-city transfers
+            </Link>{' '}
+            and{' '}
+            <Link
+              to="/services/long-distance-transfers"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              long-distance journeys
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* Multi-Stop Schedules, Meetings and Events */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Multi-Stop Schedules, Meetings and Events
+          </h2>
+          <div className="mt-3 space-y-4 text-base leading-relaxed text-[#506072]">
+            <p>
+              If a day involves several addresses, list each stop, the time you expect to arrive and
+              roughly how long you will be there. Enter the first pick-up and final destination in
+              the quote form, then add the remaining stops under additional requirements.
+            </p>
+            <p>
+              For a conference, send one schedule showing who arrives where and when. This helps us
+              see whether passengers can share a vehicle or need separate journeys. Availability and
+              price are confirmed for the schedule you send, so please tell us about changes as
+              early as possible.
+            </p>
+          </div>
+        </section>
+
+        {/* Booking Airport Transfers: What to Send Us */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Booking Airport Transfers: What to Send Us
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            Copy this short brief into your message and fill in what you know.
+          </p>
+
+          <div className="mt-5 rounded-lg border border-[#DCE3EA] bg-white p-6">
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#202B38]">
+              {ENQUIRY_BRIEF_ITEMS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCopyBrief}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none ${FOCUS_RING}`}
+              >
+                Copy brief
+              </button>
+              <span
+                role="status"
+                aria-live="polite"
+                className={`text-sm font-medium ${
+                  copyStatus === 'copied'
+                    ? 'text-[#0F7E69]'
+                    : copyStatus === 'error'
+                      ? 'text-[#B42318]'
+                      : 'sr-only'
+                }`}
+              >
+                {copyStatus === 'copied'
+                  ? 'Copied'
+                  : copyStatus === 'error'
+                    ? 'Could not copy automatically. Please select and copy the list above.'
+                    : ''}
+              </span>
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <BookingForm
-              id="corporate-booking-form"
-              heading="Request a Business Journey Quote"
-              compact
-            />
+          <p className="mt-4 text-sm leading-relaxed text-[#506072]">
+            On the quote form, add the company name, reference and paperwork needs under additional
+            requirements.
+          </p>
+        </section>
+
+        {/* Quotes, Receipts and Expense Records */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Quotes, Receipts and Expense Records
+          </h2>
+          <ol className="mt-6 space-y-4">
+            {QUOTE_STEPS.map((item) => (
+              <li key={item.step} className="flex gap-4">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#10243A] text-sm font-bold text-white tabular-nums">
+                  {item.step}
+                </span>
+                <p className="text-base leading-relaxed text-[#506072]">
+                  <strong className="font-semibold text-[#10243A]">{item.title}</strong>{' '}
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-6 text-base leading-relaxed text-[#506072]">
+            We provide booking references and receipts to help with expense claims. If your
+            organisation requires something specific, such as a VAT invoice or a purchase order,
+            raise it before confirming so that we can tell you whether it is possible. For
+            cancellations, see our{' '}
+            <Link
+              to="/cancellation-policy"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              cancellation policy
+            </Link>{' '}
+            and{' '}
+            <Link
+              to="/terms-and-conditions"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              terms and conditions
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* Arranging Regular Airport Transfers */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Arranging Regular Airport Transfers
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            Do you book the same airport run every month? Send us the usual addresses, travel days
+            and expected frequency through the{' '}
+            <Link
+              to="/contact-us?type=corporate"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              corporate enquiry form
+            </Link>
+            . We will then explain what we can arrange. Each journey is still subject to
+            availability and confirmation.
+          </p>
+        </section>
+
+        {/* Vehicles for Corporate Airport Transfers */}
+        <section className="border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Vehicles for Corporate Airport Transfers
+          </h2>
+          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+            Capacity depends on luggage as much as people. Equipment cases, display stands and
+            pushchairs should all be mentioned.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FLEET_CATEGORIES.map((vehicle) => {
+              const failed = failedImages[vehicle.id];
+              return (
+                <article
+                  key={vehicle.id}
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-[#DCE3EA] bg-white"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6F8]">
+                    {!failed ? (
+                      <picture>
+                        <source type="image/webp" srcSet={vehicle.imageWebpSrc} />
+                        <img
+                          src={vehicle.imageSrc}
+                          alt={vehicle.imageAlt}
+                          width={640}
+                          height={478}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [vehicle.id]: true }))
+                          }
+                          className="h-full w-full object-cover"
+                        />
+                      </picture>
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#F3F6F8] px-4 text-center">
+                        <span className="text-sm font-semibold text-[#10243A]">{vehicle.name}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-lg font-semibold text-[#10243A]">{vehicle.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#506072] tabular-nums">
+                      {CORPORATE_VEHICLE_COPY[vehicle.id]}
+                    </p>
+                    <div className="mt-auto pt-4">
+                      <button
+                        type="button"
+                        onClick={() => jumpToForm(vehicle.id as VehicleCategoryId)}
+                        className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline-offset-4 hover:text-[#10243A] hover:underline ${FOCUS_RING}`}
+                      >
+                        Select {vehicle.name} for quote
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
+
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+            You can compare the categories on{' '}
+            <Link
+              to="/our-fleet"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              our fleet page
+            </Link>
+            . Meanwhile,{' '}
+            <Link
+              to="/our-services"
+              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            >
+              our services
+            </Link>{' '}
+            shows the other journeys we handle.
+          </p>
+        </section>
+
+        {/* FAQs */}
+        <section className="max-w-4xl border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Questions About Corporate Airport Transfers
+          </h2>
+          <div className="mt-5 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
+            {CORPORATE_FAQS.map((item, idx) => (
+              <details key={`corp-faq-${idx}`} className="group py-1">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] ${FOCUS_RING}`}
+                >
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing */}
+        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            Tell Us About Your Next Journey
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            Whether it is one visitor or a team of eight, a clear schedule is the best place to
+            start. We will reply in writing about your corporate airport transfers or other business
+            travel.
+          </p>
+          <div className="mt-6">
+            <a
+              href={`#${FORM_ID}`}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToForm();
+              }}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
+            >
+              Request a Business Quote
+            </a>
+          </div>
+        </section>
       </div>
     </>
   );

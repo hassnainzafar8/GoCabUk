@@ -1992,6 +1992,10 @@ final class CmsPageController
                 'stale_title' => 'Bristol Airport Transfers (BRS) – Quotes | GO CAB UK',
                 'stale_desc' => 'Request direct Bristol Airport (BRS) transfer quotes for Bristol, Bath, Cardiff, Newport, and Somerset. GO CAB UK operates its own fleet and drivers.',
             ],
+            '/corporate-travel' => [
+                'stale_title' => 'Corporate Travel & Business Airport Transfers | GO CAB UK',
+                'stale_desc' => 'Practical, budget-conscious corporate private hire and airport transfer enquiries across the UK. Request quotes for staff travel, conferences, and client pickups.',
+            ],
         ];
         $rowPath = (string) $row['path'];
         if (isset($prerenderBackfillMap[$rowPath]) && (string) $row['render_mode'] === 'prerender_static') {
