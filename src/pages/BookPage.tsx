@@ -55,7 +55,7 @@ export default function BookPage() {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
               Request a Booking Quote
             </h1>
             <p className="mt-3 text-base leading-relaxed text-[#506072]">

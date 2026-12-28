@@ -78,17 +78,16 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
-        <div className="max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
-            About GO CAB UK
-          </h1>
-          <p className="mt-3 text-lg font-medium text-[#0F7E69]">
-            Affordable Rides. Across the UK.
-          </p>
-        </div>
-
-        <div className="mt-6 space-y-10 text-[15px] leading-relaxed text-[#202B38]">
-          <section className="max-w-[75ch] space-y-3 text-[#506072]">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+              About GO CAB UK
+            </h1>
+            <p className="mt-3 text-lg font-medium text-[#0F7E69]">
+              Affordable Rides. Across the UK.
+            </p>
+          </div>
+          <div className="space-y-3 text-[15px] leading-relaxed text-[#506072] lg:col-span-8">
             <p>
               GO CAB UK is a UK-based airport transfer and private hire transport company operating
               its own fleet of vehicles and providing direct transport services to customers across
@@ -103,10 +102,13 @@ export default function AboutPage() {
               With our own fleet and professional drivers, customers deal directly with GO CAB UK
               from their initial enquiry through to journey confirmation.
             </p>
-          </section>
+          </div>
+        </div>
 
-          <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+        <div className="mt-12 space-y-12 text-[15px] leading-relaxed text-[#202B38]">
+
+          <section className="border-t border-[#DCE3EA] pt-10">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Our Own Fleet. Our Own Service.
             </h2>
             <div className="mt-2.5 max-w-[75ch] space-y-2 text-[#506072]">
@@ -142,9 +144,9 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <div className="grid grid-cols-1 gap-10 border-t border-[#DCE3EA] pt-8 lg:grid-cols-2 lg:gap-12">
+          <div className="grid grid-cols-1 gap-10 border-t border-[#DCE3EA] pt-10 lg:grid-cols-2 lg:gap-12">
             <section>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                 Our Main Focus: Heathrow Airport Transfers
               </h2>
               <p className="mt-2.5 text-[#506072]">
@@ -184,7 +186,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                 Nationwide UK Coverage
               </h2>
               <div className="mt-2.5 space-y-2.5 text-[#506072]">
@@ -202,11 +204,11 @@ export default function AboutPage() {
             </section>
           </div>
 
-          <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+          <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
               Why Choose GO CAB UK?
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 list-disc pl-5 text-[#506072] sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 list-disc pl-5 text-[#506072] sm:grid-cols-2 lg:col-span-8">
               {WHY_CHOOSE_ITEMS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -215,7 +217,7 @@ export default function AboutPage() {
 
           <section className="flex flex-col gap-6 rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
             <div className="max-w-2xl">
-              <h2 className="text-xl font-semibold text-[#10243A]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                 Book Your Journey with GO CAB UK
               </h2>
               <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">

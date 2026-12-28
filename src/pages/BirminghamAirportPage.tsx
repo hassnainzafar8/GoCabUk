@@ -177,7 +177,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
                 Birmingham Airport Transfers
               </h1>
               <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
@@ -251,7 +251,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14 space-y-12">
         {/* Pickup and Drop-Off */}
         <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Birmingham Airport Pickup and Drop-Off
           </h2>
           <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[#506072]">
@@ -290,11 +290,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Terminal and Road Access */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Birmingham Airport Terminal and Road Access
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             BHX has one terminal in Solihull, close to the NEC. By road, leave the M42 at Junction 6
             and then follow the A45. However, traffic can build during NEC events and at commuter
             peaks, so allow extra time.
@@ -303,7 +303,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
 
         {/* How to Book */}
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             How to Book Birmingham Airport Transfers
           </h2>
           <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -333,11 +333,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* City, NEC and Solihull */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Birmingham Airport Transfers to the City, NEC and Solihull
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             Birmingham city centre is about 10 road miles away via the A45. Meanwhile, Solihull, the
             NEC and Resorts World are close to the airport. For exhibitions, please enter the hall,
             hotel or venue postcode so that we can check the correct drop-off point. You can also
@@ -354,7 +354,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
 
         {/* Popular Destinations from BHX */}
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Popular Destinations from BHX
           </h2>
           <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[#506072]">
@@ -445,7 +445,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
 
         {/* Vehicles */}
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Vehicles for Birmingham Airport Transfers
           </h2>
           <p className="mt-2 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -539,11 +539,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Rail and Coach Alternatives */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Rail and Coach Alternatives
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             The free Air-Rail Link connects the terminal with Birmingham International station and
             the NEC. Also, National Express runs{' '}
             <a
@@ -562,7 +562,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         {/* FAQs */}
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Birmingham Airport Transfers FAQs
             </h2>
           </div>
@@ -587,11 +587,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Official Birmingham Airport Information */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Official Birmingham Airport Information
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             For current flight, parking and access details, visit{' '}
             <a
               href="https://www.birminghamairport.co.uk"
@@ -620,7 +620,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         <section className="border-t border-[#DCE3EA] pt-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                 Other UK Airport Guides
               </h2>
               <p className="mt-2.5 max-w-[72ch] text-base leading-relaxed text-[#506072]">

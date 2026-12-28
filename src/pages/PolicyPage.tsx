@@ -107,18 +107,25 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: content.title }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
           {content.title}
         </h1>
         <p className="mt-3 text-sm text-[#506072]">
           Draft policy structure ready for final legal review before commercial launch.
         </p>
 
-        <div className="mt-8 space-y-7 border-t border-[#DCE3EA] pt-8">
+        <div className="mt-10 divide-y divide-[#DCE3EA] border-t border-[#DCE3EA]">
           {content.sections.map((section) => (
-            <section key={section.heading} className="max-w-[75ch]">
-              <h2 className="text-xl font-semibold text-[#10243A]">{section.heading}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#506072]">{section.body}</p>
+            <section
+              key={section.heading}
+              className="grid grid-cols-1 items-start gap-4 py-8 lg:grid-cols-12 lg:gap-12"
+            >
+              <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A] lg:col-span-4">
+                {section.heading}
+              </h2>
+              <p className="max-w-[70ch] text-[15px] leading-relaxed text-[#506072] lg:col-span-8">
+                {section.body}
+              </p>
             </section>
           ))}
         </div>

@@ -81,7 +81,7 @@ export default function DestinationDetailPage({
             ]}
           />
           <p className="text-xs sm:text-sm font-semibold text-[#0F7E69]">{destination.region}</p>
-          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
             {destination.h1}
           </h1>
           <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
@@ -186,14 +186,14 @@ export default function DestinationDetailPage({
             {destination.guideSections!.map((sec, idx) => (
               <section
                 key={sec.heading}
-                className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12 ${
+                className={`grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12 ${
                   idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
                 }`}
               >
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
                   {sec.heading}
                 </h2>
-                <div className="space-y-3 lg:col-span-7">
+                <div className="space-y-3 lg:col-span-8">
                   {sec.paragraphs.map((p) => (
                     <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
                       {p}
@@ -211,9 +211,9 @@ export default function DestinationDetailPage({
             ))}
 
             <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8">
-              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
-                <div className="space-y-3 lg:col-span-7">
-                  <h2 className="text-xl font-bold tracking-tight text-[#10243A]">
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
+                <div className="space-y-3 lg:col-span-8">
+                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                     How to Request a Direct Written Quote
                   </h2>
                   <p className="text-sm leading-relaxed text-[#506072]">
@@ -242,7 +242,7 @@ export default function DestinationDetailPage({
                     </Link>
                   </div>
                 </div>
-                <ol className="space-y-2 text-sm text-[#202B38] list-decimal pl-5 lg:col-span-5">
+                <ol className="space-y-2 text-sm text-[#202B38] list-decimal pl-5 lg:col-span-4">
                   <li>Provide your pickup address, destination, travel date, and time.</li>
                   <li>Select a suitable vehicle category for your passengers and luggage.</li>
                   <li>Request a written quotation directly from GO CAB UK.</li>
@@ -301,7 +301,7 @@ export default function DestinationDetailPage({
 
             <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                   {destination.city} FAQs
                 </h2>
               </div>
@@ -312,7 +312,7 @@ export default function DestinationDetailPage({
 
             {destination.officialReferences && destination.officialReferences.length > 0 && (
               <section className="border-t border-[#DCE3EA] pt-8">
-                <h2 className="text-lg font-semibold text-[#10243A]">
+                <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
                   Official Local Transport Information
                 </h2>
                 <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">

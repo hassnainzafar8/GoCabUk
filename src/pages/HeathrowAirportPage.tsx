@@ -167,7 +167,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
           <p className="text-xs sm:text-sm font-semibold text-[#0F7E69] tabular-nums">
             LHR · London Borough of Hillingdon · Terminals 2, 3, 4 &amp; 5
           </p>
-          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
             {airport.h1}
           </h1>
           <p className="mt-2.5 max-w-[72ch] text-sm sm:text-base leading-relaxed text-[#506072]">
@@ -601,10 +601,10 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
         {/* 8. Flight Delays & Waiting-Time Information (Honest, No Invented Policies) */}
         <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Flight Delays &amp; Waiting-Time Information
           </h2>
-          <div className="space-y-3 lg:col-span-7">
+          <div className="space-y-3 lg:col-span-8">
             <p className="text-[15px] leading-relaxed text-[#506072]">
               Add your airline and flight number when requesting Heathrow Airport transfers so the
               GO CAB UK team can plan your terminal collection and share exact meeting instructions
@@ -628,7 +628,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
         {/* 9. Detailed FAQs */}
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Heathrow Airport Transfers FAQs
             </h2>
           </div>
@@ -639,7 +639,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
         {/* 10. Official Verified External Links */}
         <section className="border-t border-[#DCE3EA] pt-8">
-          <h2 className="text-lg font-semibold text-[#10243A]">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
             Official Heathrow &amp; UK Licensing Information
           </h2>
           <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
@@ -666,7 +666,9 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
         {/* 11. Internal Links to Other Airport Transfer Guides */}
         <section className="border-t border-[#DCE3EA] pt-8">
-          <h2 className="text-lg font-semibold text-[#10243A]">Other UK Airport Transfer Guides</h2>
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+            Other UK Airport Transfer Guides
+          </h2>
           <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>

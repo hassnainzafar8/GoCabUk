@@ -40,7 +40,7 @@ export default function FleetPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Our Fleet' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
           Our Fleet Categories
         </h1>
         <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[#506072]">
@@ -54,8 +54,10 @@ export default function FleetPage() {
         </div>
 
         {/* Comparison Table */}
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold text-[#10243A]">Capacity Comparison Guide</h2>
+        <section className="mt-14 border-t border-[#DCE3EA] pt-10">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            Capacity Comparison Guide
+          </h2>
           <p className="mt-2 text-sm text-[#506072]">
             Luggage figures are for standard suitcases (23kg max). Mention pushchairs, wheelchairs,
             golf bags, or extra-large trunks inside your enquiry notes.
@@ -97,8 +99,10 @@ export default function FleetPage() {
           </div>
         </section>
 
-        <section className="mt-12 border-t border-[#DCE3EA] pt-8">
-          <h2 className="text-xl font-semibold text-[#10243A]">Explore Related Transfer Guides</h2>
+        <section className="mt-12 border-t border-[#DCE3EA] pt-10">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+            Explore Related Transfer Guides
+          </h2>
           <p className="mt-2 text-sm text-[#506072]">
             Travelling with children or extra luggage? See our{' '}
             <Link

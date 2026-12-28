@@ -163,7 +163,7 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
           Contact GO CAB UK
         </h1>
         <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">

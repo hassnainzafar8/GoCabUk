@@ -183,7 +183,7 @@ export default function CorporateTravelPage() {
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
                 Corporate Airport Transfers and Business Travel
               </h1>
               <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
@@ -260,11 +260,11 @@ export default function CorporateTravelPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
         {/* Who Books */}
-        <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Who Books Our Corporate Airport Transfers?
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             This service is designed for the person who has to get somebody else to the right place.
             That might be an office manager arranging a director&apos;s early flight, a university
             department expecting a visiting academic, or a conference organiser with speakers
@@ -275,7 +275,7 @@ export default function CorporateTravelPage() {
 
         {/* Corporate Airport Transfers for Staff and Visitors */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Corporate Airport Transfers for Staff and Visitors
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -369,11 +369,11 @@ export default function CorporateTravelPage() {
         </section>
 
         {/* Journeys Between Offices, Hotels and Cities */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Journeys Between Offices, Hotels and Cities
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             Not every work trip starts at an airport. You can request a car from your premises to a
             client meeting, from a hotel to an office, or between two cities. For instance, a direct
             journey may suit a project team carrying equipment to a site away from the station.
@@ -397,11 +397,11 @@ export default function CorporateTravelPage() {
         </section>
 
         {/* Multi-Stop Schedules, Meetings and Events */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Multi-Stop Schedules, Meetings and Events
           </h2>
-          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
             <p>
               If a day involves several addresses, list each stop, the time you expect to arrive and
               roughly how long you will be there. Enter the first pick-up and final destination in
@@ -418,8 +418,8 @@ export default function CorporateTravelPage() {
 
         {/* Booking Airport Transfers: What to Send Us */}
         <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <div className="lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Booking Airport Transfers: What to Send Us
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#506072]">
@@ -431,7 +431,7 @@ export default function CorporateTravelPage() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#DCE3EA] bg-white p-6 lg:col-span-7">
+          <div className="rounded-lg border border-[#DCE3EA] bg-white p-6 lg:col-span-8">
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#202B38]">
               {ENQUIRY_BRIEF_ITEMS.map((item) => (
                 <li key={item}>{item}</li>
@@ -469,7 +469,7 @@ export default function CorporateTravelPage() {
 
         {/* Quotes, Receipts and Expense Records */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Quotes, Receipts and Expense Records
           </h2>
           <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -510,11 +510,11 @@ export default function CorporateTravelPage() {
         </section>
 
         {/* Arranging Regular Airport Transfers */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Arranging Regular Airport Transfers
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             Do you book the same airport run every month? Send us the usual addresses, travel days
             and expected frequency through the{' '}
             <Link
@@ -530,7 +530,7 @@ export default function CorporateTravelPage() {
 
         {/* Vehicles for Corporate Airport Transfers */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Vehicles for Corporate Airport Transfers
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -616,7 +616,7 @@ export default function CorporateTravelPage() {
         {/* FAQs */}
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Questions About Corporate Airport Transfers
             </h2>
           </div>
@@ -643,7 +643,7 @@ export default function CorporateTravelPage() {
         {/* Closing */}
         <section className="flex flex-col gap-6 border-t border-[#DCE3EA] pt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-[68ch]">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Tell Us About Your Next Journey
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#506072]">

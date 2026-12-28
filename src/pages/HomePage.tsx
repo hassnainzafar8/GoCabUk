@@ -167,7 +167,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h1 className="text-[clamp(1.75rem,3.4vw,2.65rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
               Affordable Heathrow and UK Airport Transfers
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -236,7 +236,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Heathrow Airport Transfers
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -302,7 +302,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Airport Transfers Across the UK
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -357,7 +357,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Why Choose GO CAB UK
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -389,7 +389,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Vehicles for Your Airport Journey
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -416,7 +416,7 @@ export default function HomePage() {
       {/* F. How to Book Your Transfer */}
       <section className="bg-[#10243A] text-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-[1.75rem]">
             How to Book Your Transfer
           </h2>
 
@@ -449,7 +449,7 @@ export default function HomePage() {
       <section className="border-b border-[#DCE3EA] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Private Hire Across England, Wales and Scotland
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
@@ -479,7 +479,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                 Airport Transfer Questions
               </h2>
               <p className="mt-2 text-sm text-[#506072] sm:text-base">
@@ -512,7 +512,7 @@ export default function HomePage() {
       <section className="bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-14">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Plan Your Airport Transfer
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">

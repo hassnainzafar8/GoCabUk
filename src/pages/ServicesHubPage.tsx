@@ -35,7 +35,7 @@ export default function ServicesHubPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Our Services' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
           Our Transfer Services
         </h1>
         <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-[#506072]">
@@ -100,7 +100,7 @@ export default function ServicesHubPage() {
         </div>
 
         <section className="mt-14 border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Choosing the Right Service for Your Journey
           </h2>
           <p className="mt-2 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">

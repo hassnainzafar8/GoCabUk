@@ -106,7 +106,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
           <p className="text-xs sm:text-sm font-semibold text-[#0F7E69] tabular-nums">
             {airport.iata} · {airport.region}
           </p>
-          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
             {airport.h1}
           </h1>
           <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
@@ -179,8 +179,8 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
             </>
           ) : (
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              <div className="lg:col-span-4">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
                   {airport.name} Terminal Guide
                 </h2>
                 <p className="mt-1.5 text-sm sm:text-base text-[#506072]">
@@ -188,7 +188,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
                   correct car park and approach road for your journey.
                 </p>
               </div>
-              <div className="lg:col-span-7 space-y-4">
+              <div className="space-y-4 lg:col-span-8">
                 {airport.terminals.map((term) => (
                   <article
                     key={term.name}
@@ -214,14 +214,14 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
             {airport.guideSections.map((sec, idx) => (
               <div
                 key={sec.heading}
-                className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12 ${
+                className={`grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12 ${
                   idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
                 }`}
               >
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
                   {sec.heading}
                 </h2>
-                <div className="space-y-3 lg:col-span-7">
+                <div className="space-y-3 lg:col-span-8">
                   {sec.paragraphs.map((p) => (
                     <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
                       {p}
@@ -401,7 +401,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         {/* FAQs */}
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               {airport.name} Transfer FAQs
             </h2>
           </div>
@@ -413,7 +413,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         {/* Official Airport Information (Verified External Sources) */}
         {officialReferences.length > 0 && (
           <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-lg font-semibold text-[#10243A]">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
               Official {airport.name} Information
             </h2>
             <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
@@ -441,7 +441,9 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
         {/* Internal Links to All Other Airport Transfer Pages */}
         <section className="border-t border-[#DCE3EA] pt-8">
-          <h2 className="text-lg font-semibold text-[#10243A]">Other UK Airport Transfer Guides</h2>
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+            Other UK Airport Transfer Guides
+          </h2>
           <p className="mt-1.5 text-sm text-[#506072] max-w-[68ch]">
             Our own fleet. Our own drivers. Direct airport transfers across the UK, with{' '}
             <Link

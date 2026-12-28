@@ -105,7 +105,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
               { label: service.title },
             ]}
           />
-          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
             {service.h1}
           </h1>
           <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
@@ -126,7 +126,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {service.processSteps && service.processSteps.length > 0 && (
           <section>
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Step-by-Step Booking Process
             </h2>
             <ol
@@ -180,7 +180,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         </div>
 
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Typical Vehicle Options
           </h2>
           <ul
@@ -219,7 +219,9 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         {service.slug === 'city-to-city-transfers' && (
           <section className="border-t border-[#DCE3EA] pt-10">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">UK Cities Covered</h2>
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              UK Cities Covered
+            </h2>
             <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
               Explore transfer notes and nearby airports for the major UK cities we connect:
             </p>
@@ -240,7 +242,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         {service.slug === 'long-distance-transfers' && (
           <section className="border-t border-[#DCE3EA] pt-10">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Popular Long-Distance Route Guides
             </h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-10 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] text-sm sm:grid-cols-2">
@@ -317,7 +319,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         )}
 
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-xl font-semibold text-[#10243A]">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
             Popular UK Airport Transfer Guides
           </h2>
           <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
@@ -336,7 +338,9 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">FAQs</h2>
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              FAQs
+            </h2>
           </div>
           <div className="lg:col-span-8">
             <FaqAccordion items={service.faqs} idPrefix={service.slug} />

@@ -88,7 +88,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
           <p className="text-xs sm:text-sm font-semibold text-[#0F7E69]">
             {route.approximateDistance} · {route.roadCorridor}
           </p>
-          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
             {route.h1}
           </h1>
           <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
@@ -109,11 +109,11 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-10">
-        <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Route Planning Notes
           </h2>
-          <ul className="space-y-2.5 text-[15px] leading-relaxed text-[#506072] list-disc pl-5 lg:col-span-7">
+          <ul className="space-y-2.5 text-[15px] leading-relaxed text-[#506072] list-disc pl-5 lg:col-span-8">
             {route.planningNotes.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -123,12 +123,12 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
         {route.sections?.map((section) => (
           <section
             key={section.heading}
-            className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-8 lg:grid-cols-12 lg:gap-12"
+            className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-8 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
               {section.heading}
             </h2>
-            <div className="space-y-3 lg:col-span-7">
+            <div className="space-y-3 lg:col-span-8">
               {section.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 48)}
@@ -148,9 +148,11 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
           </section>
         ))}
 
-        <div className="grid grid-cols-1 gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12">
-          <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 lg:col-span-5">
-            <h2 className="text-lg font-semibold text-[#10243A]">Fare Quotation Policy</h2>
+        <div className="grid grid-cols-1 gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 lg:col-span-4">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+              Fare Quotation Policy
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#506072]">
               We do not display estimated or invented prices. Submit your travel date, passenger
               number, and suitcase count so our team can confirm availability across our own fleet
@@ -159,8 +161,10 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
             </p>
           </section>
 
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6 text-sm lg:col-span-7">
-            <h2 className="text-lg font-semibold text-[#10243A]">Related Guides</h2>
+          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6 text-sm lg:col-span-8">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+              Related Guides
+            </h2>
             <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {reverseRoute && (
                 <Link
@@ -226,7 +230,9 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
 
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">Route FAQs</h2>
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              Route FAQs
+            </h2>
           </div>
           <div className="lg:col-span-8">
             <FaqAccordion items={route.faqs} idPrefix={route.slug} />
@@ -235,7 +241,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
 
         {route.officialReferences && route.officialReferences.length > 0 && (
           <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-lg font-semibold text-[#10243A]">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
               Official Transport &amp; Road Information
             </h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">

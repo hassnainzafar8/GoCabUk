@@ -204,7 +204,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
             <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
                 Bristol Airport Transfers
               </h1>
               <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
@@ -280,7 +280,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
         {/* Picking Up and Dropping Off */}
         <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Picking Up and Dropping Off at Bristol Airport
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -336,11 +336,11 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Arriving at Bristol Airport */}
-        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
             Arriving at Bristol Airport
           </h2>
-          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-7">
+          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
             <p>
               Please add your flight number to the form, along with your scheduled arrival time. It
               helps us identify the correct flight. Once your booking is confirmed, we will send
@@ -366,7 +366,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
         {/* Comparing Bristol Airport Transfers and Public Transport */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Comparing Bristol Airport Transfers and Public Transport
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -438,7 +438,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
         {/* Where We Travel From Bristol Airport */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Where We Travel From Bristol Airport
           </h2>
 
@@ -550,7 +550,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
         {/* Vehicles */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Which Vehicle Fits Your Group?
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -646,7 +646,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
         {/* How to Book */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             How to Book Bristol Airport Transfers
           </h2>
           <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -678,7 +678,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         {/* FAQs */}
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Questions About Bristol Airport Transfers
             </h2>
           </div>
@@ -704,7 +704,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
         {/* Useful Bristol Airport Links */}
         <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
             Useful Bristol Airport Links
           </h2>
           <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
@@ -753,7 +753,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         {/* Plan Your Journey */}
         <section className="flex flex-col gap-6 border-t border-[#DCE3EA] pt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-[68ch]">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
               Plan Your Journey
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#506072]">

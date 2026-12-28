@@ -229,11 +229,11 @@ export default function BirminghamDestinationPage() {
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
-            <section id="heathrow" className="scroll-mt-20 max-w-[70ch] lg:col-span-6 lg:pr-12">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+            <section id="heathrow" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Birmingham to Heathrow Airport and back
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   There is no direct train from Birmingham to Heathrow. A direct coach can suit a
                   solo traveller with light luggage, but a private car makes more sense when you
@@ -259,12 +259,12 @@ export default function BirminghamDestinationPage() {
 
             <section
               id="airports"
-              className="scroll-mt-20 max-w-[70ch] border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Birmingham Airport, Manchester Airport and longer journeys
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   Birmingham Airport (BHX) sits east of the city, next to Birmingham International
                   station. For terminal pick-up points, drop-off charges and flight arrivals, read
@@ -297,11 +297,11 @@ export default function BirminghamDestinationPage() {
       <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
-            <section id="nec" className="scroll-mt-20 max-w-[70ch] lg:col-span-6 lg:pr-12">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+            <section id="nec" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 NEC, Resorts World and Birmingham International
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   The NEC is signposted from the M42, M40 and M6, and Resorts World is next to it.
                   Private hire vehicles like ours can use the NEC&apos;s Piazza drop-off and pick-up
@@ -339,12 +339,12 @@ export default function BirminghamDestinationPage() {
 
             <section
               id="areas"
-              className="scroll-mt-20 max-w-[70ch] border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Private hire across Birmingham and the West Midlands
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   In the city centre, journeys often start at hotels, offices around Colmore Row and
                   Brindleyplace, the ICC, or New Street, Moor Street and Snow Hill stations. Digbeth

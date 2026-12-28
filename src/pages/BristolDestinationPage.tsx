@@ -196,11 +196,11 @@ export default function BristolDestinationPage() {
       <div className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
-            <section id="heathrow" className="scroll-mt-20 max-w-[70ch] lg:col-span-6 lg:pr-12">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+            <section id="heathrow" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Bristol to Heathrow Airport and back
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   Heathrow is our main airport focus, and from Bristol the road journey usually
                   follows the M4. There is no direct train from Temple Meads to Heathrow, although
@@ -223,12 +223,12 @@ export default function BristolDestinationPage() {
 
             <section
               id="airports"
-              className="scroll-mt-20 max-w-[70ch] border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Bristol Airport, Gatwick and Birmingham
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   Bristol Airport (BRS) is south-west of the city on the A38. Pick-up arrangements,
                   parking areas and terminal advice are covered in our{' '}
@@ -264,11 +264,11 @@ export default function BristolDestinationPage() {
       <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
-            <section id="areas" className="scroll-mt-20 max-w-[70ch] lg:col-span-6 lg:pr-12">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+            <section id="areas" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Areas we quote from across Bristol
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   In the centre and Harbourside, give us the building name or hotel entrance,
                   because a postcode can cover several doors. At Temple Meads, say which entrance
@@ -288,12 +288,12 @@ export default function BristolDestinationPage() {
 
             <section
               id="bath"
-              className="scroll-mt-20 max-w-[70ch] border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Bath, North Somerset and further afield
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
                 <p>
                   Bath is a common onward destination for visitors arriving by air, while Keynsham
                   sits between the two cities. To the west and south-west, we can quote for
@@ -320,13 +320,13 @@ export default function BristolDestinationPage() {
             </section>
           </div>
 
-          <section className="mt-12 grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+          <section className="mt-12 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
                 Bristol&apos;s Clean Air Zone and your pick-up
               </h2>
             </div>
-            <div className="max-w-[70ch] text-base leading-relaxed text-[#506072] lg:col-span-7">
+            <div className="max-w-[70ch] text-base leading-relaxed text-[#506072] lg:col-span-8">
               <p>
                 Bristol operates a Clean Air Zone in the central part of the city. If your journey
                 starts or ends nearby, give us the full address so that we can check the approach
