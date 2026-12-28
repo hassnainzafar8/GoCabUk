@@ -20,6 +20,7 @@ import BristolDestinationPage from './pages/BristolDestinationPage';
 import CambridgeDestinationPage from './pages/CambridgeDestinationPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
 import DestinationsHubPage from './pages/DestinationsHubPage';
+import EdinburghAirportPage from './pages/EdinburghAirportPage';
 import FleetPage from './pages/FleetPage';
 import HeathrowAirportPage from './pages/HeathrowAirportPage';
 import HomePage from './pages/HomePage';
@@ -83,6 +84,8 @@ function resolvePageElement(rawUrl: string) {
       <BirminghamAirportPage airport={directAirport} />
     ) : directAirport.slug === 'bristol-airport' ? (
       <BristolAirportPage airport={directAirport} />
+    ) : directAirport.slug === 'edinburgh-airport' ? (
+      <EdinburghAirportPage airport={directAirport} />
     ) : (
       <AirportDetailPage airport={directAirport} />
     );

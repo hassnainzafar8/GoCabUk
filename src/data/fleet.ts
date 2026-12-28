@@ -11,7 +11,7 @@ export const FLEET_CATEGORIES: VehicleCategory[] = [
     capacityNote: 'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage.',
     idealFor: 'Solo travellers, couples, and business trips',
     description:
-      'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. A practical, economical four-door car from the GO CAB UK fleet.',
+      'A practical, economical four-door car from the GO CAB UK fleet.',
     exampleModels: 'Typical UK category: Toyota Corolla, Skoda Octavia, or similar',
     imageSrc: '/src/assets/images/fleet_saloon_1797707585281.jpg',
     imageAvifSrc: '/src/assets/images/fleet_saloon_1797707585281.avif',
@@ -28,7 +28,7 @@ export const FLEET_CATEGORIES: VehicleCategory[] = [
     capacityNote: 'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage.',
     idealFor: 'Business travel, corporate visits, and comfortable airport transfers',
     description:
-      'Up to 3 passengers plus 3 standard suitcases (23kg max), or 4 passengers plus hand luggage. A refined executive saloon from the GO CAB UK fleet for business and airport journeys.',
+      'A refined executive saloon from the GO CAB UK fleet for business and airport journeys.',
     exampleModels: 'Typical UK category: Mercedes E-Class, BMW 5 Series, or similar',
     imageSrc: '/src/assets/images/fleet_executive_1798401547431.jpg',
     imageAvifSrc: '/src/assets/images/fleet_executive_1798401547431.avif',
@@ -45,7 +45,7 @@ export const FLEET_CATEGORIES: VehicleCategory[] = [
     capacityNote: 'Up to 4 passengers plus 4 standard suitcases (23kg max).',
     idealFor: 'Passengers with extra suitcases, prams, or bulky bags',
     description:
-      'Up to 4 passengers plus 4 standard suitcases (23kg max). Offers an extended rear boot for additional checked luggage, folding pushchairs, or long-stay holiday packing.',
+      'Offers an extended rear boot for additional checked luggage, folding pushchairs, or long-stay holiday packing.',
     exampleModels: 'Typical UK category: Skoda Octavia Estate, Ford Focus Estate, or similar',
     imageSrc: '/src/assets/images/fleet_estate_1797707585079.jpg',
     imageAvifSrc: '/src/assets/images/fleet_estate_1797707585079.avif',
@@ -62,7 +62,7 @@ export const FLEET_CATEGORIES: VehicleCategory[] = [
     capacityNote: 'Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage.',
     idealFor: 'Small families and airport groups travelling together',
     description:
-      'Up to 5 passengers plus 5 standard suitcases (23kg max), or 6 passengers plus hand luggage. A flexible multi-purpose vehicle with extra headroom for group airport transfers.',
+      'A flexible multi-purpose vehicle with extra headroom for group airport transfers.',
     exampleModels: 'Typical UK category: Volkswagen Sharan, SEAT Alhambra, or similar',
     imageSrc: '/src/assets/images/fleet_mpv6_1797707585795.jpg',
     imageAvifSrc: '/src/assets/images/fleet_mpv6_1797707585795.avif',
@@ -96,7 +96,7 @@ export const FLEET_CATEGORIES: VehicleCategory[] = [
     capacityNote: '8 passengers plus up to 8 standard suitcases (23kg max).',
     idealFor: 'Group holidays, sports bags, and event travel',
     description:
-      '8 passengers plus up to 8 standard suitcases (23kg max). Our largest standard vehicle category, confirmed manually across our own fleet for your pickup region and date.',
+      'Our largest standard vehicle category, confirmed manually across our own fleet for your pickup region and date.',
     exampleModels: 'Typical UK category: Volkswagen Transporter Shuttle, Ford Tourneo Custom, or similar',
     imageSrc: '/src/assets/images/fleet_mpv8_1797707586664.jpg',
     imageAvifSrc: '/src/assets/images/fleet_mpv8_1797707586664.avif',

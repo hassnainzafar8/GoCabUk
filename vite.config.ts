@@ -160,7 +160,8 @@ export default defineConfig(() => {
                   seo.canonicalPath === '/destinations' ||
                   seo.canonicalPath === '/destinations/birmingham' ||
                   seo.canonicalPath === '/destinations/bristol' ||
-                  seo.canonicalPath === '/destinations/cambridge'
+                  seo.canonicalPath === '/destinations/cambridge' ||
+                  seo.canonicalPath === '/edinburgh-airport-transfers/'
                   ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
                   : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )
@@ -186,6 +187,7 @@ export default defineConfig(() => {
               '/destinations/birmingham': '(max-width: 1023px) 100vw, 480px',
               '/destinations/bristol': '(max-width: 1023px) 100vw, 480px',
               '/destinations/cambridge': '(max-width: 1023px) 100vw, 480px',
+              '/edinburgh-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
             };
             const preloadSizes = heroPreloadSizes[seo.canonicalPath];
             if (preloadSizes) {
