@@ -19,6 +19,7 @@ const loadHeathrowAirportPage = () => import('./pages/HeathrowAirportPage');
 const loadDestinationsHubPage = () => import('./pages/DestinationsHubPage');
 const loadBirminghamDestinationPage = () => import('./pages/BirminghamDestinationPage');
 const loadBristolDestinationPage = () => import('./pages/BristolDestinationPage');
+const loadCambridgeDestinationPage = () => import('./pages/CambridgeDestinationPage');
 const loadDestinationDetailPage = () => import('./pages/DestinationDetailPage');
 const loadRouteDetailPage = () => import('./pages/RouteDetailPage');
 const loadServicesHubPage = () => import('./pages/ServicesHubPage');
@@ -39,6 +40,7 @@ const HeathrowAirportPage = lazy(loadHeathrowAirportPage);
 const DestinationsHubPage = lazy(loadDestinationsHubPage);
 const BirminghamDestinationPage = lazy(loadBirminghamDestinationPage);
 const BristolDestinationPage = lazy(loadBristolDestinationPage);
+const CambridgeDestinationPage = lazy(loadCambridgeDestinationPage);
 const DestinationDetailPage = lazy(loadDestinationDetailPage);
 const RouteDetailPage = lazy(loadRouteDetailPage);
 const ServicesHubPage = lazy(loadServicesHubPage);
@@ -135,6 +137,10 @@ export async function preloadInitialRoute(rawPathname: string): Promise<Preloade
 
   if (pathname === '/destinations/bristol') {
     return { pathname, Component: (await loadBristolDestinationPage()).default };
+  }
+
+  if (pathname === '/destinations/cambridge') {
+    return { pathname, Component: (await loadCambridgeDestinationPage()).default };
   }
 
   if (pathname.startsWith('/destinations/')) {
@@ -282,6 +288,10 @@ function AppRoutes({ preloadedRoute }: { preloadedRoute?: PreloadedRoute | null 
 
     if (pathname === '/destinations/bristol') {
       return Preloaded ? <Preloaded /> : <BristolDestinationPage />;
+    }
+
+    if (pathname === '/destinations/cambridge') {
+      return Preloaded ? <Preloaded /> : <CambridgeDestinationPage />;
     }
 
     if (pathname.startsWith('/destinations/')) {

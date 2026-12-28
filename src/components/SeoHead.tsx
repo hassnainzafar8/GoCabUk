@@ -126,7 +126,8 @@ export function SeoHead({
       canonicalPath === '/corporate-travel' ||
       canonicalPath === '/destinations' ||
       canonicalPath === '/destinations/birmingham' ||
-      canonicalPath === '/destinations/bristol'
+      canonicalPath === '/destinations/bristol' ||
+      canonicalPath === '/destinations/cambridge'
     ) {
       setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
     }
