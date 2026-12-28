@@ -16,6 +16,7 @@ import BristolAirportPage from './pages/BristolAirportPage';
 import ContactPage from './pages/ContactPage';
 import CorporateTravelPage from './pages/CorporateTravelPage';
 import BirminghamDestinationPage from './pages/BirminghamDestinationPage';
+import BristolDestinationPage from './pages/BristolDestinationPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
 import DestinationsHubPage from './pages/DestinationsHubPage';
 import FleetPage from './pages/FleetPage';
@@ -88,6 +89,10 @@ function resolvePageElement(rawUrl: string) {
 
   if (pathname === '/destinations/birmingham') {
     return <BirminghamDestinationPage />;
+  }
+
+  if (pathname === '/destinations/bristol') {
+    return <BristolDestinationPage />;
   }
 
   if (pathname.startsWith('/destinations/')) {

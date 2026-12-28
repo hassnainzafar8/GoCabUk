@@ -189,7 +189,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <h2 className="text-sm font-semibold text-white">Contact &amp; Legal</h2>
               <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
                 <li>
-                  <span className="text-[#C7D3DF]">For Enquiries : </span>
+                  <span className="text-[#C7D3DF]">For Enquiries: </span>
                   <a href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`} className="hover:text-white">
                     {SITE_CONFIG.contactPlaceholders.email}
                   </a>

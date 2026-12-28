@@ -130,8 +130,8 @@ export default function BirminghamDestinationPage() {
             ]}
           />
 
-          <div className="mt-2 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <h1 className="text-balance text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
                 Birmingham Private Hire Transfers and Airport Travel
               </h1>
@@ -142,7 +142,7 @@ export default function BirminghamDestinationPage() {
                 written fixed-fare quote. You pay nothing to ask.
               </p>
 
-              <div className="mt-7">
+              <div className="mt-6">
                 <a
                   href="#quote"
                   className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
@@ -152,18 +152,41 @@ export default function BirminghamDestinationPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div
+              id="quote"
+              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+            >
+              <div className="mb-4 max-w-[70ch]">
+                <h2 className="text-xl font-bold tracking-tight text-[#10243A] sm:text-2xl">
+                  Request a quote for your Birmingham transfer
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  One form covers all our Birmingham private hire transfers. Tell us the pick-up and
+                  destination addresses, date, time, passenger numbers and luggage. Add your flight
+                  number for airport journeys. We will review the request and send a written quote;
+                  your journey is confirmed once you accept it.
+                </p>
+              </div>
+              <BookingForm
+                id="dest-form-birmingham"
+                heading="Request a Quote in Birmingham"
+                initialPickup="Birmingham"
+                compact
+              />
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
               <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_3px_rgba(16,36,58,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
                     srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
-                    sizes="(max-width: 1023px) 100vw, 592px"
+                    sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
                     srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
-                    sizes="(max-width: 1023px) 100vw, 592px"
+                    sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={HERO_IMAGE_PATH}
@@ -375,7 +398,7 @@ export default function BirminghamDestinationPage() {
           </div>
 
           {/* Desktop / Tablet Table */}
-          <div className="mt-6 hidden max-w-4xl overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_2px_rgba(16,36,58,0.04)] sm:block">
+          <div className="mt-6 hidden w-full overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_2px_rgba(16,36,58,0.04)] sm:block">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">
                 Typical passenger and luggage capacities for Birmingham private hire vehicles
@@ -413,8 +436,8 @@ export default function BirminghamDestinationPage() {
             ))}
           </ul>
 
-          <div className="mt-6 max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072]">
-            <p>
+          <div className="mt-6 grid grid-cols-1 gap-6 text-base leading-relaxed text-[#506072] md:grid-cols-2 lg:gap-12">
+            <p className="max-w-[65ch]">
               These are typical figures for standard suitcases (23kg max). In the MPV 7 Seater,
               luggage space changes when all seven seats are used.{' '}
               <Link to="/our-fleet" className={LINK_CLASS}>
@@ -426,7 +449,7 @@ export default function BirminghamDestinationPage() {
               </Link>{' '}
               has more on travelling with children.
             </p>
-            <p>
+            <p className="max-w-[65ch]">
               For airport pick-ups we offer meet and greet, flight tracking and 50 minutes of free
               waiting time. Cover is available 24 hours a day, seven days a week.
             </p>
@@ -434,37 +457,8 @@ export default function BirminghamDestinationPage() {
         </section>
       </div>
 
-      {/* Band 4: Quote Form */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <section
-          id="quote"
-          className="scroll-mt-20 mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
-        >
-          <div className="max-w-[70ch]">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.875rem] sm:leading-tight">
-              Request a quote for your Birmingham transfer
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#506072]">
-              One form covers all our Birmingham private hire transfers. Tell us the pick-up and
-              destination addresses, date, time, passenger numbers and luggage. Add your flight number
-              for airport journeys. We will review the request and send a written quote; your
-              journey is confirmed once you accept it.
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <BookingForm
-              id="dest-form-birmingham"
-              heading="Request a Quote in Birmingham"
-              initialPickup="Birmingham"
-              compact
-            />
-          </div>
-        </section>
-      </div>
-
-      {/* Band 5: FAQs */}
-      <div className="bg-white">
+      {/* Band 4: FAQs */}
+      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
         <section
           id="faqs"
           className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"

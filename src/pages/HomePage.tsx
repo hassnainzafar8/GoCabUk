@@ -476,40 +476,41 @@ export default function HomePage() {
 
       {/* I. Airport Transfer Questions */}
       <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-              Airport Transfer Questions
-            </h2>
-            <p className="mt-2 text-sm text-[#506072] sm:text-base">
-              Booking, airport pickups, luggage and changes.
-            </p>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+                Airport Transfer Questions
+              </h2>
+              <p className="mt-2 text-sm text-[#506072] sm:text-base">
+                Booking, airport pickups, luggage and changes.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link
+                  to="/cancellation-policy"
+                  className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Cancellation Policy
+                </Link>
+                <Link
+                  to="/contact-us"
+                  className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Contact us
+                </Link>
+              </div>
+            </div>
 
-          <div className="mt-6 max-w-4xl">
-            <FaqAccordion items={HOMEPAGE_FAQS} idPrefix="home-faq" />
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link
-              to="/cancellation-policy"
-              className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              Cancellation Policy
-            </Link>
-            <Link
-              to="/contact-us"
-              className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              Contact us
-            </Link>
+            <div className="lg:col-span-8">
+              <FaqAccordion items={HOMEPAGE_FAQS} idPrefix="home-faq" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* J. Closing Call to Action */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-14">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
               Plan Your Airport Transfer
@@ -517,14 +518,14 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
               Send your journey details and review your written quote before deciding.
             </p>
-            <div className="mt-5">
-              <a
-                href="#home-booking-form"
-                className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] sm:w-auto ${FOCUS_RING}`}
-              >
-                Get My Quote
-              </a>
-            </div>
+          </div>
+          <div className="shrink-0">
+            <a
+              href="#home-booking-form"
+              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] sm:w-auto ${FOCUS_RING}`}
+            >
+              Get My Quote
+            </a>
           </div>
         </div>
       </section>

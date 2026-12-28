@@ -158,7 +158,8 @@ export default defineConfig(() => {
                   seo.canonicalPath === '/bristol-airport-transfers/' ||
                   seo.canonicalPath === '/corporate-travel' ||
                   seo.canonicalPath === '/destinations' ||
-                  seo.canonicalPath === '/destinations/birmingham'
+                  seo.canonicalPath === '/destinations/birmingham' ||
+                  seo.canonicalPath === '/destinations/bristol'
                   ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
                   : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )
@@ -181,7 +182,8 @@ export default defineConfig(() => {
               '/bristol-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
               '/corporate-travel': '(max-width: 1023px) 100vw, 480px',
               '/destinations': '(max-width: 1023px) 100vw, 592px',
-              '/destinations/birmingham': '(max-width: 1023px) 100vw, 592px',
+              '/destinations/birmingham': '(max-width: 1023px) 100vw, 480px',
+              '/destinations/bristol': '(max-width: 1023px) 100vw, 480px',
             };
             const preloadSizes = heroPreloadSizes[seo.canonicalPath];
             if (preloadSizes) {

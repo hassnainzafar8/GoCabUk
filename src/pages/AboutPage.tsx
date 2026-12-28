@@ -75,18 +75,20 @@ export default function AboutPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
-          About GO CAB UK
-        </h1>
-        <p className="mt-3 text-lg font-medium text-[#0F7E69]">
-          Affordable Rides. Across the UK.
-        </p>
+        <div className="max-w-3xl">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+            About GO CAB UK
+          </h1>
+          <p className="mt-3 text-lg font-medium text-[#0F7E69]">
+            Affordable Rides. Across the UK.
+          </p>
+        </div>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-[#202B38]">
-          <section className="space-y-3 text-[#506072]">
+        <div className="mt-6 space-y-10 text-[15px] leading-relaxed text-[#202B38]">
+          <section className="max-w-[75ch] space-y-3 text-[#506072]">
             <p>
               GO CAB UK is a UK-based airport transfer and private hire transport company operating
               its own fleet of vehicles and providing direct transport services to customers across
@@ -103,29 +105,31 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section className="border-t border-[#DCE3EA] pt-7">
+          <section className="border-t border-[#DCE3EA] pt-8">
             <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
               Our Own Fleet. Our Own Service.
             </h2>
-            <p className="mt-2.5 text-[#506072]">
-              At GO CAB UK, we take pride in operating our own fleet and managing our transport
-              services directly.
-            </p>
-            <p className="mt-2.5 text-[#506072]">
-              Customers can choose from a range of practical vehicles to suit their journey:
-            </p>
-            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-2.5 max-w-[75ch] space-y-2 text-[#506072]">
+              <p>
+                At GO CAB UK, we take pride in operating our own fleet and managing our transport
+                services directly.
+              </p>
+              <p>
+                Customers can choose from a range of practical vehicles to suit their journey:
+              </p>
+            </div>
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {VEHICLE_SUMMARY.map((vehicle) => (
                 <li
                   key={vehicle.name}
-                  className="rounded-lg border border-[#DCE3EA] bg-white px-4 py-3 text-sm"
+                  className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white px-5 py-4 text-sm"
                 >
                   <h3 className="font-semibold text-[#10243A]">{vehicle.name}</h3>
-                  <p className="mt-1 text-[#506072]">{vehicle.detail}</p>
+                  <p className="mt-1.5 text-[#506072]">{vehicle.detail}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[#506072]">
+            <p className="mt-5 max-w-[75ch] text-[#506072]">
               Our aim is to provide dependable transport, clear communication and a straightforward
               booking experience. Explore full passenger and luggage capacities on{' '}
               <Link
@@ -138,101 +142,105 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section className="border-t border-[#DCE3EA] pt-7">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
-              Our Main Focus: Heathrow Airport Transfers
-            </h2>
-            <p className="mt-2.5 text-[#506072]">
-              <Link
-                to="/heathrow-airport-transfers/"
-                className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-              >
-                Heathrow Airport
-              </Link>{' '}
-              is a key focus of our services. We aim to make journeys to and from Heathrow simple,
-              whether you are travelling for business, going on holiday or collecting family and
-              friends.
-            </p>
-            <p className="mt-2.5 text-[#506072]">
-              We also provide airport transfer services for other major UK airports, including{' '}
-              {OTHER_AIRPORTS.map((airport, index) => (
-                <span key={airport.to}>
-                  {index > 0 && index < OTHER_AIRPORTS.length - 1 && ', '}
-                  {index === OTHER_AIRPORTS.length - 1 && ' and '}
-                  <Link
-                    to={airport.to}
-                    className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-                  >
-                    {airport.name}
-                  </Link>
-                </span>
-              ))}
-              . Browse all guides on our{' '}
-              <Link
-                to="/airport-transfers"
-                className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-              >
-                UK airport transfers hub
-              </Link>
-              .
-            </p>
-          </section>
+          <div className="grid grid-cols-1 gap-10 border-t border-[#DCE3EA] pt-8 lg:grid-cols-2 lg:gap-12">
+            <section>
+              <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+                Our Main Focus: Heathrow Airport Transfers
+              </h2>
+              <p className="mt-2.5 text-[#506072]">
+                <Link
+                  to="/heathrow-airport-transfers/"
+                  className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                >
+                  Heathrow Airport
+                </Link>{' '}
+                is a key focus of our services. We aim to make journeys to and from Heathrow simple,
+                whether you are travelling for business, going on holiday or collecting family and
+                friends.
+              </p>
+              <p className="mt-2.5 text-[#506072]">
+                We also provide airport transfer services for other major UK airports, including{' '}
+                {OTHER_AIRPORTS.map((airport, index) => (
+                  <span key={airport.to}>
+                    {index > 0 && index < OTHER_AIRPORTS.length - 1 && ', '}
+                    {index === OTHER_AIRPORTS.length - 1 && ' and '}
+                    <Link
+                      to={airport.to}
+                      className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                    >
+                      {airport.name}
+                    </Link>
+                  </span>
+                ))}
+                . Browse all guides on our{' '}
+                <Link
+                  to="/airport-transfers"
+                  className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                >
+                  UK airport transfers hub
+                </Link>
+                .
+              </p>
+            </section>
 
-          <section className="border-t border-[#DCE3EA] pt-7">
-            <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
-              Nationwide UK Coverage
-            </h2>
-            <p className="mt-2.5 text-[#506072]">
-              GO CAB UK serves customers across England, Wales and Scotland.
-            </p>
-            <p className="mt-2.5 text-[#506072]">
-              From airport transfers and city journeys to longer-distance private hire trips, we aim
-              to provide practical transport solutions across the UK.
-            </p>
-            <p className="mt-2.5 text-[#506072]">
-              Every enquiry is handled directly by our team. We provide a written quotation based on
-              your journey, vehicle choice and travel requirements so you know the price before
-              confirming your booking.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
+                Nationwide UK Coverage
+              </h2>
+              <div className="mt-2.5 space-y-2.5 text-[#506072]">
+                <p>GO CAB UK serves customers across England, Wales and Scotland.</p>
+                <p>
+                  From airport transfers and city journeys to longer-distance private hire trips, we
+                  aim to provide practical transport solutions across the UK.
+                </p>
+                <p>
+                  Every enquiry is handled directly by our team. We provide a written quotation based
+                  on your journey, vehicle choice and travel requirements so you know the price
+                  before confirming your booking.
+                </p>
+              </div>
+            </section>
+          </div>
 
-          <section className="border-t border-[#DCE3EA] pt-7">
+          <section className="border-t border-[#DCE3EA] pt-8">
             <h2 className="text-2xl font-semibold tracking-tight text-[#10243A]">
               Why Choose GO CAB UK?
             </h2>
-            <ul className="mt-3 space-y-2 list-disc pl-5 text-[#506072]">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 list-disc pl-5 text-[#506072] sm:grid-cols-2">
               {WHY_CHOOSE_ITEMS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
 
-          <section className="rounded-lg bg-[#F3F6F8] border border-[#DCE3EA] p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">
-              Book Your Journey with GO CAB UK
-            </h2>
-            <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
-              Whether you need a Heathrow Airport transfer or transport anywhere across the UK,
-              contact our team for a quotation.
-            </p>
-            <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
-              Tell us your pickup location, destination, travel date, time and passenger
-              requirements. We will help you choose a suitable vehicle and provide a quotation
-              directly.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-[#10243A]">
-              GO CAB UK — Affordable Rides. Across the UK.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+          <section className="flex flex-col gap-6 rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div className="max-w-2xl">
+              <h2 className="text-xl font-semibold text-[#10243A]">
+                Book Your Journey with GO CAB UK
+              </h2>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
+                Whether you need a Heathrow Airport transfer or transport anywhere across the UK,
+                contact our team for a quotation.
+              </p>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
+                Tell us your pickup location, destination, travel date, time and passenger
+                requirements. We will help you choose a suitable vehicle and provide a quotation
+                directly.
+              </p>
+              <p className="mt-3 text-sm font-semibold text-[#10243A]">
+                GO CAB UK — Affordable Rides. Across the UK.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link
                 to="/book"
-                className="rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957] transition-colors"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957] transition-colors"
               >
                 Request a Journey Quote
               </Link>
               <Link
                 to="/contact-us"
-                className="rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654] transition-colors"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654] transition-colors"
               >
                 Contact GO CAB UK
               </Link>

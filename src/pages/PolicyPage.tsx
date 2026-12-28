@@ -104,7 +104,7 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
         canonicalPath={content.path}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: content.title }]} />
 
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
@@ -116,7 +116,7 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
 
         <div className="mt-8 space-y-7 border-t border-[#DCE3EA] pt-8">
           {content.sections.map((section) => (
-            <section key={section.heading}>
+            <section key={section.heading} className="max-w-[75ch]">
               <h2 className="text-xl font-semibold text-[#10243A]">{section.heading}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#506072]">{section.body}</p>
             </section>

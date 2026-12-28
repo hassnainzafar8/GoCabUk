@@ -97,7 +97,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
       />
 
       <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -105,219 +105,243 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
               { label: service.title },
             ]}
           />
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
             {service.h1}
           </h1>
-          <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
             {service.intro}
           </p>
-        </div>
-      </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-8">
-            {service.processSteps && service.processSteps.length > 0 && (
-              <section>
-                <h2 className="text-xl font-semibold text-[#10243A]">
-                  Step-by-Step Booking Process
-                </h2>
-                <ol className="mt-4 space-y-4">
-                  {service.processSteps.map((item) => (
-                    <li
-                      key={item.step}
-                      className="rounded-lg border border-[#DCE3EA] bg-white p-4"
-                    >
-                      <p className="text-xs font-semibold text-[#0F7E69] tabular-nums">
-                        Step {item.step}
-                      </p>
-                      <h3 className="mt-1 text-base font-semibold text-[#10243A]">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#506072]">
-                        {item.description}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Ideal For</h2>
-              <ul className="mt-3 space-y-2 text-[15px] text-[#202B38]">
-                {service.whoItSuits.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#0F7E69] mt-1" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">What to Expect</h2>
-              <ul className="mt-3 space-y-2 text-[15px] text-[#506072] list-disc pl-5">
-                {service.includedHighlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Typical Vehicle Options</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {recommendedFleet.map((v) => (
-                  <li key={v.id} className="text-[#506072]">
-                    <Link
-                      to={`/book?vehicle=${v.id}`}
-                      className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                    >
-                      {v.name}
-                    </Link>
-                    {v.capacityNote ? ` — ${v.capacityNote}` : ` (up to ${v.maxPassengers} pax)`}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-[#506072]">
-                Compare passenger and luggage capacities across all vehicle classes on{' '}
-                <Link
-                  to="/our-fleet"
-                  className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                >
-                  our fleet page
-                </Link>
-                .
-              </p>
-            </section>
-
-            {service.slug === 'city-to-city-transfers' && (
-              <section>
-                <h2 className="text-xl font-semibold text-[#10243A]">UK Cities Covered</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                  Explore transfer notes and nearby airports for the major UK cities we connect:
-                </p>
-                <ul className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
-                  {cityToCityDestinations.map((dest) => (
-                    <li key={dest.slug}>
-                      <Link
-                        to={`/destinations/${dest.slug}`}
-                        className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                      >
-                        {dest.city}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {service.slug === 'long-distance-transfers' && (
-              <section>
-                <h2 className="text-xl font-semibold text-[#10243A]">
-                  Popular Long-Distance Route Guides
-                </h2>
-                <ul className="mt-3 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] text-sm">
-                  {ROUTES.map((route) => (
-                    <li
-                      key={route.slug}
-                      className="flex flex-wrap items-center justify-between gap-2 py-2.5"
-                    >
-                      <Link
-                        to={`/routes/${route.slug}`}
-                        className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                      >
-                        {route.from} to {route.to}
-                      </Link>
-                      <span className="text-xs text-[#506072]">{route.approximateDistance}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {service.slug === 'private-taxi-transfers' && (
-              <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5">
-                <h2 className="text-lg font-semibold text-[#10243A]">Plan Your Journey</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                  Learn more about GO CAB UK and our own fleet on our{' '}
-                  <Link
-                    to="/about-us"
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                  >
-                    About Us
-                  </Link>{' '}
-                  page, browse coverage notes across{' '}
-                  <Link
-                    to="/destinations"
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                  >
-                    UK destinations
-                  </Link>
-                  , or open the{' '}
-                  <Link
-                    to="/book"
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                  >
-                    booking enquiry form
-                  </Link>{' '}
-                  to request a written quote.
-                </p>
-              </section>
-            )}
-
-            {service.hubLink && (
-              <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5">
-                <h2 className="text-lg font-semibold text-[#10243A]">
-                  {service.hubLink.heading ?? 'Explore UK Airport Transfers'}
-                </h2>
-                {service.hubLink.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                    {service.hubLink.description}
-                  </p>
-                )}
-                <Link
-                  to={service.hubLink.to}
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-                >
-                  <span>{service.hubLink.label}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </section>
-            )}
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">
-                Popular UK Airport Transfer Guides
-              </h2>
-              <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-                {featuredAirports.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      to={a.routePath}
-                      className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
-                    >
-                      {a.name} transfers ({a.iata})
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">FAQs</h2>
-              <div className="mt-4">
-                <FaqAccordion items={service.faqs} idPrefix={service.slug} />
-              </div>
-            </section>
-          </div>
-
-          <div className="lg:col-span-6">
+          <div className="mt-5">
             <BookingForm
               id={`service-form-${service.slug}`}
               heading={`Request a ${service.title} Quote`}
-              compact
+              ctaLabel="Get My Quote"
+              heroMode
             />
           </div>
         </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+        {service.processSteps && service.processSteps.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              Step-by-Step Booking Process
+            </h2>
+            <ol
+              className={`mt-5 grid grid-cols-1 gap-4 ${
+                service.processSteps.length === 4
+                  ? 'sm:grid-cols-2 lg:grid-cols-4'
+                  : service.processSteps.length === 3
+                    ? 'md:grid-cols-3'
+                    : 'md:grid-cols-2'
+              }`}
+            >
+              {service.processSteps.map((item) => (
+                <li
+                  key={item.step}
+                  className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white p-5"
+                >
+                  <p className="text-xs font-semibold text-[#0F7E69] tabular-nums">
+                    Step {item.step}
+                  </p>
+                  <h3 className="mt-1.5 text-base font-semibold text-[#10243A]">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
+            <h2 className="text-xl font-semibold text-[#10243A]">Ideal For</h2>
+            <ul className="mt-3 space-y-2.5 text-[15px] text-[#202B38]">
+              {service.whoItSuits.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-[#0F7E69] mt-1" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
+            <h2 className="text-xl font-semibold text-[#10243A]">What to Expect</h2>
+            <ul className="mt-3 space-y-2.5 text-[15px] text-[#506072] list-disc pl-5">
+              {service.includedHighlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="border-t border-[#DCE3EA] pt-10">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+            Typical Vehicle Options
+          </h2>
+          <ul
+            className={`mt-5 grid grid-cols-1 gap-4 text-sm ${
+              recommendedFleet.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
+            }`}
+          >
+            {recommendedFleet.map((v) => (
+              <li
+                key={v.id}
+                className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5 text-[#506072]"
+              >
+                <Link
+                  to={`/book?vehicle=${v.id}`}
+                  className="text-base font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                >
+                  {v.name}
+                </Link>
+                <p className="mt-2 leading-relaxed">
+                  {v.capacityNote ? v.capacityNote : `Up to ${v.maxPassengers} passengers`}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-[#506072]">
+            Compare passenger and luggage capacities across all vehicle classes on{' '}
+            <Link
+              to="/our-fleet"
+              className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+            >
+              our fleet page
+            </Link>
+            .
+          </p>
+        </section>
+
+        {service.slug === 'city-to-city-transfers' && (
+          <section className="border-t border-[#DCE3EA] pt-10">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">UK Cities Covered</h2>
+            <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+              Explore transfer notes and nearby airports for the major UK cities we connect:
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+              {cityToCityDestinations.map((dest) => (
+                <li key={dest.slug}>
+                  <Link
+                    to={`/destinations/${dest.slug}`}
+                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                  >
+                    {dest.city}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {service.slug === 'long-distance-transfers' && (
+          <section className="border-t border-[#DCE3EA] pt-10">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              Popular Long-Distance Route Guides
+            </h2>
+            <ul className="mt-4 grid grid-cols-1 gap-x-10 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] text-sm sm:grid-cols-2">
+              {ROUTES.map((route) => (
+                <li
+                  key={route.slug}
+                  className="flex flex-wrap items-center justify-between gap-2 py-3"
+                >
+                  <Link
+                    to={`/routes/${route.slug}`}
+                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                  >
+                    {route.from} to {route.to}
+                  </Link>
+                  <span className="text-xs text-[#506072] tabular-nums">
+                    {route.approximateDistance}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {service.slug === 'private-taxi-transfers' && (
+          <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6">
+            <h2 className="text-lg font-semibold text-[#10243A]">Plan Your Journey</h2>
+            <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[#506072]">
+              Learn more about GO CAB UK and our own fleet on our{' '}
+              <Link
+                to="/about-us"
+                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+              >
+                About Us
+              </Link>{' '}
+              page, browse coverage notes across{' '}
+              <Link
+                to="/destinations"
+                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+              >
+                UK destinations
+              </Link>
+              , or open the{' '}
+              <Link
+                to="/book"
+                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+              >
+                booking enquiry form
+              </Link>{' '}
+              to request a written quote.
+            </p>
+          </section>
+        )}
+
+        {service.hubLink && (
+          <section className="flex flex-col gap-4 rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div>
+              <h2 className="text-lg font-semibold text-[#10243A]">
+                {service.hubLink.heading ?? 'Explore UK Airport Transfers'}
+              </h2>
+              {service.hubLink.description && (
+                <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+                  {service.hubLink.description}
+                </p>
+              )}
+            </div>
+            <Link
+              to={service.hubLink.to}
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4 whitespace-nowrap"
+            >
+              <span>{service.hubLink.label}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </section>
+        )}
+
+        <section className="border-t border-[#DCE3EA] pt-10">
+          <h2 className="text-xl font-semibold text-[#10243A]">
+            Popular UK Airport Transfer Guides
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            {featuredAirports.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  to={a.routePath}
+                  className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                >
+                  {a.name} transfers ({a.iata})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">FAQs</h2>
+          </div>
+          <div className="lg:col-span-8">
+            <FaqAccordion items={service.faqs} idPrefix={service.slug} />
+          </div>
+        </section>
       </div>
     </>
   );

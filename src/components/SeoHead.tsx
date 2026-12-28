@@ -125,7 +125,8 @@ export function SeoHead({
       canonicalPath === '/bristol-airport-transfers/' ||
       canonicalPath === '/corporate-travel' ||
       canonicalPath === '/destinations' ||
-      canonicalPath === '/destinations/birmingham'
+      canonicalPath === '/destinations/birmingham' ||
+      canonicalPath === '/destinations/bristol'
     ) {
       setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
     }

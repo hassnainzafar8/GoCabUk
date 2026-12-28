@@ -72,7 +72,7 @@ export default function DestinationDetailPage({
       />
 
       <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -80,156 +80,178 @@ export default function DestinationDetailPage({
               { label: destination.city },
             ]}
           />
-          <p className="text-sm font-semibold text-[#0F7E69]">{destination.region}</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+          <p className="text-xs sm:text-sm font-semibold text-[#0F7E69]">{destination.region}</p>
+          <h1 className="mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-[1.12] tracking-tight text-[#10243A]">
             {destination.h1}
           </h1>
-          <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
             {destination.intro}
           </p>
+
+          <div className="mt-5">
+            <BookingForm
+              id={`dest-form-${destination.slug}`}
+              heading={`Request a Quote in ${destination.city}`}
+              ctaLabel="Get My Quote"
+              initialPickup={destination.city}
+              heroMode
+            />
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-8">
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Local Travel Notes</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#506072]">
-                {destination.travelContext}
-              </p>
-            </section>
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
+            <h2 className="text-xl font-semibold text-[#10243A]">Local Travel Notes</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#506072]">
+              {destination.travelContext}
+            </p>
+          </section>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Common Journeys</h2>
-              <ul className="mt-3 space-y-2 text-[15px] text-[#202B38] list-disc pl-5">
-                {destination.commonJourneyTypes.map((j) => (
-                  <li key={j}>{j}</li>
-                ))}
-              </ul>
-            </section>
+          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
+            <h2 className="text-xl font-semibold text-[#10243A]">Common Journeys</h2>
+            <ul className="mt-3 space-y-2 text-[15px] text-[#202B38] list-disc pl-5">
+              {destination.commonJourneyTypes.map((j) => (
+                <li key={j}>{j}</li>
+              ))}
+            </ul>
+          </section>
 
+          <section className={relatedRoutes.length === 0 ? 'md:col-span-2' : ''}>
+            <h2 className="text-xl font-semibold text-[#10243A]">Nearby Airports</h2>
+            <ul
+              className={`mt-3 border-t border-b border-[#DCE3EA] divide-y divide-[#DCE3EA] ${
+                relatedRoutes.length === 0
+                  ? 'grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3'
+                  : ''
+              }`}
+            >
+              {nearbyAirports.map((a) => (
+                <li key={a.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <Link
+                    to={a.routePath}
+                    className="font-semibold text-[#10243A] hover:text-[#0F7E69]"
+                  >
+                    {a.name} ({a.iata})
+                  </Link>
+                  <Link
+                    to={`/book?pickup=${encodeURIComponent(destination.city)}&destination=${encodeURIComponent(a.name)}`}
+                    className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap shrink-0"
+                  >
+                    Request quote &rarr;
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {relatedRoutes.length > 0 && (
             <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Nearby Airports</h2>
+              <h2 className="text-xl font-semibold text-[#10243A]">Related Route Guides</h2>
               <ul className="mt-3 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
-                {nearbyAirports.map((a) => (
-                  <li key={a.slug} className="flex items-center justify-between py-3 text-sm">
+                {relatedRoutes.map((route) => (
+                  <li key={route.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
                     <Link
-                      to={a.routePath}
-                      className="font-semibold text-[#10243A] hover:text-[#0F7E69]"
+                      to={`/routes/${route.slug}`}
+                      className="font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
                     >
-                      {a.name} ({a.iata})
+                      {route.from} to {route.to}
                     </Link>
-                    <Link
-                      to={`/book?pickup=${encodeURIComponent(destination.city)}&destination=${encodeURIComponent(a.name)}`}
-                      className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A]"
-                    >
-                      Request quote &rarr;
-                    </Link>
+                    <span className="text-xs text-[#506072] shrink-0">
+                      {route.approximateDistance}
+                    </span>
                   </li>
                 ))}
               </ul>
             </section>
-
-            {relatedRoutes.length > 0 && (
-              <section>
-                <h2 className="text-xl font-semibold text-[#10243A]">Related Route Guides</h2>
-                <ul className="mt-3 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
-                  {relatedRoutes.map((route) => (
-                    <li key={route.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <Link
-                        to={`/routes/${route.slug}`}
-                        className="font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
-                      >
-                        {route.from} to {route.to}
-                      </Link>
-                      <span className="text-xs text-[#506072]">{route.approximateDistance}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {!hasGuideSections && (
-              <section>
-                <h2 className="text-xl font-semibold text-[#10243A]">{destination.city} FAQs</h2>
-                <div className="mt-4">
-                  <FaqAccordion items={destination.faqs} idPrefix={destination.slug} />
-                </div>
-              </section>
-            )}
-          </div>
-
-          <div className="lg:col-span-6">
-            <BookingForm
-              id={`dest-form-${destination.slug}`}
-              heading={`Request a Quote in ${destination.city}`}
-              initialPickup={destination.city}
-              compact
-            />
-          </div>
+          )}
         </div>
 
+        {!hasGuideSections && (
+          <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+                {destination.city} FAQs
+              </h2>
+            </div>
+            <div className="lg:col-span-8">
+              <FaqAccordion items={destination.faqs} idPrefix={destination.slug} />
+            </div>
+          </section>
+        )}
+
         {hasGuideSections && (
-          <div className="mt-12 max-w-4xl space-y-10 border-t border-[#DCE3EA] pt-10">
-            {destination.guideSections!.map((sec) => (
-              <section key={sec.heading} className="space-y-3">
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <div className="space-y-10 border-t border-[#DCE3EA] pt-10">
+            {destination.guideSections!.map((sec, idx) => (
+              <section
+                key={sec.heading}
+                className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12 ${
+                  idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
+                }`}
+              >
+                <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
                   {sec.heading}
                 </h2>
-                {sec.paragraphs.map((p) => (
-                  <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
-                    {p}
-                  </p>
-                ))}
-                {sec.bullets && sec.bullets.length > 0 && (
-                  <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
-                    {sec.bullets.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
+                <div className="space-y-3 lg:col-span-7">
+                  {sec.paragraphs.map((p) => (
+                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
+                      {p}
+                    </p>
+                  ))}
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
+                      {sec.bullets.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </section>
             ))}
 
-            <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 space-y-4">
-              <h2 className="text-xl font-bold tracking-tight text-[#10243A]">
-                How to Request a Direct Written Quote
-              </h2>
-              <p className="text-sm leading-relaxed text-[#506072]">
-                GO CAB UK operates its own fleet and drivers. Every journey enquiry is reviewed
-                manually by our team—there is no instant automated price or obligation when you
-                submit a request.
-              </p>
-              <ol className="space-y-1.5 text-sm text-[#202B38] list-decimal pl-5">
-                <li>Provide your pickup address, destination, travel date, and time.</li>
-                <li>Select a suitable vehicle category for your passengers and luggage.</li>
-                <li>Request a written quotation directly from GO CAB UK.</li>
-                <li>Accept the quotation and receive your booking confirmation directly.</li>
-              </ol>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to={`/book?pickup=${encodeURIComponent(destination.city)}`}
-                  className="inline-flex items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10243A] transition-colors"
-                >
-                  Request a Journey Quote
-                </Link>
-                <Link
-                  to="/our-fleet"
-                  className="inline-flex items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
-                >
-                  Choose Your Vehicle
-                </Link>
-                <Link
-                  to="/contact-us"
-                  className="inline-flex items-center justify-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] px-2 py-2"
-                >
-                  Contact GO CAB UK
-                </Link>
+            <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8">
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+                <div className="space-y-3 lg:col-span-7">
+                  <h2 className="text-xl font-bold tracking-tight text-[#10243A]">
+                    How to Request a Direct Written Quote
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[#506072]">
+                    GO CAB UK operates its own fleet and drivers. Every journey enquiry is reviewed
+                    manually by our team—there is no instant automated price or obligation when you
+                    submit a request.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <Link
+                      to={`/book?pickup=${encodeURIComponent(destination.city)}`}
+                      className="inline-flex items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10243A] transition-colors"
+                    >
+                      Request a Journey Quote
+                    </Link>
+                    <Link
+                      to="/our-fleet"
+                      className="inline-flex items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                    >
+                      Choose Your Vehicle
+                    </Link>
+                    <Link
+                      to="/contact-us"
+                      className="inline-flex items-center justify-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] px-2 py-2"
+                    >
+                      Contact GO CAB UK
+                    </Link>
+                  </div>
+                </div>
+                <ol className="space-y-2 text-sm text-[#202B38] list-decimal pl-5 lg:col-span-5">
+                  <li>Provide your pickup address, destination, travel date, and time.</li>
+                  <li>Select a suitable vehicle category for your passengers and luggage.</li>
+                  <li>Request a written quotation directly from GO CAB UK.</li>
+                  <li>Accept the quotation and receive your booking confirmation directly.</li>
+                </ol>
               </div>
             </section>
 
-            <section className="space-y-3">
+            <section className="space-y-3 border-t border-[#DCE3EA] pt-8">
               <h2 className="text-xl font-semibold text-[#10243A]">
                 Helpful Transfer &amp; Service Links
               </h2>
@@ -277,19 +299,23 @@ export default function DestinationDetailPage({
               </div>
             </section>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">{destination.city} FAQs</h2>
-              <div className="mt-4">
+            <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+                  {destination.city} FAQs
+                </h2>
+              </div>
+              <div className="lg:col-span-8">
                 <FaqAccordion items={destination.faqs} idPrefix={destination.slug} />
               </div>
             </section>
 
             {destination.officialReferences && destination.officialReferences.length > 0 && (
-              <section className="border-t border-[#DCE3EA] pt-6">
+              <section className="border-t border-[#DCE3EA] pt-8">
                 <h2 className="text-lg font-semibold text-[#10243A]">
                   Official Local Transport Information
                 </h2>
-                <ul className="mt-3 space-y-2.5 text-sm">
+                <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
                   {destination.officialReferences.map((ref) => (
                     <li key={ref.url} className="leading-relaxed">
                       <a

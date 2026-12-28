@@ -353,7 +353,7 @@ export default function AirportHubPage() {
                   key={airport.slug}
                   className={`flex h-full flex-col rounded-lg border bg-white p-5 ${
                     airport.isMainFocus
-                      ? 'border-[#0F7E69] ring-1 ring-[#0F7E69]/20 sm:col-span-2'
+                      ? 'border-[#0F7E69] ring-1 ring-[#0F7E69]/20 sm:col-span-2 lg:col-span-3'
                       : 'border-[#DCE3EA]'
                   }`}
                 >
@@ -421,10 +421,12 @@ export default function AirportHubPage() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_ROUTES.map((route) => (
+            {FEATURED_ROUTES.map((route, idx) => (
               <div
                 key={route.to}
-                className="flex flex-col justify-between rounded-lg border border-[#DCE3EA] bg-white p-4"
+                className={`flex flex-col justify-between rounded-lg border border-[#DCE3EA] bg-white p-5 ${
+                  idx === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
+                }`}
               >
                 <Link
                   to={route.to}
@@ -522,94 +524,98 @@ export default function AirportHubPage() {
 
       {/* 7. FAQs */}
       <section className="border-b border-[#DCE3EA] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            UK Airport Transfers FAQs
-          </h2>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+                UK Airport Transfers FAQs
+              </h2>
+            </div>
 
-          <div className="mt-6 max-w-4xl divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white">
-            <details className="group p-5">
-              <summary
-                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
-              >
-                <span>Which airports can I request a quote for?</span>
-                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                Currently, this directory covers Heathrow, Gatwick, Luton, Stansted, London City,
-                Manchester, Birmingham, Bristol, Edinburgh and Glasgow.
-              </p>
-            </details>
+            <div className="lg:col-span-8 divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white">
+              <details className="group p-5">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+                >
+                  <span>Which airports can I request a quote for?</span>
+                  <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  Currently, this directory covers Heathrow, Gatwick, Luton, Stansted, London City,
+                  Manchester, Birmingham, Bristol, Edinburgh and Glasgow.
+                </p>
+              </details>
 
-            <details className="group p-5">
-              <summary
-                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
-              >
-                <span>Are you a broker?</span>
-                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                No. Instead, GO CAB UK is a direct operator with its own fleet and drivers.
-              </p>
-            </details>
+              <details className="group p-5">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+                >
+                  <span>Are you a broker?</span>
+                  <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  No. Instead, GO CAB UK is a direct operator with its own fleet and drivers.
+                </p>
+              </details>
 
-            <details className="group p-5">
-              <summary
-                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
-              >
-                <span>Will I see a price straight away?</span>
-                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                Not instantly, because we first review each request and then send you a written
-                quote.
-              </p>
-            </details>
+              <details className="group p-5">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+                >
+                  <span>Will I see a price straight away?</span>
+                  <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  Not instantly, because we first review each request and then send you a written
+                  quote.
+                </p>
+              </details>
 
-            <details className="group p-5">
-              <summary
-                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
-              >
-                <span>Do I pay when I send an enquiry?</span>
-                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                No. In fact, you do not pay anything by sending a request.
-              </p>
-            </details>
+              <details className="group p-5">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+                >
+                  <span>Do I pay when I send an enquiry?</span>
+                  <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  No. In fact, you do not pay anything by sending a request.
+                </p>
+              </details>
 
-            <details className="group p-5">
-              <summary
-                className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
-              >
-                <span>Can I travel to a town or city rather than between airports?</span>
-                <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                Yes, so simply enter your destination on the request form. Moreover, our{' '}
-                <Link to="/destinations" className={INLINE_LINK}>
-                  destination guides
-                </Link>{' '}
-                also cover a number of UK towns and cities.
-              </p>
-            </details>
+              <details className="group p-5">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#10243A] ${FOCUS_RING}`}
+                >
+                  <span>Can I travel to a town or city rather than between airports?</span>
+                  <span aria-hidden="true" className="text-[#0F7E69] text-lg leading-none">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                  Yes, so simply enter your destination on the request form. Moreover, our{' '}
+                  <Link to="/destinations" className={INLINE_LINK}>
+                    destination guides
+                  </Link>{' '}
+                  also cover a number of UK towns and cities.
+                </p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 8. Closing Call to Action */}
       <section className="bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-14">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
               Ready to Plan Your Journey?
@@ -618,21 +624,21 @@ export default function AirportHubPage() {
               First, tell us where and when you need to travel. We will then check availability and
               reply with a written quote for your UK airport transfers.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                to="/book"
-                className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
-              >
-                Request a Transfer Quote
-              </Link>
-              <Link
-                to="/heathrow-airport-transfers/"
-                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md border border-[#10243A] bg-white px-5 py-2.5 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
-              >
-                Heathrow Airport transfer guide
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link
+              to="/book"
+              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+            >
+              Request a Transfer Quote
+            </Link>
+            <Link
+              to="/heathrow-airport-transfers/"
+              className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md border border-[#10243A] bg-white px-5 py-2.5 text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+            >
+              Heathrow Airport transfer guide
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

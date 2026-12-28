@@ -95,7 +95,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
       {/* Compact Hero with Prominent Pre-filled Booking Form */}
       <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -127,7 +127,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {/* Pickup, Drop-Off & Road Access Information */}
         <section>
           <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
@@ -150,56 +150,91 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </section>
 
         {/* Terminal-by-Terminal Information */}
-        <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
-            {airport.name} Terminal Guide
-          </h2>
-          <p className="mt-1.5 text-sm sm:text-base text-[#506072] max-w-[68ch]">
-            Include your airline or terminal number in your enquiry so the GO CAB UK team plans the
-            correct car park and approach road for your journey.
-          </p>
-          <div
-            className={`mt-5 grid grid-cols-1 gap-4 ${
-              airport.terminals.length >= 2 ? 'md:grid-cols-2' : 'max-w-3xl'
-            }`}
-          >
-            {airport.terminals.map((term) => (
-              <article
-                key={term.name}
-                className="rounded-lg border border-[#DCE3EA] bg-white p-5"
-              >
-                <h3 className="text-lg font-semibold text-[#10243A]">{term.name}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
-                  <strong className="text-[#10243A]">Pickup:</strong> {term.pickupNote}
+        <section className="border-t border-[#DCE3EA] pt-10">
+          {airport.terminals.length >= 2 ? (
+            <>
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+                {airport.name} Terminal Guide
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-[#506072] max-w-[68ch]">
+                Include your airline or terminal number in your enquiry so the GO CAB UK team plans the
+                correct car park and approach road for your journey.
+              </p>
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {airport.terminals.map((term) => (
+                  <article
+                    key={term.name}
+                    className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                  >
+                    <h3 className="text-lg font-semibold text-[#10243A]">{term.name}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                      <strong className="text-[#10243A]">Pickup:</strong> {term.pickupNote}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                      <strong className="text-[#10243A]">Drop-off:</strong> {term.dropoffNote}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+                  {airport.name} Terminal Guide
+                </h2>
+                <p className="mt-1.5 text-sm sm:text-base text-[#506072]">
+                  Include your airline or terminal number in your enquiry so the GO CAB UK team plans the
+                  correct car park and approach road for your journey.
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                  <strong className="text-[#10243A]">Drop-off:</strong> {term.dropoffNote}
-                </p>
-              </article>
-            ))}
-          </div>
+              </div>
+              <div className="lg:col-span-7 space-y-4">
+                {airport.terminals.map((term) => (
+                  <article
+                    key={term.name}
+                    className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                  >
+                    <h3 className="text-lg font-semibold text-[#10243A]">{term.name}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                      <strong className="text-[#10243A]">Pickup:</strong> {term.pickupNote}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                      <strong className="text-[#10243A]">Drop-off:</strong> {term.dropoffNote}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Airport-Specific Planning & Transport Guides (Batch 1+ expanded airports) */}
         {airport.guideSections && airport.guideSections.length > 0 && (
-          <section className="max-w-4xl space-y-8 border-t border-[#DCE3EA] pt-10">
-            {airport.guideSections.map((sec) => (
-              <div key={sec.heading} className="space-y-3">
-                <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <section className="space-y-8 border-t border-[#DCE3EA] pt-10">
+            {airport.guideSections.map((sec, idx) => (
+              <div
+                key={sec.heading}
+                className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12 ${
+                  idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
+                }`}
+              >
+                <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
                   {sec.heading}
                 </h2>
-                {sec.paragraphs.map((p) => (
-                  <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
-                    {p}
-                  </p>
-                ))}
-                {sec.bullets && sec.bullets.length > 0 && (
-                  <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
-                    {sec.bullets.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
+                <div className="space-y-3 lg:col-span-7">
+                  {sec.paragraphs.map((p) => (
+                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
+                      {p}
+                    </p>
+                  ))}
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
+                      {sec.bullets.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             ))}
           </section>
@@ -364,26 +399,28 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </section>
 
         {/* FAQs */}
-        <section className="max-w-4xl">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
-            {airport.name} Transfer FAQs
-          </h2>
-          <div className="mt-5">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              {airport.name} Transfer FAQs
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
             <FaqAccordion items={airport.faqs} idPrefix={airport.slug} />
           </div>
         </section>
 
         {/* Official Airport Information (Verified External Sources) */}
         {officialReferences.length > 0 && (
-          <section className="max-w-4xl border-t border-[#DCE3EA] pt-8">
+          <section className="border-t border-[#DCE3EA] pt-8">
             <h2 className="text-lg font-semibold text-[#10243A]">
               Official {airport.name} Information
             </h2>
-            <p className="mt-1.5 text-sm text-[#506072]">
+            <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
               Check live flight updates, terminal maps, and official drop-off or parking charges
               directly with the airport before travelling.
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
               {officialReferences.map((ref) => (
                 <li key={ref.url} className="leading-relaxed">
                   <a

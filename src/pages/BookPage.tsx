@@ -50,26 +50,30 @@ export default function BookPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Book Now' }]} />
 
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
-          Request a Booking Quote
-        </h1>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">
-          Submit your journey details below. Our team reviews enquiries manually to check
-          availability across our own fleet and send your written fixed-fare quotation. No payment
-          is collected at this stage.
-        </p>
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#10243A]">
+              Request a Booking Quote
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+              Submit your journey details below. Our team reviews enquiries manually to check
+              availability across our own fleet and send your written fixed-fare quotation. No
+              payment is collected at this stage.
+            </p>
+          </div>
 
-        <div className="mt-8">
-          <BookingForm
-            id="standalone-booking-form"
-            heading="Journey & Passenger Details"
-            initialPickup={pickup}
-            initialDestination={destination}
-            initialVehicle={initialVehicle}
-          />
+          <div className="lg:col-span-8">
+            <BookingForm
+              id="standalone-booking-form"
+              heading="Journey & Passenger Details"
+              initialPickup={pickup}
+              initialDestination={destination}
+              initialVehicle={initialVehicle}
+            />
+          </div>
         </div>
       </div>
     </>

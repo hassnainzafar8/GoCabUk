@@ -175,8 +175,8 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
             ]}
           />
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
                 Birmingham Airport Transfers
               </h1>
@@ -204,8 +204,22 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                   Travelling to BHX? Get a drop-off quote
                 </Link>
               </div>
+            </div>
 
-              <div className="mt-6 overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+              <BookingForm
+                id={FORM_ID}
+                heading="Request a BHX Transfer Quote"
+                intro="First, enter your journey details below. There is no instant price, and sending the form takes no payment."
+                ctaLabel="Get My Quote"
+                initialPickup="Birmingham Airport (BHX)"
+                initialVehicle={selectedVehicle}
+                groupedLayout
+              />
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
                 <picture>
                   <source
                     type="image/avif"
@@ -229,18 +243,6 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                   />
                 </picture>
               </div>
-            </div>
-
-            <div className="lg:col-span-7 scroll-mt-20">
-              <BookingForm
-                id={FORM_ID}
-                heading="Request a BHX Transfer Quote"
-                intro="First, enter your journey details below. There is no instant price, and sending the form takes no payment."
-                ctaLabel="Get My Quote"
-                initialPickup="Birmingham Airport (BHX)"
-                initialVehicle={selectedVehicle}
-                groupedLayout
-              />
             </div>
           </div>
         </div>
@@ -288,11 +290,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Terminal and Road Access */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
             Birmingham Airport Terminal and Road Access
           </h2>
-          <p className="mt-2.5 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
             BHX has one terminal in Solihull, close to the NEC. By road, leave the M42 at Junction 6
             and then follow the A45. However, traffic can build during NEC events and at commuter
             peaks, so allow extra time.
@@ -331,11 +333,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* City, NEC and Solihull */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
             Birmingham Airport Transfers to the City, NEC and Solihull
           </h2>
-          <p className="mt-2.5 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
             Birmingham city centre is about 10 road miles away via the A45. Meanwhile, Solihull, the
             NEC and Resorts World are close to the airport. For exhibitions, please enter the hall,
             hotel or venue postcode so that we can check the correct drop-off point. You can also
@@ -537,11 +539,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Rail and Coach Alternatives */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
             Rail and Coach Alternatives
           </h2>
-          <p className="mt-2.5 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
             The free Air-Rail Link connects the terminal with Birmingham International station and
             the NEC. Also, National Express runs{' '}
             <a
@@ -558,11 +560,13 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* FAQs */}
-        <section className="max-w-4xl border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Birmingham Airport Transfers FAQs
-          </h2>
-          <div className="mt-5 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              Birmingham Airport Transfers FAQs
+            </h2>
+          </div>
+          <div className="divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] lg:col-span-8">
             {BHX_FAQS.map((item, idx) => (
               <details key={`bhx-faq-${idx}`} className="group py-1">
                 <summary
@@ -583,11 +587,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Official Birmingham Airport Information */}
-        <section className="max-w-4xl border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
             Official Birmingham Airport Information
           </h2>
-          <p className="mt-2.5 text-base leading-relaxed text-[#506072]">
+          <p className="text-base leading-relaxed text-[#506072] lg:col-span-7">
             For current flight, parking and access details, visit{' '}
             <a
               href="https://www.birminghamairport.co.uk"
@@ -614,34 +618,48 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
 
         {/* Other UK Airport Guides */}
         <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Other UK Airport Guides
-          </h2>
-          <p className="mt-2.5 max-w-[72ch] text-base leading-relaxed text-[#506072]">
-            Browse the full{' '}
-            <Link
-              to="/airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+                Other UK Airport Guides
+              </h2>
+              <p className="mt-2.5 max-w-[72ch] text-base leading-relaxed text-[#506072]">
+                Browse the full{' '}
+                <Link
+                  to="/airport-transfers"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  UK airport transfers directory
+                </Link>
+                , or visit our main focus,{' '}
+                <Link
+                  to="/heathrow-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Heathrow Airport transfers
+                </Link>
+                . We also have a{' '}
+                <Link
+                  to="/manchester-airport-transfers/"
+                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                >
+                  Manchester Airport guide
+                </Link>
+                .
+              </p>
+            </div>
+            <a
+              href={`#${FORM_ID}`}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToForm();
+              }}
+              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
             >
-              UK airport transfers directory
-            </Link>
-            , or visit our main focus,{' '}
-            <Link
-              to="/heathrow-airport-transfers/"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              Heathrow Airport transfers
-            </Link>
-            . We also have a{' '}
-            <Link
-              to="/manchester-airport-transfers/"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
-            >
-              Manchester Airport guide
-            </Link>
-            .
-          </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              Get My Quote
+            </a>
+          </div>
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
@@ -653,19 +671,6 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
               </li>
             ))}
           </ul>
-
-          <div className="mt-8">
-            <a
-              href={`#${FORM_ID}`}
-              onClick={(e) => {
-                e.preventDefault();
-                jumpToForm();
-              }}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
-            >
-              Get My Quote
-            </a>
-          </div>
         </section>
       </div>
     </>

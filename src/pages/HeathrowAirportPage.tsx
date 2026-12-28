@@ -156,7 +156,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
       {/* Compact Hero with Prominent Pre-filled Quote Enquiry Form */}
       <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -203,7 +203,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {/* 1. Heathrow Airport Overview */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7 space-y-3">
@@ -600,49 +600,53 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
         </section>
 
         {/* 8. Flight Delays & Waiting-Time Information (Honest, No Invented Policies) */}
-        <section className="max-w-4xl space-y-3">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] lg:col-span-5">
             Flight Delays &amp; Waiting-Time Information
           </h2>
-          <p className="text-[15px] leading-relaxed text-[#506072]">
-            Add your airline and flight number when requesting Heathrow Airport transfers so the
-            GO CAB UK team can plan your terminal collection and share exact meeting instructions
-            once your booking is confirmed.
-          </p>
-          <p className="text-[15px] leading-relaxed text-[#506072]">
-            Because each Heathrow journey depends on terminal, arrival time, and parking rules, GO
-            CAB UK does not publish a blanket free waiting-time guarantee.
-          </p>
-          <p className="text-[15px] leading-relaxed text-[#506072]">
-            Any waiting-time allowance, extra car park charges, or late-arrival terms are set out
-            clearly in writing inside your quotation before you confirm.
-          </p>
-          <p className="text-[15px] leading-relaxed text-[#506072]">
-            If your flight is cancelled, diverted, or rebooked onto a new number, contact GO CAB UK
-            directly using the details sent with your booking confirmation.
-          </p>
+          <div className="space-y-3 lg:col-span-7">
+            <p className="text-[15px] leading-relaxed text-[#506072]">
+              Add your airline and flight number when requesting Heathrow Airport transfers so the
+              GO CAB UK team can plan your terminal collection and share exact meeting instructions
+              once your booking is confirmed.
+            </p>
+            <p className="text-[15px] leading-relaxed text-[#506072]">
+              Because each Heathrow journey depends on terminal, arrival time, and parking rules, GO
+              CAB UK does not publish a blanket free waiting-time guarantee.
+            </p>
+            <p className="text-[15px] leading-relaxed text-[#506072]">
+              Any waiting-time allowance, extra car park charges, or late-arrival terms are set out
+              clearly in writing inside your quotation before you confirm.
+            </p>
+            <p className="text-[15px] leading-relaxed text-[#506072]">
+              If your flight is cancelled, diverted, or rebooked onto a new number, contact GO CAB UK
+              directly using the details sent with your booking confirmation.
+            </p>
+          </div>
         </section>
 
         {/* 9. Detailed FAQs */}
-        <section className="max-w-4xl">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
-            Heathrow Airport Transfers FAQs
-          </h2>
-          <div className="mt-5">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              Heathrow Airport Transfers FAQs
+            </h2>
+          </div>
+          <div className="lg:col-span-8">
             <FaqAccordion items={airport.faqs} idPrefix={airport.slug} />
           </div>
         </section>
 
         {/* 10. Official Verified External Links */}
-        <section className="max-w-4xl border-t border-[#DCE3EA] pt-8">
+        <section className="border-t border-[#DCE3EA] pt-8">
           <h2 className="text-lg font-semibold text-[#10243A]">
             Official Heathrow &amp; UK Licensing Information
           </h2>
-          <p className="mt-1.5 text-sm text-[#506072]">
+          <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
             Check live flight statuses, official terminal maps, and forecourt drop-off rules before
             travelling.
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
             {[...officialReferences, GOV_UK_PHV_REFERENCES[0]].map((ref) => (
               <li key={ref.url} className="leading-relaxed">
                 <a

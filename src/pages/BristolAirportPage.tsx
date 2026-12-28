@@ -202,8 +202,8 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             ]}
           />
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
               <h1 className="text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
                 Bristol Airport Transfers
               </h1>
@@ -233,8 +233,22 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
                   Flying out? Quote my trip to the airport
                 </Link>
               </div>
+            </div>
 
-              <div className="mt-6 overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+              <BookingForm
+                id={FORM_ID}
+                heading="Request a BRS Transfer Quote"
+                intro="A few details are enough to start. There is no instant price, and sending the form takes no payment."
+                ctaLabel="Get My Quote"
+                initialPickup="Bristol Airport (BRS)"
+                initialVehicle={selectedVehicle}
+                groupedLayout
+              />
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
                 <picture>
                   <source
                     type="image/avif"
@@ -258,18 +272,6 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
                   />
                 </picture>
               </div>
-            </div>
-
-            <div className="lg:col-span-7 scroll-mt-20">
-              <BookingForm
-                id={FORM_ID}
-                heading="Request a BRS Transfer Quote"
-                intro="A few details are enough to start. There is no instant price, and sending the form takes no payment."
-                ctaLabel="Get My Quote"
-                initialPickup="Bristol Airport (BRS)"
-                initialVehicle={selectedVehicle}
-                groupedLayout
-              />
             </div>
           </div>
         </div>
@@ -334,11 +336,11 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Arriving at Bristol Airport */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+        <section className="grid grid-cols-1 items-start gap-4 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl lg:col-span-5">
             Arriving at Bristol Airport
           </h2>
-          <div className="mt-4 max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072]">
+          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-7">
             <p>
               Please add your flight number to the form, along with your scheduled arrival time. It
               helps us identify the correct flight. Once your booking is confirmed, we will send
@@ -647,16 +649,17 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
           <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
             How to Book Bristol Airport Transfers
           </h2>
-          <ol className="mt-6 max-w-[70ch] space-y-5">
+          <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {BOOKING_STEPS.map((item) => (
-              <li key={item.step} className="flex gap-4">
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#10243A] text-sm font-bold text-white tabular-nums">
+              <li
+                key={item.step}
+                className="flex flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#10243A] text-sm font-bold text-white tabular-nums">
                   {item.step}
                 </span>
-                <p className="text-base leading-relaxed text-[#506072]">
-                  <strong className="font-semibold text-[#10243A]">{item.title}</strong>{' '}
-                  {item.body}
-                </p>
+                <p className="mt-3 text-base font-semibold text-[#10243A]">{item.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">{item.body}</p>
               </li>
             ))}
           </ol>
@@ -673,11 +676,13 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* FAQs */}
-        <section className="max-w-4xl border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Questions About Bristol Airport Transfers
-          </h2>
-          <div className="mt-5 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              Questions About Bristol Airport Transfers
+            </h2>
+          </div>
+          <div className="divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] lg:col-span-8">
             {BRS_FAQS.map((item, idx) => (
               <details key={`brs-faq-${idx}`} className="group py-1">
                 <summary
@@ -746,27 +751,27 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Plan Your Journey */}
-        <section className="max-w-[70ch] border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
-            Plan Your Journey
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#506072]">
-            Planning ahead makes Bristol Airport transfers easier to arrange. Send us the date,
-            addresses and luggage details, and we will come back to you with a written answer about
-            your transfer.
-          </p>
-          <div className="mt-6">
-            <a
-              href={`#${FORM_ID}`}
-              onClick={(e) => {
-                e.preventDefault();
-                jumpToForm();
-              }}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
-            >
-              Get My Quote
-            </a>
+        <section className="flex flex-col gap-6 border-t border-[#DCE3EA] pt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="max-w-[68ch]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-3xl">
+              Plan Your Journey
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+              Planning ahead makes Bristol Airport transfers easier to arrange. Send us the date,
+              addresses and luggage details, and we will come back to you with a written answer about
+              your transfer.
+            </p>
           </div>
+          <a
+            href={`#${FORM_ID}`}
+            onClick={(e) => {
+              e.preventDefault();
+              jumpToForm();
+            }}
+            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
+          >
+            Get My Quote
+          </a>
         </section>
       </div>
     </>
