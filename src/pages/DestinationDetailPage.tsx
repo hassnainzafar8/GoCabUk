@@ -104,14 +104,18 @@ export default function DestinationDetailPage({
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
           <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">Local Travel Notes</h2>
+            <h2 className="text-xl font-semibold text-[#10243A]">
+              {destination.city} Travel Notes
+            </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#506072]">
               {destination.travelContext}
             </p>
           </section>
 
           <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">Common Journeys</h2>
+            <h2 className="text-xl font-semibold text-[#10243A]">
+              Common Journeys from {destination.city}
+            </h2>
             <ul className="mt-3 space-y-2 text-[15px] text-[#202B38] list-disc pl-5">
               {destination.commonJourneyTypes.map((j) => (
                 <li key={j}>{j}</li>
@@ -120,7 +124,9 @@ export default function DestinationDetailPage({
           </section>
 
           <section className={relatedRoutes.length === 0 ? 'md:col-span-2' : ''}>
-            <h2 className="text-xl font-semibold text-[#10243A]">Nearby Airports</h2>
+            <h2 className="text-xl font-semibold text-[#10243A]">
+              Airports Serving {destination.city}
+            </h2>
             <ul
               className={`mt-3 border-t border-b border-[#DCE3EA] divide-y divide-[#DCE3EA] ${
                 relatedRoutes.length === 0
@@ -154,7 +160,9 @@ export default function DestinationDetailPage({
 
           {relatedRoutes.length > 0 && (
             <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">Related Route Guides</h2>
+              <h2 className="text-xl font-semibold text-[#10243A]">
+                {destination.city} Route Guides
+              </h2>
               <ul className="mt-3 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
                 {relatedRoutes.map((route) => (
                   <li key={route.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
@@ -220,7 +228,7 @@ export default function DestinationDetailPage({
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
                 <div className="space-y-3 lg:col-span-8">
                   <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-                    How to Request a Direct Written Quote
+                    How to Request a {destination.city} Written Quote
                   </h2>
                   <p className="text-sm leading-relaxed text-[#506072]">
                     GO CAB UK operates its own fleet and drivers. Every journey enquiry is reviewed
@@ -262,7 +270,7 @@ export default function DestinationDetailPage({
 
             <section className="space-y-3 border-t border-[#DCE3EA] pt-8">
               <h2 className="text-xl font-semibold text-[#10243A]">
-                Helpful Transfer &amp; Service Links
+                Transfer &amp; Service Links for {destination.city}
               </h2>
               <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
                 {!destination.nearbyAirportSlugs.includes('heathrow-airport') && (
@@ -322,7 +330,7 @@ export default function DestinationDetailPage({
             {destination.officialReferences && destination.officialReferences.length > 0 && (
               <section className="border-t border-[#DCE3EA] pt-8">
                 <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
-                  Official Local Transport Information
+                  Official {destination.city} Transport Information
                 </h2>
                 <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
                   {destination.officialReferences.map((ref) => (

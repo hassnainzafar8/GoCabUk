@@ -45,6 +45,8 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
     DESTINATIONS.find((d) => d.slug === slug)
   ).filter((d): d is NonNullable<typeof d> => Boolean(d));
   const canonicalPath = `/services/${service.slug}`;
+  const serviceLabel =
+    service.slug === 'airport-transfers' ? 'Airport Transfers' : service.title;
   const isFamilyService = service.slug === 'family-airport-transfers';
   const ogImage = isFamilyService
     ? `${SITE_CONFIG.domain}/src/assets/images/fleet_mpv7_1797707585476.jpg`
@@ -128,7 +130,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         {service.processSteps && service.processSteps.length > 0 && (
           <section>
             <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Step-by-Step Booking Process
+              Step-by-Step {serviceLabel} Booking Process
             </h2>
             <ol
               className={`mt-5 grid grid-cols-1 gap-4 ${
@@ -159,7 +161,9 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
           <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">Ideal For</h2>
+            <h2 className="text-xl font-semibold text-[#10243A]">
+              Who {serviceLabel} Suit
+            </h2>
             <ul className="mt-3 space-y-2.5 text-[15px] text-[#202B38]">
               {service.whoItSuits.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
@@ -171,7 +175,9 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
           </section>
 
           <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">What to Expect</h2>
+            <h2 className="text-xl font-semibold text-[#10243A]">
+              What to Expect from {serviceLabel}
+            </h2>
             <ul className="mt-3 space-y-2.5 text-[15px] text-[#506072] list-disc pl-5">
               {service.includedHighlights.map((item) => (
                 <li key={item}>{item}</li>
@@ -182,7 +188,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         <section className="border-t border-[#DCE3EA] pt-10">
           <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-            Typical Vehicle Options
+            Vehicle Options for {serviceLabel}
           </h2>
           <ul
             className={`mt-5 grid grid-cols-1 gap-4 text-sm ${
@@ -270,7 +276,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         {service.slug === 'private-taxi-transfers' && (
           <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6">
-            <h2 className="text-lg font-semibold text-[#10243A]">Plan Your Journey</h2>
+            <h2 className="text-lg font-semibold text-[#10243A]">Plan Your Private Taxi Journey</h2>
             <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[#506072]">
               Learn more about GO CAB UK and our own fleet on our{' '}
               <Link
@@ -322,7 +328,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
 
         <section className="border-t border-[#DCE3EA] pt-10">
           <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
-            Popular UK Airport Transfer Guides
+            Airport Guides for {serviceLabel}
           </h2>
           <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
             {featuredAirports.map((a) => (
@@ -341,7 +347,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              FAQs
+              {serviceLabel} FAQs
             </h2>
           </div>
           <div className="lg:col-span-8">
