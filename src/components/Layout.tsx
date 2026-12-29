@@ -194,12 +194,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     {SITE_CONFIG.contactPlaceholders.email}
                   </a>
                 </li>
-                <li className="text-xs text-[#9DB1C6]">
-                  {SITE_CONFIG.contactPlaceholders.phoneNotice}
-                </li>
-                <li className="text-xs text-[#9DB1C6]">
-                  {SITE_CONFIG.contactPlaceholders.addressNotice}
-                </li>
+                {pathname !== '/heathrow-airport-transfers' && (
+                  <>
+                    <li className="text-xs text-[#9DB1C6]">
+                      {SITE_CONFIG.contactPlaceholders.phoneNotice}
+                    </li>
+                    <li className="text-xs text-[#9DB1C6]">
+                      {SITE_CONFIG.contactPlaceholders.addressNotice}
+                    </li>
+                  </>
+                )}
                 <li className="pt-2"><Link to="/about-us" className="hover:text-white">About Us</Link></li>
                 <li><Link to="/contact-us" className="hover:text-white">Contact Us</Link></li>
                 <li><Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
