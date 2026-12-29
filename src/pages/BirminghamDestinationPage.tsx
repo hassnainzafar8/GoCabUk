@@ -8,7 +8,7 @@ import { Link } from '../router/RouterContext';
 
 const PAGE_TITLE = 'Birmingham Private Hire Transfers & NEC Travel | GO CAB UK';
 const PAGE_DESCRIPTION =
-  'Birmingham private hire transfers to Heathrow, BHX, the NEC and beyond. Saloons to 8-seaters, with a written fixed-fare quote and nothing to pay to enquire.';
+  'Birmingham private hire transfers to Heathrow, BHX and the NEC. Saloons to 8-seaters, with a written fixed-fare quote and nothing to pay upfront.';
 const CANONICAL_PATH = '/destinations/birmingham';
 const CANONICAL_URL = `${SITE_CONFIG.domain}${CANONICAL_PATH}`;
 const HERO_IMAGE_PATH = '/images/birmingham-private-hire-transfers.jpg';
@@ -180,21 +180,22 @@ export default function BirminghamDestinationPage() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={HERO_IMAGE_PATH}
                     alt={HERO_IMAGE_ALT}
+                    title={HERO_IMAGE_ALT}
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />

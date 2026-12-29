@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
 import { AIRPORTS } from '../data/airports';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 
 const PAGE_TITLE = 'UK Airport Transfers Directory: 10 Airports | GO CAB UK';
 const PAGE_DESCRIPTION =
@@ -142,6 +142,7 @@ const FOCUS_RING =
 const INLINE_LINK = `font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
 
 export default function AirportHubPage() {
+  const { navigate } = useRouter();
   const [selectedRegion, setSelectedRegion] = useState<string>('All Regions');
 
   const orderedAirports = useMemo(() => {
@@ -271,21 +272,22 @@ export default function AirportHubPage() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={SITE_CONFIG.heroImage}
                     alt="Private hire saloon for UK airport transfers outside a terminal arrivals area"
+                    title="Private hire saloon for UK airport transfers outside a terminal arrivals area"
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />
@@ -377,13 +379,14 @@ export default function AirportHubPage() {
 
                   <div className="mt-auto pt-5 space-y-2.5">
                     <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                      <Link
-                        to={pickupHref}
+                      <button
+                        type="button"
+                        onClick={() => navigate(pickupHref)}
                         aria-label={`Request quote from ${airport.name}`}
-                        className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                        className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                       >
                         Request quote
-                      </Link>
+                      </button>
                       <Link
                         to={airport.routePath}
                         aria-label={airport.guideAriaLabel}
@@ -394,13 +397,14 @@ export default function AirportHubPage() {
                       </Link>
                     </div>
 
-                    <Link
-                      to={dropoffHref}
+                    <button
+                      type="button"
+                      onClick={() => navigate(dropoffHref)}
                       aria-label={`Request drop-off quote to ${airport.name}`}
-                      className={`inline-flex min-h-[44px] items-center text-xs font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
+                      className={`inline-flex min-h-[44px] cursor-pointer items-center text-left text-xs font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`}
                     >
                       Travelling to the airport? Get a drop-off quote
-                    </Link>
+                    </button>
                   </div>
                 </article>
               );

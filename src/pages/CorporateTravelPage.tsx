@@ -5,7 +5,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
 import { FLEET_CATEGORIES } from '../data/fleet';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 import type { VehicleCategoryId } from '../types/booking';
 
 const PAGE_TITLE = 'Corporate Airport Transfers & Business Travel | GO CAB UK';
@@ -100,6 +100,7 @@ const CORPORATE_FAQS = [
 ] as const;
 
 export default function CorporateTravelPage() {
+  const { navigate } = useRouter();
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleCategoryId>('recommend');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -205,12 +206,13 @@ export default function CorporateTravelPage() {
                 >
                   Request a Business Quote
                 </a>
-                <Link
-                  to="/contact-us?type=corporate"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact-us?type=corporate')}
+                  className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Send a corporate enquiry
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -233,21 +235,22 @@ export default function CorporateTravelPage() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={SITE_CONFIG.heroImage}
                     alt={HERO_IMAGE_ALT}
+                    title={HERO_IMAGE_ALT}
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />
@@ -517,12 +520,13 @@ export default function CorporateTravelPage() {
           <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
             Do you book the same airport run every month? Send us the usual addresses, travel days
             and expected frequency through the{' '}
-            <Link
-              to="/contact-us?type=corporate"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+            <button
+              type="button"
+              onClick={() => navigate('/contact-us?type=corporate')}
+              className={`inline cursor-pointer font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
             >
               corporate enquiry form
-            </Link>
+            </button>
             . We will then explain what we can arrange. Each journey is still subject to
             availability and confirmation.
           </p>
@@ -556,6 +560,7 @@ export default function CorporateTravelPage() {
                         <img
                           src={vehicle.imageSrc}
                           alt={vehicle.imageAlt}
+                          title={`${vehicle.name} — ${vehicle.shortLabel}`}
                           width={640}
                           height={478}
                           loading="lazy"

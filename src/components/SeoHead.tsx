@@ -129,7 +129,8 @@ export function SeoHead({
       canonicalPath === '/destinations/bristol' ||
       canonicalPath === '/destinations/cambridge' ||
       canonicalPath === '/edinburgh-airport-transfers/' ||
-      canonicalPath === '/heathrow-airport-transfers/'
+      canonicalPath === '/heathrow-airport-transfers/' ||
+      canonicalPath === '/london-city-airport-transfers/'
     ) {
       setMetaTag('name', 'twitter:image:alt', effOgImageAlt);
     }

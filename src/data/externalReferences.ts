@@ -318,7 +318,7 @@ export const AIRPORT_OFFICIAL_REFERENCES: Record<string, ExternalReference[]> = 
     },
     {
       label: 'National Express Glasgow Airport coaches',
-      url: 'https://www.nationalexpress.com/en/airports/glasgow',
+      url: 'https://www.nationalexpress.com/en/airports',
       description: 'Coach connections serving Glasgow Airport and onward UK routes.',
     },
   ],

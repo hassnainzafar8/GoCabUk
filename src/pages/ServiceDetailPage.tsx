@@ -12,7 +12,7 @@ import { DESTINATIONS } from '../data/destinations';
 import { FLEET_CATEGORIES } from '../data/fleet';
 import { ROUTES } from '../data/routes';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 import type { ServicePageData } from '../types/booking';
 
 const CITY_TO_CITY_SLUGS = [
@@ -36,6 +36,7 @@ const FEATURED_AIRPORT_SLUGS = [
 ];
 
 export default function ServiceDetailPage({ service }: { service: ServicePageData }) {
+  const { navigate } = useRouter();
   const recommendedFleet = FLEET_CATEGORIES.filter((v) =>
     service.suggestedVehicles.includes(v.id)
   );
@@ -193,12 +194,13 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
                 key={v.id}
                 className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5 text-[#506072]"
               >
-                <Link
-                  to={`/book?vehicle=${v.id}`}
-                  className="text-base font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                <button
+                  type="button"
+                  onClick={() => navigate(`/book?vehicle=${v.id}`)}
+                  className="text-left text-base font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] cursor-pointer"
                 >
                   {v.name}
-                </Link>
+                </button>
                 <p className="mt-2 leading-relaxed">
                   {v.capacityNote ? v.capacityNote : `Up to ${v.maxPassengers} passengers`}
                 </p>

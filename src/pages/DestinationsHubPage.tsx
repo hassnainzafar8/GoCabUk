@@ -381,21 +381,22 @@ export default function DestinationsHubPage() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 592px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 592px"
                   />
                   <img
                     src={HERO_IMAGE_PATH}
                     alt={HERO_IMAGE_ALT}
+                    title={HERO_IMAGE_ALT}
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />

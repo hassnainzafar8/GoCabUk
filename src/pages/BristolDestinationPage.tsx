@@ -5,7 +5,7 @@ import { SeoHead } from '../components/SeoHead';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { Link } from '../router/RouterContext';
 
-const PAGE_TITLE = 'Bristol Private Hire Transfers: Heathrow and Bath | GO CAB UK';
+const PAGE_TITLE = 'Bristol Private Hire: Heathrow & Bath | GO CAB UK';
 const PAGE_DESCRIPTION =
   'Bristol private hire transfers from Clifton, Temple Meads and beyond to Heathrow, Gatwick, Bath and BRS. Request a written fixed-fare quote.';
 const CANONICAL_PATH = '/destinations/bristol';
@@ -147,21 +147,22 @@ export default function BristolDestinationPage() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={HERO_IMAGE_PATH}
                     alt={HERO_IMAGE_ALT}
+                    title={HERO_IMAGE_ALT}
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />

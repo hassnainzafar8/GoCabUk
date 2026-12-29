@@ -26,8 +26,8 @@ export default function ServicesHubPage() {
   return (
     <>
       <SeoHead
-        title="Our Transfer Services – Airport, Taxi & Intercity | GO CAB UK"
-        description="Explore GO CAB UK services including airport transfers, private taxi journeys, long-distance rides, city-to-city transfers, family MPVs, and corporate travel."
+        title="UK Transfer Services: Airport, Taxi & Intercity | GO CAB UK"
+        description="Explore GO CAB UK services: airport transfers, private taxi journeys, long-distance rides, city-to-city transfers, family MPVs and corporate cars."
         canonicalPath="/our-services"
         jsonLd={jsonLd}
       />

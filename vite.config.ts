@@ -162,7 +162,8 @@ export default defineConfig(() => {
                   seo.canonicalPath === '/destinations/bristol' ||
                   seo.canonicalPath === '/destinations/cambridge' ||
                   seo.canonicalPath === '/edinburgh-airport-transfers/' ||
-                  seo.canonicalPath === '/heathrow-airport-transfers/'
+                  seo.canonicalPath === '/heathrow-airport-transfers/' ||
+                  seo.canonicalPath === '/london-city-airport-transfers/'
                   ? `<meta name="twitter:image" content="${esc(ogImage)}" />\n    <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />`
                   : `<meta name="twitter:image" content="${esc(ogImage)}" />`
               )
@@ -189,10 +190,11 @@ export default defineConfig(() => {
               '/destinations/bristol': '(max-width: 1023px) 100vw, 480px',
               '/destinations/cambridge': '(max-width: 1023px) 100vw, 480px',
               '/edinburgh-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
+              '/london-city-airport-transfers/': '(max-width: 1023px) 100vw, 480px',
             };
             const preloadSizes = heroPreloadSizes[seo.canonicalPath];
             if (preloadSizes) {
-              const preloadTag = `    <link rel="preload" as="image" type="image/avif" imagesrcset="/src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w" imagesizes="${preloadSizes}" fetchpriority="high" />\n`;
+              const preloadTag = `    <link rel="preload" as="image" type="image/avif" imagesrcset="/src/assets/images/hero_uk_transfer_480.avif 480w, /src/assets/images/hero_uk_transfer_720.avif 720w, /src/assets/images/hero_uk_transfer_1200.avif 1200w" imagesizes="${preloadSizes}" fetchpriority="high" />\n`;
               html = html.replace('</head>', `${preloadTag}  </head>`);
             }
 

@@ -29,7 +29,7 @@ export default function FleetPage() {
   return (
     <>
       <SeoHead
-        title="Our Fleet – Saloon, Executive, Estate & MPV Categories | GO CAB UK"
+        title="Our Fleet: Saloon, Executive, Estate & MPV | GO CAB UK"
         description="Compare GO CAB UK fleet vehicle categories: Saloon, Executive, Estate, MPV 6, MPV 7 Seater, and 8 Seater Minibus for direct UK airport transfers."
         canonicalPath="/our-fleet"
         ogImage={`${SITE_CONFIG.domain}/src/assets/images/fleet_saloon_1797707585281.jpg`}

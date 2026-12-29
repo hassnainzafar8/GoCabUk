@@ -10,10 +10,11 @@ import { AIRPORT_OFFICIAL_REFERENCES } from '../data/externalReferences';
 import { ROUTES } from '../data/routes';
 import { SERVICES } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 import type { AirportPageData, VehicleCategoryId } from '../types/booking';
 
 export default function AirportDetailPage({ airport }: { airport: AirportPageData }) {
+  const { navigate } = useRouter();
   const [selectedDestination, setSelectedDestination] = useState('');
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleCategoryId>('recommend');
 
@@ -365,12 +366,15 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
               Choose Your Vehicle
             </Link>{' '}
             on our UK fleet page,{' '}
-            <Link
-              to={`/book?pickup=${encodeURIComponent(`${airport.name} (${airport.iata})`)}`}
-              className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+            <button
+              type="button"
+              onClick={() =>
+                navigate(`/book?pickup=${encodeURIComponent(`${airport.name} (${airport.iata})`)}`)
+              }
+              className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] cursor-pointer"
             >
               Book Your Airport Transfer
-            </Link>{' '}
+            </button>{' '}
             for a written quotation, or{' '}
             <Link
               to="/contact-us"

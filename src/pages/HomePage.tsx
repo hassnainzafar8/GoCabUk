@@ -10,7 +10,7 @@ import { Link } from '../router/RouterContext';
 
 const PAGE_TITLE = 'Affordable Heathrow & UK Airport Transfers | GO CAB UK';
 const PAGE_DESCRIPTION =
-  'Affordable Heathrow airport transfers and private hire in England, Wales and Scotland. Our own fleet and drivers. Request a quote with no payment to enquire.';
+  'Affordable Heathrow and UK airport transfers with our own fleet and drivers. Request a written quote with no payment required to enquire.';
 
 const HEATHROW_FEATURES = [
   {
@@ -205,21 +205,22 @@ export default function HomePage() {
             <picture>
               <source
                 type="image/avif"
-                srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                 sizes="(max-width: 640px) 100vw, 1024px"
               />
               <source
                 type="image/webp"
-                srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                 sizes="(max-width: 640px) 100vw, 1024px"
               />
               <img
                 src={SITE_CONFIG.heroImage}
                 alt={SITE_CONFIG.heroImageAlt}
+                    title={SITE_CONFIG.heroImageAlt}
                 width={1200}
                 height={670}
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 referrerPolicy="no-referrer"
                 className="h-36 w-full object-cover object-[center_58%] sm:h-48 lg:h-52"
               />

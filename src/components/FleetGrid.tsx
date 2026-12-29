@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Car } from 'lucide-react';
 import { FLEET_CATEGORIES } from '../data/fleet';
-import { Link } from '../router/RouterContext';
+import { useRouter } from '../router/RouterContext';
 
 export function FleetGrid({
   compact = false,
@@ -14,6 +14,7 @@ export function FleetGrid({
   onSelectVehicle?: (vehicleId: string) => void;
   headingLevel?: 'h2' | 'h3';
 }) {
+  const { navigate } = useRouter();
   const HeadingTag = headingLevel;
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -44,6 +45,7 @@ export function FleetGrid({
                   <img
                     src={vehicle.imageSrc}
                     alt={vehicle.imageAlt}
+                    title={`${vehicle.name} — ${vehicle.shortLabel}`}
                     width={640}
                     height={478}
                     loading="lazy"
@@ -90,12 +92,13 @@ export function FleetGrid({
                     Select {vehicle.name} for quote &rarr;
                   </button>
                 ) : (
-                  <Link
-                    to={quoteHref}
-                    className="inline-flex items-center text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline-offset-4 hover:underline whitespace-nowrap"
+                  <button
+                    type="button"
+                    onClick={() => navigate(quoteHref)}
+                    className="inline-flex items-center text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline-offset-4 hover:underline whitespace-nowrap cursor-pointer"
                   >
                     Request {vehicle.name} quote &rarr;
-                  </Link>
+                  </button>
                 )}
               </div>
             </div>

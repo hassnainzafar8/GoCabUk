@@ -24,6 +24,7 @@ import EdinburghAirportPage from './pages/EdinburghAirportPage';
 import FleetPage from './pages/FleetPage';
 import HeathrowAirportPage from './pages/HeathrowAirportPage';
 import HomePage from './pages/HomePage';
+import LondonCityAirportPage from './pages/LondonCityAirportPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PolicyPage from './pages/PolicyPage';
 import RouteDetailPage from './pages/RouteDetailPage';
@@ -86,6 +87,8 @@ function resolvePageElement(rawUrl: string) {
       <BristolAirportPage airport={directAirport} />
     ) : directAirport.slug === 'edinburgh-airport' ? (
       <EdinburghAirportPage airport={directAirport} />
+    ) : directAirport.slug === 'london-city-airport' ? (
+      <LondonCityAirportPage airport={directAirport} />
     ) : (
       <AirportDetailPage airport={directAirport} />
     );

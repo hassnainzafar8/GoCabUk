@@ -201,6 +201,37 @@ export default function ContactPage() {
                 <p>{SITE_CONFIG.contactPlaceholders.hoursNotice}</p>
               </div>
             </div>
+
+            <div className="rounded-lg border border-[#DCE3EA] bg-white p-6 text-sm text-[#506072] space-y-3">
+              <h2 className="text-base font-semibold text-[#10243A]">
+                Helpful Details to Include
+              </h2>
+              <p className="leading-relaxed">
+                Every enquiry is read directly by the GO CAB UK team rather than passed to a broker
+                network. Including a few details upfront helps us reply more clearly.
+              </p>
+              <ul className="list-disc space-y-1.5 pl-4 leading-relaxed">
+                <li>
+                  <strong className="text-[#10243A]">Airport transfers:</strong> share your travel
+                  date, terminal or airport name, pickup postcode, passenger count, and luggage
+                  total.
+                </li>
+                <li>
+                  <strong className="text-[#10243A]">Corporate travel:</strong> mention your
+                  company name, journey frequency, and any booking reference or receipt needs.
+                </li>
+                <li>
+                  <strong className="text-[#10243A]">Existing enquiries:</strong> quote the
+                  reference shown after submission so our team can locate your details promptly.
+                </li>
+              </ul>
+              <p className="text-xs leading-relaxed">
+                No payment is taken when you send a message or request a quote. Journeys are
+                confirmed only after you review and accept your written quotation. We respond in
+                writing with vehicle suitability, pick-up notes, and any applicable airport charges
+                shown clearly before you decide to proceed.
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-7">

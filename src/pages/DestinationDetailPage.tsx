@@ -11,7 +11,7 @@ import { AIRPORTS } from '../data/airports';
 import { ROUTES } from '../data/routes';
 import { SERVICES } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 import type { DestinationPageData } from '../types/booking';
 
 export default function DestinationDetailPage({
@@ -19,6 +19,7 @@ export default function DestinationDetailPage({
 }: {
   destination: DestinationPageData;
 }) {
+  const { navigate } = useRouter();
   const nearbyAirports = AIRPORTS.filter((a) => destination.nearbyAirportSlugs.includes(a.slug));
   const explicitRouteSlugs = new Set(destination.relatedRouteSlugs ?? []);
   const relatedRoutes = ROUTES.filter(
@@ -135,12 +136,17 @@ export default function DestinationDetailPage({
                   >
                     {a.name} ({a.iata})
                   </Link>
-                  <Link
-                    to={`/book?pickup=${encodeURIComponent(destination.city)}&destination=${encodeURIComponent(a.name)}`}
-                    className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap shrink-0"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigate(
+                        `/book?pickup=${encodeURIComponent(destination.city)}&destination=${encodeURIComponent(a.name)}`
+                      )
+                    }
+                    className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Request quote &rarr;
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -222,12 +228,15 @@ export default function DestinationDetailPage({
                     submit a request.
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <Link
-                      to={`/book?pickup=${encodeURIComponent(destination.city)}`}
-                      className="inline-flex items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10243A] transition-colors"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(`/book?pickup=${encodeURIComponent(destination.city)}`)
+                      }
+                      className="inline-flex items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10243A] transition-colors cursor-pointer"
                     >
                       Request a Journey Quote
-                    </Link>
+                    </button>
                     <Link
                       to="/our-fleet"
                       className="inline-flex items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"

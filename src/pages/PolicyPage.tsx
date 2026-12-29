@@ -39,6 +39,10 @@ const POLICY_CONTENT: Record<
         heading: '4. Your Rights',
         body: 'Under UK GDPR, individuals have the right to request access, correction, or deletion of personal information held about them. Contact details for data protection enquiries will be published prior to commercial launch.',
       },
+      {
+        heading: '5. Enquiries & Third Parties',
+        body: 'GO CAB UK operates its own fleet and drivers directly. We do not auction or broker customer enquiry details to unvetted third-party platforms, and information submitted in the booking or contact form is used strictly to assess fleet availability, send your written quote, and communicate about your requested journey.',
+      },
     ],
   },
   terms: {
@@ -68,6 +72,10 @@ const POLICY_CONTENT: Record<
         heading: '5. Legal Review Notice',
         body: 'These terms provide a structured launch draft and must be reviewed and completed with registered UK company details prior to accepting paid customer bookings.',
       },
+      {
+        heading: '6. Changes to Travel Details',
+        body: 'If your pickup address, flight number, arrival time, passenger count, or luggage total changes after receiving a quote, tell the GO CAB UK team as early as possible so availability and vehicle suitability can be checked again before travel.',
+      },
     ],
   },
   cancellation: {
@@ -88,6 +96,14 @@ const POLICY_CONTENT: Record<
       {
         heading: '3. Flight Delays & Cancellations',
         body: 'If your airline reschedules or cancels a flight, notify GO CAB UK directly as soon as possible so pickup arrangements can be adjusted where fleet availability permits.',
+      },
+      {
+        heading: '4. Amendments to Pickup Times or Addresses',
+        body: 'Requests to change pickup time, date, terminal, vehicle category, or destination should be sent with your booking reference so our team can review vehicle availability across our own fleet. Any fare adjustment caused by a route or vehicle change is always confirmed in writing before your journey.',
+      },
+      {
+        heading: '5. Return Journeys & Split Changes',
+        body: 'When amending or cancelling one leg of a return booking, please specify whether the outbound journey, the return journey, or both legs are affected so the remaining transfer stays accurately scheduled. Always include your booking reference in your message and keep your written confirmation until both journeys are complete.',
       },
     ],
   },

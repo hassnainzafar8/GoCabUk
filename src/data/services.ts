@@ -185,7 +185,7 @@ export const SERVICES: ServicePageData[] = [
     h1: 'Family Airport Transfers',
     seoTitle: 'Family Airport Transfers – MPV & Estate Taxis | GO CAB UK',
     metaDescription:
-      'Book spacious estate cars, MPV 6, MPV 7, and 8 seater minibuses for UK family airport transfers. Request a clear quote with space for suitcases and pushchairs.',
+      'Book spacious estate cars, MPV 6, MPV 7 and 8-seater minibuses for UK family airport transfers with room for suitcases, car seats and pushchairs.',
     intro:
       'Keeping the whole family, cabin bags, checked suitcases, and a folding buggy together makes the start and end of a holiday far less stressful. Tell us your exact group and luggage details so we can recommend the right vehicle size.',
     whoItSuits: [

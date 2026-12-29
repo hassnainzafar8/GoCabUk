@@ -151,14 +151,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 GO CAB <span className="text-[#4FE0C3]">UK</span>
               </p>
               <p className="mt-2 text-sm text-[#C7D3DF]">{SITE_CONFIG.tagline}</p>
-              <p className="mt-3 text-xs leading-relaxed text-[#9DB1C6]">
-                Our own fleet. Our own drivers. Direct airport transfers across the UK, with
-                Heathrow Airport transfers as our primary focus.
-              </p>
+              {pathname !== '/london-city-airport-transfers' && (
+                <p className="mt-3 text-xs leading-relaxed text-[#9DB1C6]">
+                  Our own fleet. Our own drivers. Direct airport transfers across the UK, with
+                  Heathrow Airport transfers as our primary focus.
+                </p>
+              )}
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-white">Navigation</h2>
+              <p className="text-sm font-semibold text-white">Navigation</p>
               <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
                 <li><Link to="/" className="hover:text-white">Home</Link></li>
                 <li><Link to="/airport-transfers" className="hover:text-white">Airport Transfers</Link></li>
@@ -170,7 +172,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-white">Popular Airports</h2>
+              <p className="text-sm font-semibold text-white">Popular Airports</p>
               <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
                 <li><Link to="/heathrow-airport-transfers/" className="hover:text-white">Heathrow Airport (LHR)</Link></li>
                 <li><Link to="/gatwick-airport-transfers/" className="hover:text-white">Gatwick Airport (LGW)</Link></li>
@@ -186,7 +188,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-white">Contact &amp; Legal</h2>
+              <p className="text-sm font-semibold text-white">Contact &amp; Legal</p>
               <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
                 <li>
                   <span className="text-[#C7D3DF]">For Enquiries: </span>
@@ -194,16 +196,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     {SITE_CONFIG.contactPlaceholders.email}
                   </a>
                 </li>
-                {pathname !== '/heathrow-airport-transfers' && (
-                  <>
-                    <li className="text-xs text-[#9DB1C6]">
-                      {SITE_CONFIG.contactPlaceholders.phoneNotice}
-                    </li>
-                    <li className="text-xs text-[#9DB1C6]">
-                      {SITE_CONFIG.contactPlaceholders.addressNotice}
-                    </li>
-                  </>
-                )}
+                {pathname !== '/heathrow-airport-transfers' &&
+                  pathname !== '/london-city-airport-transfers' && (
+                    <>
+                      <li className="text-xs text-[#9DB1C6]">
+                        {SITE_CONFIG.contactPlaceholders.phoneNotice}
+                      </li>
+                      <li className="text-xs text-[#9DB1C6]">
+                        {SITE_CONFIG.contactPlaceholders.addressNotice}
+                      </li>
+                    </>
+                  )}
                 <li className="pt-2"><Link to="/about-us" className="hover:text-white">About Us</Link></li>
                 <li><Link to="/contact-us" className="hover:text-white">Contact Us</Link></li>
                 <li><Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>

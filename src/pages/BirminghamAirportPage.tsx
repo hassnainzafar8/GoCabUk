@@ -6,7 +6,7 @@ import { SeoHead } from '../components/SeoHead';
 import { AIRPORTS } from '../data/airports';
 import { FLEET_CATEGORIES } from '../data/fleet';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Link } from '../router/RouterContext';
+import { Link, useRouter } from '../router/RouterContext';
 import type { AirportPageData, VehicleCategoryId } from '../types/booking';
 
 const PAGE_TITLE = 'Birmingham Airport Transfers (BHX)';
@@ -98,6 +98,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleCategoryId>('recommend');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
+  const { navigate } = useRouter();
   const otherAirports = AIRPORTS.filter(
     (a) => a.slug !== airport.slug && a.slug !== 'heathrow-airport' && a.slug !== 'manchester-airport'
   );
@@ -197,12 +198,13 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                 >
                   Get My Quote
                 </a>
-                <Link
-                  to="/book?destination=Birmingham%20Airport%20(BHX)"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                <button
+                  type="button"
+                  onClick={() => navigate('/book?destination=Birmingham%20Airport%20(BHX)')}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto cursor-pointer ${FOCUS_RING}`}
                 >
                   Travelling to BHX? Get a drop-off quote
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -223,21 +225,22 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageAvifSmall} 480w, ${SITE_CONFIG.heroImageAvifMobile} 720w, ${SITE_CONFIG.heroImageAvif} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
+                    srcSet={`${SITE_CONFIG.heroImageWebpSmall} 480w, ${SITE_CONFIG.heroImageWebpMobile} 720w, ${SITE_CONFIG.heroImageWebp} 1200w`}
                     sizes="(max-width: 1023px) 100vw, 480px"
                   />
                   <img
                     src={SITE_CONFIG.heroImage}
                     alt={HERO_IMAGE_ALT}
+                    title={HERO_IMAGE_ALT}
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     referrerPolicy="no-referrer"
                     className="aspect-[1200/670] w-full object-cover object-[center_58%]"
                   />
@@ -472,6 +475,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                         <img
                           src={vehicle.imageSrc}
                           alt={vehicle.imageAlt}
+                          title={`${vehicle.name} — ${vehicle.shortLabel}`}
                           width={640}
                           height={478}
                           loading="lazy"
