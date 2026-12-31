@@ -21,8 +21,8 @@ const HERO_IMAGE_ALT =
 const FORM_ID = 'airport-form-edinburgh-airport';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
-const LINK_CLASS = `font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+const LINK_CLASS = `font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 transition-colors hover:text-[var(--color-secondary)] motion-reduce:transition-none ${FOCUS_RING}`;
 
 const ON_PAGE_LINKS = [
   { label: 'Quote', href: '#quote' },
@@ -144,7 +144,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       />
 
       {/* Hero + Quote Form */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
@@ -154,12 +154,12 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
             ]}
           />
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Edinburgh Airport Transfers
               </h1>
-              <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[#202B38]">
+              <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-92)]">
                 GO CAB UK arranges Edinburgh Airport transfers to the city, the rest of Scotland and
                 addresses further afield, using our own vehicles and drivers. Send us your journey
                 details and a person will reply with a written fixed-fare quote. There is nothing to
@@ -173,7 +173,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
                     e.preventDefault();
                     jumpToForm();
                   }}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Get my quote
                 </a>
@@ -182,7 +182,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
 
             <div
               id="quote"
-              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-20 lg:col-span-12"
             >
               <BookingForm
                 id={FORM_ID}
@@ -195,8 +195,8 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -227,9 +227,9 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </section>
 
       {/* On this page */}
-      <nav aria-label="On this page" className="border-b border-[#DCE3EA] bg-white">
+      <nav aria-label="On this page" className="border-b border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-secondary-75)]">
             On this page:
           </span>
           <div className="flex items-center whitespace-nowrap">
@@ -237,7 +237,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
               <a
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-4 text-sm font-medium text-[var(--color-secondary-92)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {item.label}
               </a>
@@ -247,16 +247,16 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </nav>
 
       {/* Band 1: Meeting point, Drop-off & Tram/Bus comparison (consistent 4/8 left rail) */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="bg-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
           <section
             id="meeting-point"
             className="scroll-mt-20 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Where to meet your driver at Edinburgh Airport
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Pre-booked private hire cars do not use the taxi rank outside the terminal, which
                 is run by the airport&apos;s own taxi company. Instead, we usually meet passengers
@@ -274,12 +274,12 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
 
           <section
             id="drop-off"
-            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12"
+            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Dropping off for your flight
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Drivers can use the charged zone beside the terminal or the free area in the Long
                 Stay car park. The free option allows up to 30 minutes, although the walk to the
@@ -294,7 +294,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
                 >
                   official taxi and drop-off information
                 </a>
-                <span aria-hidden="true" className="mx-2 text-[#9DB1C6]">
+                <span aria-hidden="true" className="mx-2 text-[var(--color-dominant-75)]">
                   |
                 </span>
                 <a
@@ -309,12 +309,12 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
 
           <section
             id="tram-or-car"
-            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12"
+            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Tram, bus or private transfer?
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 For one person with a small bag, public transport is often the sensible choice. The
                 tram links the airport with the city centre, and the Airlink 100 bus runs to
@@ -330,7 +330,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
                 <a href="https://edinburghtrams.com/" className={LINK_CLASS}>
                   Edinburgh Trams
                 </a>
-                <span aria-hidden="true" className="mx-2 text-[#9DB1C6]">
+                <span aria-hidden="true" className="mx-2 text-[var(--color-dominant-75)]">
                   |
                 </span>
                 <a href="https://lothianbuses.com/airport" className={LINK_CLASS}>
@@ -343,16 +343,16 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </div>
 
       {/* Band 2: Into the city & Scotland (consistent 4/8 left rail) */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="border-y border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
           <section
             id="city"
             className="scroll-mt-20 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Edinburgh Airport transfers into the city
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 The airport is at Ingliston, about eight miles west of the centre, and most journeys
                 into town use the A8. From there, we can take you to Haymarket, Waverley, the New
@@ -373,12 +373,12 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
 
           <section
             id="scotland"
-            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12"
+            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Glasgow, Fife, St Andrews and beyond
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Glasgow is reached along the M8, while Stirling is usually a run along the M9.
                 Journeys to Dunfermline, Kirkcaldy and St Andrews generally cross the Queensferry
@@ -404,16 +404,16 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </div>
 
       {/* Band 3: Vehicles (keep existing FleetGrid cards, images & capacities unchanged) */}
-      <div className="bg-white">
+      <div className="bg-[var(--color-dominant)]">
         <section
           id="vehicles"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12"
         >
           <div className="max-w-[70ch]">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Choosing a vehicle for Edinburgh Airport transfers
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
               Count passengers and luggage together, since a full car does not always have room for
               every large case. Choose &ldquo;Recommend for my group&rdquo; in the form if you are
               unsure.
@@ -426,7 +426,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
             />
           </div>
 
-          <p className="mt-6 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Child seats are available, so give us each child&apos;s age. For parents, our{' '}
             <Link to="/services/family-airport-transfers" className={LINK_CLASS}>
               family transfer guide
@@ -445,32 +445,32 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </div>
 
       {/* Band 4: FAQs (consistent 4/8 left rail) */}
-      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <section
           id="faqs"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Edinburgh Airport transfers: common questions
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
+              <div className="divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 sm:px-8">
                 {EDINBURGH_FAQS.map((item) => (
-                  <details key={item.question} className="group py-1">
+                  <details key={item.question} className="group py-2">
                     <summary
-                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                        className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                         aria-hidden="true"
                       />
                     </summary>
-                    <p className="max-w-[70ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                    <p className="max-w-[70ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {item.answer}
                     </p>
                   </details>
@@ -491,27 +491,27 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
       </div>
 
       {/* Band 5: Other UK Airport Transfer Guides (kept from live page) */}
-      <div className="border-t border-[#DCE3EA] bg-white">
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
             Other UK Airport Transfer Guides
           </h2>
-          <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-sm text-[var(--color-secondary-75)]">
             Our own fleet. Our own drivers. Direct airport transfers across the UK, with{' '}
             <Link
               to="/heathrow-airport-transfers/"
-              className={`font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Heathrow Airport transfers
             </Link>{' '}
             as our primary focus.
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className={`inline-flex min-h-[44px] items-center text-[#506072] underline-offset-4 hover:text-[#0F7E69] hover:underline ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] items-center text-[var(--color-secondary-75)] underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] hover:underline ${FOCUS_RING}`}
                 >
                   {a.name} Transfers ({a.iata})
                 </Link>

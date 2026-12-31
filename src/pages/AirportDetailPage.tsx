@@ -95,7 +95,7 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
       />
 
       {/* Compact Hero with Prominent Pre-filled Booking Form */}
-      <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
+      <section className="bg-[var(--color-secondary-04)] border-b border-[var(--color-secondary-16)]">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
@@ -104,17 +104,17 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
               { label: `${airport.name} (${airport.iata})` },
             ]}
           />
-          <p className="text-xs sm:text-sm font-semibold text-[#0F7E69] tabular-nums">
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-secondary)] tabular-nums">
             {airport.iata} · {airport.region}
           </p>
-          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <h1 className="mt-2 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
             {airport.h1}
           </h1>
-          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[var(--color-secondary-75)]">
             {airport.intro}
           </p>
 
-          <div className="mt-5">
+          <div className="mt-6">
             <BookingForm
               id={formId}
               heading={`Request a ${airport.iata} Transfer Quote`}
@@ -128,51 +128,51 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {/* Pickup, Drop-Off & Road Access Information */}
         <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
             {airport.name} Pickup &amp; Drop-Off Information
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="border-t border-[#CBD5E1] pt-4">
-              <h3 className="text-base font-semibold text-[#10243A]">Arrival Pickups</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">{airport.pickupInfo}</p>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="border-t border-[var(--color-secondary-24)] pt-4">
+              <h3 className="text-base font-semibold text-[var(--color-secondary)]">Arrival Pickups</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">{airport.pickupInfo}</p>
             </div>
-            <div className="border-t border-[#CBD5E1] pt-4">
-              <h3 className="text-base font-semibold text-[#10243A]">Departure Drop-Offs</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">{airport.dropoffInfo}</p>
+            <div className="border-t border-[var(--color-secondary-24)] pt-4">
+              <h3 className="text-base font-semibold text-[var(--color-secondary)]">Departure Drop-Offs</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">{airport.dropoffInfo}</p>
             </div>
-            <div className="border-t border-[#CBD5E1] pt-4">
-              <h3 className="text-base font-semibold text-[#10243A]">Motorway &amp; Road Access</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#506072]">{airport.roadAccess}</p>
+            <div className="border-t border-[var(--color-secondary-24)] pt-4">
+              <h3 className="text-base font-semibold text-[var(--color-secondary)]">Motorway &amp; Road Access</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">{airport.roadAccess}</p>
             </div>
           </div>
         </section>
 
         {/* Terminal-by-Terminal Information */}
-        <section className="border-t border-[#DCE3EA] pt-10">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
           {airport.terminals.length >= 2 ? (
             <>
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
                 {airport.name} Terminal Guide
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-[#506072] max-w-[68ch]">
+              <p className="mt-2 text-sm sm:text-base text-[var(--color-secondary-75)] max-w-[68ch]">
                 Include your airline or terminal number in your enquiry so the GO CAB UK team plans the
                 correct car park and approach road for your journey.
               </p>
-              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {airport.terminals.map((term) => (
                   <article
                     key={term.name}
-                    className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                    className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6"
                   >
-                    <h3 className="text-lg font-semibold text-[#10243A]">{term.name}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
-                      <strong className="text-[#10243A]">Pickup:</strong> {term.pickupNote}
+                    <h3 className="text-lg font-semibold text-[var(--color-secondary)]">{term.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
+                      <strong className="text-[var(--color-secondary)]">Pickup:</strong> {term.pickupNote}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                      <strong className="text-[#10243A]">Drop-off:</strong> {term.dropoffNote}
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
+                      <strong className="text-[var(--color-secondary)]">Drop-off:</strong> {term.dropoffNote}
                     </p>
                   </article>
                 ))}
@@ -181,10 +181,10 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
           ) : (
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
-                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                   {airport.name} Terminal Guide
                 </h2>
-                <p className="mt-1.5 text-sm sm:text-base text-[#506072]">
+                <p className="mt-2 text-sm sm:text-base text-[var(--color-secondary-75)]">
                   Include your airline or terminal number in your enquiry so the GO CAB UK team plans the
                   correct car park and approach road for your journey.
                 </p>
@@ -193,14 +193,14 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
                 {airport.terminals.map((term) => (
                   <article
                     key={term.name}
-                    className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                    className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6"
                   >
-                    <h3 className="text-lg font-semibold text-[#10243A]">{term.name}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
-                      <strong className="text-[#10243A]">Pickup:</strong> {term.pickupNote}
+                    <h3 className="text-lg font-semibold text-[var(--color-secondary)]">{term.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
+                      <strong className="text-[var(--color-secondary)]">Pickup:</strong> {term.pickupNote}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#506072]">
-                      <strong className="text-[#10243A]">Drop-off:</strong> {term.dropoffNote}
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
+                      <strong className="text-[var(--color-secondary)]">Drop-off:</strong> {term.dropoffNote}
                     </p>
                   </article>
                 ))}
@@ -211,25 +211,25 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
         {/* Airport-Specific Planning & Transport Guides (Batch 1+ expanded airports) */}
         {airport.guideSections && airport.guideSections.length > 0 && (
-          <section className="space-y-8 border-t border-[#DCE3EA] pt-10">
+          <section className="space-y-8 border-t border-[var(--color-secondary-16)] pt-12">
             {airport.guideSections.map((sec, idx) => (
               <div
                 key={sec.heading}
                 className={`grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12 ${
-                  idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
+                  idx > 0 ? 'border-t border-[var(--color-secondary-16)] pt-8' : ''
                 }`}
               >
-                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
                   {sec.heading}
                 </h2>
-                <div className="space-y-3 lg:col-span-8">
+                <div className="space-y-4 lg:col-span-8">
                   {sec.paragraphs.map((p) => (
-                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
+                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {p}
                     </p>
                   ))}
                   {sec.bullets && sec.bullets.length > 0 && (
-                    <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
+                    <ul className="space-y-2 text-[15px] leading-relaxed text-[var(--color-secondary-75)] list-disc pl-6">
                       {sec.bullets.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -243,38 +243,38 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
         {/* Key Transfer Sections (e.g. Heathrow -> Central London, Gatwick, Other UK Destinations) */}
         <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
             Key {airport.name} Transfer Routes
           </h2>
           <div
-            className={`mt-5 grid grid-cols-1 gap-5 ${
+            className={`mt-6 grid grid-cols-1 gap-6 ${
               airport.keyTransfers.length >= 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'
             }`}
           >
             {airport.keyTransfers.map((transfer) => (
               <article
                 key={transfer.title}
-                className="flex flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5"
+                className="flex flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6"
               >
-                <p className="text-xs font-medium text-[#506072] tabular-nums">
+                <p className="text-xs font-medium text-[var(--color-secondary-75)] tabular-nums">
                   {transfer.distanceNote} · {transfer.corridor}
                 </p>
-                <h3 className="mt-1.5 text-lg font-semibold text-[#10243A]">{transfer.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                <h3 className="mt-2 text-lg font-semibold text-[var(--color-secondary)]">{transfer.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                   {transfer.description}
                 </p>
                 <div className="mt-auto pt-4 flex flex-wrap items-center gap-4 text-sm">
                   <button
                     type="button"
                     onClick={() => jumpToBooking({ destination: transfer.destinationPrefill })}
-                    className="inline-flex items-center gap-1 font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap"
+                    className="inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] whitespace-nowrap"
                   >
                     Enquire for route <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   {transfer.routeSlug && (
                     <Link
                       to={`/routes/${transfer.routeSlug}`}
-                      className="text-xs font-medium text-[#506072] hover:text-[#10243A] underline underline-offset-4"
+                      className="text-xs font-medium text-[var(--color-secondary-75)] hover:text-[var(--color-secondary)] underline underline-offset-4"
                     >
                       Route details
                     </Link>
@@ -287,36 +287,36 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
         {/* Popular Destinations List */}
         <section>
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
             Popular Destinations from {airport.name}
           </h2>
-          <p className="mt-1.5 text-sm text-[#506072]">
+          <p className="mt-2 text-sm text-[var(--color-secondary-75)]">
             Approximate road distances only. Every quote is prepared directly by GO CAB UK after
             checking availability across our own fleet for your postcode.
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-8 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-x-8 divide-y divide-[var(--color-secondary-16)] border-t border-b border-[var(--color-secondary-16)] sm:grid-cols-2">
             {airport.popularDestinations.map((dest) => (
               <li
                 key={dest.name}
-                className="flex items-center justify-between gap-3 py-3.5 text-sm"
+                className="flex items-center justify-between gap-4 py-4 text-sm"
               >
                 <div className="min-w-0">
                   {dest.slug ? (
                     <Link
                       to={`/destinations/${dest.slug}`}
-                      className="font-semibold text-[#10243A] hover:text-[#0F7E69] underline-offset-4 hover:underline"
+                      className="font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] underline-offset-4 hover:underline"
                     >
                       {dest.name}
                     </Link>
                   ) : (
-                    <span className="font-semibold text-[#10243A]">{dest.name}</span>
+                    <span className="font-semibold text-[var(--color-secondary)]">{dest.name}</span>
                   )}
-                  <span className="block text-xs text-[#506072]">{dest.approximateNote}</span>
+                  <span className="block text-xs text-[var(--color-secondary-75)]">{dest.approximateNote}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => jumpToBooking({ destination: dest.name })}
-                  className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap shrink-0"
+                  className="text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] whitespace-nowrap shrink-0"
                 >
                   Quote &rarr;
                 </button>
@@ -325,14 +325,14 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
           </ul>
 
           {relatedRoutes.length > 0 && (
-            <p className="mt-4 text-sm text-[#506072]">
+            <p className="mt-4 text-sm text-[var(--color-secondary-75)]">
               Related route guides:{' '}
               {relatedRoutes.map((r, i) => (
                 <span key={r.slug}>
                   {i > 0 && ' · '}
                   <Link
                     to={`/routes/${r.slug}`}
-                    className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                    className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                   >
                     {r.from} to {r.to}
                   </Link>
@@ -343,11 +343,11 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </section>
 
         {/* Vehicle Categories & Passenger/Luggage Info */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
             Vehicle Categories for {airport.name}
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base text-[#506072] max-w-[68ch]">
+          <p className="mt-2 text-sm sm:text-base text-[var(--color-secondary-75)] max-w-[68ch]">
             GO CAB UK operates its own fleet with our own drivers for direct airport transfers.
             Choose your vehicle below to pre-fill your quote enquiry above.
           </p>
@@ -358,10 +358,10 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
               }
             />
           </div>
-          <p className="mt-4 text-sm text-[#506072]">
+          <p className="mt-4 text-sm text-[var(--color-secondary-75)]">
             <Link
               to="/our-fleet"
-              className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+              className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
             >
               Choose Your Vehicle
             </Link>{' '}
@@ -371,28 +371,28 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
               onClick={() =>
                 navigate(`/book?pickup=${encodeURIComponent(`${airport.name} (${airport.iata})`)}`)
               }
-              className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] cursor-pointer"
+              className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] cursor-pointer"
             >
               Book Your Airport Transfer
             </button>{' '}
             for a written quotation, or{' '}
             <Link
               to="/contact-us"
-              className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+              className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
             >
               Contact GO CAB UK
             </Link>{' '}
             directly.
           </p>
           {relatedServices.length > 0 && (
-            <p className="mt-2 text-sm text-[#506072]">
+            <p className="mt-2 text-sm text-[var(--color-secondary-75)]">
               Relevant services:{' '}
               {relatedServices.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && ' · '}
                   <Link
                     to={`/services/${s.slug}`}
-                    className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                    className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                   >
                     {s.title}
                   </Link>
@@ -403,9 +403,9 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         </section>
 
         {/* FAQs */}
-        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               {airport.name} Transfer FAQs
             </h2>
           </div>
@@ -416,27 +416,27 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
 
         {/* Official Airport Information (Verified External Sources) */}
         {officialReferences.length > 0 && (
-          <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+          <section className="border-t border-[var(--color-secondary-16)] pt-8">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
               Official {airport.name} Information
             </h2>
-            <p className="mt-1.5 max-w-[70ch] text-sm text-[#506072]">
+            <p className="mt-2 max-w-[70ch] text-sm text-[var(--color-secondary-75)]">
               Check live flight updates, terminal maps, and official drop-off or parking charges
               directly with the airport before travelling.
             </p>
-            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-sm md:grid-cols-2">
               {officialReferences.map((ref) => (
                 <li key={ref.url} className="leading-relaxed">
                   <a
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                    className="inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                   >
                     <span>{ref.label}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
-                  <span className="text-[#506072]"> — {ref.description}</span>
+                  <span className="text-[var(--color-secondary-75)]"> — {ref.description}</span>
                 </li>
               ))}
             </ul>
@@ -444,26 +444,26 @@ export default function AirportDetailPage({ airport }: { airport: AirportPageDat
         )}
 
         {/* Internal Links to All Other Airport Transfer Pages */}
-        <section className="border-t border-[#DCE3EA] pt-8">
-          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-8">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
             Other UK Airport Transfer Guides
           </h2>
-          <p className="mt-1.5 text-sm text-[#506072] max-w-[68ch]">
+          <p className="mt-2 text-sm text-[var(--color-secondary-75)] max-w-[68ch]">
             Our own fleet. Our own drivers. Direct airport transfers across the UK, with{' '}
             <Link
               to="/heathrow-airport-transfers/"
-              className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+              className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
             >
               Heathrow Airport transfers
             </Link>{' '}
             as our primary focus.
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className="text-[#506072] hover:text-[#0F7E69] underline-offset-4 hover:underline"
+                  className="text-[var(--color-secondary-75)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] underline-offset-4 hover:underline"
                 >
                   {a.name} Transfers ({a.iata})
                 </Link>

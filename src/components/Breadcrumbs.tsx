@@ -7,23 +7,29 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-[#506072] mb-5">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <nav aria-label="Breadcrumb" className="mb-6 text-[var(--text-muted)]">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <li key={`${item.label}-${idx}`} className="flex items-center gap-2">
               {idx > 0 && (
-                <span aria-hidden="true" className="text-[#94A3B4]">
+                <span aria-hidden="true" className="text-[var(--text-muted)]">
                   /
                 </span>
               )}
               {isLast || !item.to ? (
-                <span className="text-[#10243A] font-medium" aria-current={isLast ? 'page' : undefined}>
+                <span
+                  className="font-semibold text-[var(--color-secondary)]"
+                  aria-current={isLast ? 'page' : undefined}
+                >
                   {item.label}
                 </span>
               ) : (
-                <Link to={item.to} className="hover:text-[#10243A] underline-offset-4 hover:underline">
+                <Link
+                  to={item.to}
+                  className="nav-link-animated hover:text-[var(--color-secondary)]"
+                >
                   {item.label}
                 </Link>
               )}

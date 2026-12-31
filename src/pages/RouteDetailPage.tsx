@@ -76,7 +76,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
         jsonLd={jsonLd}
       />
 
-      <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
+      <section className="bg-[var(--color-secondary-04)] border-b border-[var(--color-secondary-16)]">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
@@ -85,17 +85,17 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
               { label: `${route.from} to ${route.to}` },
             ]}
           />
-          <p className="text-xs sm:text-sm font-semibold text-[#0F7E69]">
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-secondary)]">
             {route.approximateDistance} · {route.roadCorridor}
           </p>
-          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <h1 className="mt-2 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
             {route.h1}
           </h1>
-          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[var(--color-secondary-75)]">
             {route.intro}
           </p>
 
-          <div className="mt-5">
+          <div className="mt-6">
             <BookingForm
               id={`route-form-${route.slug}`}
               heading={`Enquire: ${route.from} to ${route.to}`}
@@ -108,12 +108,12 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-10">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             {route.from} to {route.to} Planning Notes
           </h2>
-          <ul className="space-y-2.5 text-[15px] leading-relaxed text-[#506072] list-disc pl-5 lg:col-span-8">
+          <ul className="space-y-2 text-[15px] leading-relaxed text-[var(--color-secondary-75)] list-disc pl-6 lg:col-span-8">
             {route.planningNotes.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -123,22 +123,22 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
         {route.sections?.map((section) => (
           <section
             key={section.heading}
-            className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-8 lg:grid-cols-12 lg:gap-12"
+            className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-8 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               {section.heading}
             </h2>
-            <div className="space-y-3 lg:col-span-8">
+            <div className="space-y-4 lg:col-span-8">
               {section.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 48)}
-                  className="text-[15px] leading-relaxed text-[#506072]"
+                  className="text-[15px] leading-relaxed text-[var(--color-secondary-75)]"
                 >
                   {paragraph}
                 </p>
               ))}
               {section.bullets && section.bullets.length > 0 && (
-                <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
+                <ul className="space-y-2 text-[15px] leading-relaxed text-[var(--color-secondary-75)] list-disc pl-6">
                   {section.bullets.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -148,12 +148,12 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
           </section>
         ))}
 
-        <div className="grid grid-cols-1 gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 lg:col-span-4">
-            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+        <div className="grid grid-cols-1 gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 lg:col-span-4">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
               {route.from} to {route.to} Quote Policy
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
               We do not display estimated or invented prices. Submit your travel date, passenger
               number, and suitcase count so our team can confirm availability across our own fleet
               and send a clear fixed-fare written quote. No payment is taken when you submit an
@@ -161,15 +161,15 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
             </p>
           </section>
 
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6 text-sm lg:col-span-8">
-            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6 text-sm lg:col-span-8">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
               Related {route.from} to {route.to} Guides
             </h2>
-            <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
               {reverseRoute && (
                 <Link
                   to={`/routes/${reverseRoute.slug}`}
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   Return route: {reverseRoute.from} to {reverseRoute.to}
                 </Link>
@@ -178,7 +178,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
                 <Link
                   key={relRoute.slug}
                   to={`/routes/${relRoute.slug}`}
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   {relRoute.from} to {relRoute.to} route guide
                 </Link>
@@ -187,7 +187,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
                 <Link
                   key={airport.slug}
                   to={airport.routePath}
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   {airport.name} ({airport.iata}) transfer guide
                 </Link>
@@ -196,7 +196,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
                 <Link
                   key={dest.slug}
                   to={`/destinations/${dest.slug}`}
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   {dest.city} private hire transfers
                 </Link>
@@ -204,7 +204,7 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
               {route.includeDestinationsHubLink && (
                 <Link
                   to="/destinations"
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   Browse UK destinations &amp; coverage guides
                 </Link>
@@ -213,14 +213,14 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
                 <Link
                   key={service.slug}
                   to={`/services/${service.slug}`}
-                  className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   {service.title}
                 </Link>
               ))}
               <Link
                 to="/our-fleet"
-                className="text-[#0F7E69] font-medium underline underline-offset-4 hover:text-[#10243A]"
+                className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 font-medium underline underline-offset-4 hover:text-[var(--color-secondary)]"
               >
                 Compare saloon, executive, estate &amp; MPV vehicles for this route
               </Link>
@@ -228,9 +228,9 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
           </section>
         </div>
 
-        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               {route.from} to {route.to} FAQs
             </h2>
           </div>
@@ -240,23 +240,23 @@ export default function RouteDetailPage({ route }: { route: RoutePageData }) {
         </section>
 
         {route.officialReferences && route.officialReferences.length > 0 && (
-          <section className="border-t border-[#DCE3EA] pt-8">
-            <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+          <section className="border-t border-[var(--color-secondary-16)] pt-8">
+            <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
               Official Road Information for {route.from} to {route.to}
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-sm md:grid-cols-2">
               {route.officialReferences.map((ref) => (
                 <li key={ref.url} className="leading-relaxed">
                   <a
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                    className="inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                   >
                     <span>{ref.label}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
-                  <span className="text-[#506072]"> — {ref.description}</span>
+                  <span className="text-[var(--color-secondary-75)]"> — {ref.description}</span>
                 </li>
               ))}
             </ul>

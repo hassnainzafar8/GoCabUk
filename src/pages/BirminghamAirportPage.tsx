@@ -18,7 +18,7 @@ const HERO_IMAGE_ALT = 'Private hire saloon for Birmingham Airport transfers at 
 const FORM_ID = 'quote-form';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
 
 const BOOKING_STEPS = [
   {
@@ -166,7 +166,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
       />
 
       {/* Hero: H1, intro, two buttons + hero image left, quote form right */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
@@ -177,38 +177,38 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
           />
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Birmingham Airport Transfers
               </h1>
-              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-92)]">
                 GO CAB UK provides Birmingham Airport transfers with its own fleet and drivers, so
                 you book directly with the operator rather than a broker. Tell us your journey, and
                 we will then check availability and send a written quote for travel to or from BHX.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={`#${FORM_ID}`}
                   onClick={(e) => {
                     e.preventDefault();
                     jumpToForm();
                   }}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Get My Quote
                 </a>
                 <button
                   type="button"
                   onClick={() => navigate('/book?destination=Birmingham%20Airport%20(BHX)')}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto cursor-pointer ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[var(--color-secondary)] bg-[var(--color-dominant)] px-4 py-2 text-center text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary-04)] motion-reduce:transition-none sm:w-auto cursor-pointer ${FOCUS_RING}`}
                 >
                   Travelling to BHX? Get a drop-off quote
                 </button>
               </div>
             </div>
 
-            <div className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+            <div className="scroll-mt-20 lg:col-span-12">
               <BookingForm
                 id={FORM_ID}
                 heading="Request a BHX Transfer Quote"
@@ -220,8 +220,8 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -251,20 +251,20 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {/* Pickup and Drop-Off */}
         <section>
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Birmingham Airport Pickup and Drop-Off
           </h2>
-          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Arrivals and departures use different areas, so please check which applies to you.
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <article className="flex flex-col rounded-lg border border-[#DCE3EA] bg-white p-6">
-              <h3 className="text-lg font-semibold text-[#10243A]">Arrival Pickups</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article className="flex flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Arrival Pickups</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Drivers meet arriving passengers using an airport car park rather than the drop-off
                 areas. After your booking is confirmed, we will send the meeting instructions and
                 contact details. In addition, please add your flight number to the form if you have
@@ -272,9 +272,9 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
               </p>
             </article>
 
-            <article className="flex flex-col rounded-lg border border-[#DCE3EA] bg-white p-6">
-              <h3 className="text-lg font-semibold text-[#10243A]">Departure Drop-Offs</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+            <article className="flex flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Departure Drop-Offs</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Passengers can be dropped at Premium Set Down, right outside the terminal.
                 Alternatively, the Drop Off car park is a short walk away, and a free bus also
                 serves it. Because airport tariffs change, please check the{' '}
@@ -282,7 +282,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                   href="https://www.birminghamairport.co.uk/parking/drop-off-and-pick-up/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   official drop-off and pick-up guidance
                 </a>{' '}
@@ -293,11 +293,11 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Terminal and Road Access */}
-        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             Birmingham Airport Terminal and Road Access
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
+          <p className="text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
             BHX has one terminal in Solihull, close to the NEC. By road, leave the M42 at Junction 6
             and then follow the A45. However, traffic can build during NEC events and at commuter
             peaks, so allow extra time.
@@ -305,29 +305,29 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* How to Book */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             How to Book Birmingham Airport Transfers
           </h2>
-          <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BOOKING_STEPS.map((item) => (
               <li
                 key={item.step}
-                className="flex flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5"
+                className="flex flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#10243A] text-sm font-bold text-white tabular-nums">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-secondary)] text-sm font-bold text-[var(--color-dominant)] tabular-nums">
                   {item.step}
                 </span>
-                <p className="mt-3 text-base font-semibold text-[#10243A]">{item.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">{item.body}</p>
+                <p className="mt-4 text-base font-semibold text-[var(--color-secondary)]">{item.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">{item.body}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-sm text-[#506072]">
+          <p className="mt-6 text-sm text-[var(--color-secondary-75)]">
             For more detail, read{' '}
             <Link
               to="/services/airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               how pre-booked airport transfers work
             </Link>
@@ -336,18 +336,18 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* City, NEC and Solihull */}
-        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             Birmingham Airport Transfers to the City, NEC and Solihull
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
+          <p className="text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
             Birmingham city centre is about 10 road miles away via the A45. Meanwhile, Solihull, the
             NEC and Resorts World are close to the airport. For exhibitions, please enter the hall,
             hotel or venue postcode so that we can check the correct drop-off point. You can also
             read about{' '}
             <Link
               to="/destinations/birmingham"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Birmingham private hire and Heathrow connections
             </Link>
@@ -356,38 +356,38 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Popular Destinations from BHX */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Popular Destinations from BHX
           </h2>
-          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Distances are approximate because they depend on your exact address.
           </p>
 
           {/* Desktop Table */}
-          <div className="mt-5 hidden overflow-hidden rounded-lg border border-[#DCE3EA] bg-white sm:block">
+          <div className="mt-6 hidden overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] sm:block">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-[#F3F6F8] text-[#10243A]">
+              <thead className="bg-[var(--color-secondary-04)] text-[var(--color-secondary)]">
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold border-b border-[#DCE3EA]">
+                  <th scope="col" className="px-6 py-4 font-semibold border-b border-[var(--color-secondary-16)]">
                     Destination
                   </th>
-                  <th scope="col" className="px-5 py-3 font-semibold border-b border-[#DCE3EA]">
+                  <th scope="col" className="px-6 py-4 font-semibold border-b border-[var(--color-secondary-16)]">
                     Approximate distance
                   </th>
-                  <th scope="col" className="px-5 py-3 font-semibold border-b border-[#DCE3EA]">
+                  <th scope="col" className="px-6 py-4 font-semibold border-b border-[var(--color-secondary-16)]">
                     Main road
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE3EA] text-[#506072]">
+              <tbody className="divide-y divide-[var(--color-secondary-16)] text-[var(--color-secondary-75)]">
                 {DESTINATIONS_TABLE.map((row) => (
                   <tr key={row.destination}>
-                    <td className="px-5 py-3.5 font-semibold text-[#10243A]">
+                    <td className="px-6 py-4 font-semibold text-[var(--color-secondary)]">
                       {row.to ? (
                         <Link
                           to={row.to}
-                          className={`text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                          className={`text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                         >
                           {row.destination}
                         </Link>
@@ -395,8 +395,8 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                         row.destination
                       )}
                     </td>
-                    <td className="px-5 py-3.5 tabular-nums">{row.distance}</td>
-                    <td className="px-5 py-3.5">{row.road}</td>
+                    <td className="px-6 py-4 tabular-nums">{row.distance}</td>
+                    <td className="px-6 py-4">{row.road}</td>
                   </tr>
                 ))}
               </tbody>
@@ -404,14 +404,14 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
           </div>
 
           {/* Mobile Stacked Rows */}
-          <ul className="mt-5 divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white sm:hidden">
+          <ul className="mt-6 divide-y divide-[var(--color-secondary-16)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] sm:hidden">
             {DESTINATIONS_TABLE.map((row) => (
-              <li key={row.destination} className="px-4 py-3.5 text-sm">
-                <p className="font-semibold text-[#10243A]">
+              <li key={row.destination} className="px-4 py-4 text-sm">
+                <p className="font-semibold text-[var(--color-secondary)]">
                   {row.to ? (
                     <Link
                       to={row.to}
-                      className={`text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                      className={`text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                     >
                       {row.destination}
                     </Link>
@@ -419,26 +419,26 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                     row.destination
                   )}
                 </p>
-                <p className="mt-1 text-xs text-[#506072] tabular-nums">
+                <p className="mt-2 text-xs text-[var(--color-secondary-75)] tabular-nums">
                   Approximate distance: {row.distance} · Main road: {row.road}
                 </p>
               </li>
             ))}
           </ul>
 
-          <p className="mt-4 max-w-[72ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-4 max-w-[72ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             We also receive enquiries for Coventry, Wolverhampton, Walsall, Warwick, Leamington Spa
             and Leicester. Furthermore, you can read about{' '}
             <Link
               to="/services/long-distance-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               long-distance transfers
             </Link>{' '}
             and{' '}
             <Link
               to="/services/city-to-city-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               city-to-city transfers
             </Link>
@@ -447,25 +447,25 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Vehicles */}
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Vehicles for Birmingham Airport Transfers
           </h2>
-          <p className="mt-2 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Choose by both passengers and luggage. For instance, business travellers may prefer a
             saloon, while families with pushchairs often need more boot space. If you are unsure,
             select &ldquo;Recommend for my group&rdquo;.
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FLEET_CATEGORIES.map((vehicle) => {
               const failed = failedImages[vehicle.id];
               return (
                 <article
                   key={vehicle.id}
-                  className="flex h-full flex-col overflow-hidden rounded-lg border border-[#DCE3EA] bg-white"
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6F8]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-secondary-04)]">
                     {!failed ? (
                       <picture>
                         {vehicle.imageAvifSrc && (
@@ -488,23 +488,23 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                         />
                       </picture>
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F3F6F8] px-4 text-center text-[#506072]">
-                        <Car className="h-10 w-10 text-[#10243A]" aria-hidden="true" />
-                        <span className="text-sm font-semibold text-[#10243A]">{vehicle.name}</span>
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--color-secondary-04)] px-4 text-center text-[var(--color-secondary-75)]">
+                        <Car className="h-10 w-10 text-[var(--color-secondary)]" aria-hidden="true" />
+                        <span className="text-sm font-semibold text-[var(--color-secondary)]">{vehicle.name}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-lg font-semibold text-[#10243A]">{vehicle.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#506072] tabular-nums">
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-lg font-semibold text-[var(--color-secondary)]">{vehicle.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)] tabular-nums">
                       {BHX_VEHICLE_COPY[vehicle.id]}
                     </p>
                     <div className="mt-auto pt-4">
                       <button
                         type="button"
                         onClick={() => jumpToForm(vehicle.id as VehicleCategoryId)}
-                        className={`inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline-offset-4 hover:underline ${FOCUS_RING}`}
+                        className={`inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline-offset-4 hover:underline ${FOCUS_RING}`}
                       >
                         <span>Select {vehicle.name} for quote</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -516,25 +516,25 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
             })}
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 text-sm leading-relaxed text-[var(--color-secondary-75)]">
             You can also compare{' '}
             <Link
               to="/our-fleet"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               our fleet
             </Link>
             , or see{' '}
             <Link
               to="/services/family-airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               family airport transfers
             </Link>{' '}
             and{' '}
             <Link
               to="/corporate-travel"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               corporate travel
             </Link>
@@ -543,18 +543,18 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Rail and Coach Alternatives */}
-        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             Rail and Coach Alternatives
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
+          <p className="text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
             The free Air-Rail Link connects the terminal with Birmingham International station and
             the NEC. Also, National Express runs{' '}
             <a
               href="https://www.nationalexpress.com/en/airports/birmingham"
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               coaches from the airport
             </a>
@@ -564,25 +564,25 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* FAQs */}
-        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Birmingham Airport Transfers FAQs
             </h2>
           </div>
-          <div className="divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] lg:col-span-8">
+          <div className="divide-y divide-[var(--color-secondary-16)] border-t border-b border-[var(--color-secondary-16)] lg:col-span-8">
             {BHX_FAQS.map((item, idx) => (
-              <details key={`bhx-faq-${idx}`} className="group py-1">
+              <details key={`bhx-faq-${idx}`} className="group py-2">
                 <summary
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] ${FOCUS_RING}`}
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] ${FOCUS_RING}`}
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                    className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                   {item.answer}
                 </p>
               </details>
@@ -591,17 +591,17 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Official Birmingham Airport Information */}
-        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             Official Birmingham Airport Information
           </h2>
-          <p className="text-base leading-relaxed text-[#506072] lg:col-span-8">
+          <p className="text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
             For current flight, parking and access details, visit{' '}
             <a
               href="https://www.birminghamairport.co.uk"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1 font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               <span>Birmingham Airport</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -611,7 +611,7 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
               href="https://www.birminghamairport.co.uk/parking/drop-off-car-park/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1 font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               <span>Drop Off car park page</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -621,31 +621,31 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
         </section>
 
         {/* Other UK Airport Guides */}
-        <section className="border-t border-[#DCE3EA] pt-10">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div>
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Other UK Airport Guides
               </h2>
-              <p className="mt-2.5 max-w-[72ch] text-base leading-relaxed text-[#506072]">
+              <p className="mt-2 max-w-[72ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
                 Browse the full{' '}
                 <Link
                   to="/airport-transfers"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   UK airport transfers directory
                 </Link>
                 , or visit our main focus,{' '}
                 <Link
                   to="/heathrow-airport-transfers/"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   Heathrow Airport transfers
                 </Link>
                 . We also have a{' '}
                 <Link
                   to="/manchester-airport-transfers/"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   Manchester Airport guide
                 </Link>
@@ -658,17 +658,17 @@ export default function BirminghamAirportPage({ airport }: { airport: AirportPag
                 e.preventDefault();
                 jumpToForm();
               }}
-              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
+              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
             >
               Get My Quote
             </a>
           </div>
-          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className={`inline-flex min-h-[44px] items-center text-[#506072] underline-offset-4 hover:text-[#0F7E69] hover:underline ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] items-center text-[var(--color-secondary-75)] underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] hover:underline ${FOCUS_RING}`}
                 >
                   {a.name} Transfers ({a.iata})
                 </Link>

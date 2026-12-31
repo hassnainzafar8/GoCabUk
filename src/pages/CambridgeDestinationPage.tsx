@@ -17,8 +17,8 @@ const HERO_IMAGE_ALT =
   'Private hire saloon outside a UK airport arrivals area, illustrating Cambridge airport transfers';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
-const LINK_CLASS = `font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+const LINK_CLASS = `font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 transition-colors hover:text-[var(--color-secondary)] motion-reduce:transition-none ${FOCUS_RING}`;
 
 const ON_PAGE_LINKS = [
   { label: 'Heathrow', href: '#heathrow' },
@@ -123,8 +123,8 @@ export default function CambridgeDestinationPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -133,12 +133,12 @@ export default function CambridgeDestinationPage() {
             ]}
           />
 
-          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Cambridge Airport Transfers and Private Hire
               </h1>
-              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#202B38] sm:text-[1.0625rem]">
+              <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-92)] sm:text-[1.0625rem]">
                 GO CAB UK arranges Cambridge airport transfers and private hire from homes, hotels,
                 offices, research campuses and stations to Heathrow, Stansted, Luton and Gatwick. We
                 use our own fleet and drivers. Send us your journey details and our team will reply
@@ -148,7 +148,7 @@ export default function CambridgeDestinationPage() {
               <div className="mt-6">
                 <a
                   href="#quote"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Request a Cambridge quote
                 </a>
@@ -157,10 +157,10 @@ export default function CambridgeDestinationPage() {
 
             <div
               id="quote"
-              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-20 lg:col-span-12"
             >
               <div className="mb-4 max-w-[65ch]">
-                <p className="text-sm leading-relaxed text-[#506072]">
+                <p className="text-sm leading-relaxed text-[var(--color-secondary-75)]">
                   Enter your pick-up address, destination, date, time, passengers and luggage. There
                   is no instant automated price: a member of our team checks availability and sends
                   your written quote before you confirm.
@@ -175,8 +175,8 @@ export default function CambridgeDestinationPage() {
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_3px_rgba(16,36,58,0.06)]">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(11,31,58,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -207,9 +207,9 @@ export default function CambridgeDestinationPage() {
       </section>
 
       {/* On this page */}
-      <nav aria-label="On this page" className="border-b border-[#DCE3EA] bg-white">
+      <nav aria-label="On this page" className="border-b border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-secondary-75)]">
             On this page:
           </span>
           <div className="flex items-center whitespace-nowrap">
@@ -217,7 +217,7 @@ export default function CambridgeDestinationPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-4 text-sm font-medium text-[var(--color-secondary-92)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {item.label}
               </a>
@@ -227,14 +227,14 @@ export default function CambridgeDestinationPage() {
       </nav>
 
       {/* Band 1: Heathrow & Other Airport Connections */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="bg-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="heathrow" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Cambridge to Heathrow Airport and back
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Heathrow is our main airport focus, and road journeys from Cambridge typically
                   follow the M11 and M25. There is no direct train from Cambridge to Heathrow: rail
@@ -259,19 +259,19 @@ export default function CambridgeDestinationPage() {
 
             <section
               id="airports"
-              className="scroll-mt-20 border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-10)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Stansted, Luton and Gatwick connections
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Cambridge also sits within reach of three other major airports, each with its own
                   rail and road options:
                 </p>
-                <ul className="list-disc space-y-2.5 pl-5">
+                <ul className="list-disc space-y-2 pl-6">
                   <li>
-                    <strong className="font-semibold text-[#10243A]">Stansted (STN):</strong> South
+                    <strong className="font-semibold text-[var(--color-secondary)]">Stansted (STN):</strong> South
                     along the M11. Direct Greater Anglia and CrossCountry trains connect Cambridge
                     and Cambridge South with the station beneath the terminal, alongside National
                     Express coaches. See our{' '}
@@ -281,7 +281,7 @@ export default function CambridgeDestinationPage() {
                     .
                   </li>
                   <li>
-                    <strong className="font-semibold text-[#10243A]">Luton (LTN):</strong> Reached
+                    <strong className="font-semibold text-[var(--color-secondary)]">Luton (LTN):</strong> Reached
                     by road across the A505. Rail journeys require changing in London and taking the
                     Luton DART shuttle from Luton Airport Parkway, while direct coaches also run
                     from Cambridge. See our{' '}
@@ -291,7 +291,7 @@ export default function CambridgeDestinationPage() {
                     .
                   </li>
                   <li>
-                    <strong className="font-semibold text-[#10243A]">Gatwick (LGW):</strong> Direct
+                    <strong className="font-semibold text-[var(--color-secondary)]">Gatwick (LGW):</strong> Direct
                     Thameslink trains serve Gatwick from Cambridge. By road, journeys usually take
                     the M11, M25 and M23. See our{' '}
                     <Link to="/gatwick-airport-transfers/" className={LINK_CLASS}>
@@ -322,14 +322,14 @@ export default function CambridgeDestinationPage() {
       </div>
 
       {/* Band 2: Cambridge Locations & Business/University/Group Travel */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="border-y border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="locations" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Cambridge locations and collection planning
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Central Cambridge operates pedestrian-priority streets, automatic rising bollards
                   on key routes including Bridge Street, Silver Street, St John&apos;s Street and
@@ -340,9 +340,9 @@ export default function CambridgeDestinationPage() {
                 <p>
                   Outside the historic core, mention the exact building or station entrance.
                   Cambridge railway station serves the south-east side of the centre, while{' '}
-                  <strong className="font-semibold text-[#10243A]">Cambridge North</strong> sits
+                  <strong className="font-semibold text-[var(--color-secondary)]">Cambridge North</strong> sits
                   close to Milton Road and Cambridge Science Park. To the south,{' '}
-                  <strong className="font-semibold text-[#10243A]">Cambridge South</strong> opened
+                  <strong className="font-semibold text-[var(--color-secondary)]">Cambridge South</strong> opened
                   in June 2026 beside the Cambridge Biomedical Campus (including Addenbrooke&apos;s
                   and Royal Papworth hospitals), where ANPR cameras manage internal campus roads.
                 </p>
@@ -355,12 +355,12 @@ export default function CambridgeDestinationPage() {
 
             <section
               id="groups"
-              className="scroll-mt-20 border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-16)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Business, university and group travel
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Enquiries from Cambridge often involve visiting academics, international students
                   travelling with extra luggage, conference guests, or teams heading to and from
@@ -393,17 +393,17 @@ export default function CambridgeDestinationPage() {
       </div>
 
       {/* Band 3: Vehicles and Luggage (4/8 rail, exact data from FLEET_CATEGORIES) */}
-      <div className="bg-white">
+      <div className="bg-[var(--color-dominant)]">
         <section
           id="vehicles"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Vehicles and luggage
               </h2>
-              <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-[#506072]">
+              <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Count every suitcase and hand bag as well as seats. If you are unsure which category
                 fits, select &ldquo;Recommend the right vehicle&rdquo; in the form and list bulky
                 items such as folding pushchairs or sample cases.
@@ -416,16 +416,16 @@ export default function CambridgeDestinationPage() {
             </div>
 
             <div className="lg:col-span-8">
-              <dl className="divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-[#F3F6F8]/60">
+              <dl className="divide-y divide-[var(--color-secondary-16)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]/60">
                 {FLEET_CATEGORIES.map((vehicle) => (
                   <div
                     key={vehicle.id}
-                    className="grid grid-cols-1 gap-1.5 px-5 py-4 sm:grid-cols-12 sm:gap-6"
+                    className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-12 sm:gap-6"
                   >
-                    <dt className="text-sm font-semibold text-[#10243A] sm:col-span-4">
+                    <dt className="text-sm font-semibold text-[var(--color-secondary)] sm:col-span-4">
                       {vehicle.name}
                     </dt>
-                    <dd className="text-sm leading-relaxed text-[#506072] sm:col-span-8">
+                    <dd className="text-sm leading-relaxed text-[var(--color-secondary-75)] sm:col-span-8">
                       {vehicle.capacityNote ??
                         `Up to ${vehicle.maxPassengers} passengers, ${vehicle.maxSuitcases} suitcases and ${vehicle.maxHandLuggage} hand bags.`}
                     </dd>
@@ -436,13 +436,13 @@ export default function CambridgeDestinationPage() {
           </div>
 
           {/* Band 3b: Requesting a quote (same 4/8 rail) */}
-          <div className="mt-12 grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-12 grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 How requesting a quote works
               </h2>
             </div>
-            <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Every Cambridge enquiry is reviewed by a person against our own fleet rather than an
                 automated pricing tool. You do not pay anything when you submit the form, and
@@ -461,32 +461,32 @@ export default function CambridgeDestinationPage() {
       </div>
 
       {/* Band 4: FAQs (same 4/8 rail) */}
-      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <section
           id="faqs"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Cambridge airport transfers: common questions
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
+              <div className="divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 sm:px-8">
                 {CAMBRIDGE_FAQS.map((item) => (
-                  <details key={item.question} className="group py-1">
+                  <details key={item.question} className="group py-2">
                     <summary
-                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                        className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                         aria-hidden="true"
                       />
                     </summary>
-                    <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                    <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {item.answer}
                     </p>
                   </details>

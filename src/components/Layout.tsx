@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { Link, useRouter } from '../router/RouterContext';
+import { ScrollMotion } from './ScrollMotion';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useRouter();
+  const isAdmin = pathname.startsWith('/admin');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [copyrightYear, setCopyrightYear] = useState(2026);
 
   useEffect(() => {
@@ -20,6 +23,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 32);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!mobileMenuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMobileMenuOpen(false);
@@ -29,59 +41,39 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#202B38]">
+    <div
+      className={`flex min-h-screen flex-col bg-[var(--surface-canvas)] text-[var(--text-body)] ${
+        isAdmin ? '' : 'site-shell'
+      }`}
+    >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#10243A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-secondary)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[var(--color-dominant)]"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-[#DCE3EA] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      {!isAdmin && <ScrollMotion pathname={pathname} />}
+
+      <header
+        className={`site-header sticky top-0 z-40 ${
+          isScrolled ? 'site-header--compact' : ''
+        }`}
+      >
+        <div className="site-header-inner mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="text-lg font-bold tracking-tight text-[#10243A] whitespace-nowrap shrink-0"
+            data-ui-label="true"
+            className="font-bold tracking-tight text-[var(--color-secondary)] whitespace-nowrap shrink-0"
             aria-label="GO CAB UK Home"
           >
-            GO CAB <span className="text-[#0F7E69]">UK</span>
+            GO CAB <span className="text-[var(--color-secondary)] underline decoration-[var(--color-accent)] decoration-4 underline-offset-4">UK</span>
           </Link>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-5 text-[13px] font-medium text-[#202B38]"
-          >
-            {SITE_CONFIG.navLinks.map((link) => {
-              const isAirportLanding =
-                link.path === '/airport-transfers' &&
-                pathname.endsWith('-airport-transfers');
-              const isActive =
-                link.path === '/'
-                  ? pathname === '/'
-                  : isAirportLanding ||
-                    pathname === link.path ||
-                    pathname.startsWith(`${link.path}/`);
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
-                    isActive
-                      ? 'border-[#16A58A] text-[#10243A] font-semibold'
-                      : 'border-transparent text-[#506072] hover:text-[#10243A] hover:border-[#DCE3EA]'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Link
               to="/book"
-              className="rounded-md bg-[#0F7E69] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#0C6957] transition-colors whitespace-nowrap shrink-0"
+              className="ui-btn inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[var(--color-accent)] px-4 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] whitespace-nowrap shrink-0"
             >
               Book Now
             </Link>
@@ -89,26 +81,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
+              aria-controls="site-navigation"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-md border border-[#DCE3EA] text-[#10243A] hover:bg-[#F3F6F8]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--color-dominant)] px-4 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary-06)] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {mobileMenuOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-5 w-5 shrink-0" aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
               )}
+              <span className="hidden sm:inline">Menu</span>
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
           <nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="xl:hidden border-t border-[#DCE3EA] bg-white px-4 py-3 sm:px-6"
+            id="site-navigation"
+            aria-label="Primary navigation"
+            className="border-t border-[var(--border-hairline)] bg-[var(--color-dominant)] px-4 py-6 sm:px-6 lg:px-8"
           >
-            <ul className="space-y-1">
+            <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {SITE_CONFIG.navLinks.map((link) => {
                 const isAirportLanding =
                   link.path === '/airport-transfers' &&
@@ -123,10 +116,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <li key={link.path}>
                     <Link
                       to={link.path}
-                      className={`block rounded-md px-3 py-2.5 text-sm font-medium ${
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`nav-link-animated w-full rounded-lg px-4 py-2 font-medium ${
                         isActive
-                          ? 'bg-[#F3F6F8] text-[#10243A] font-semibold'
-                          : 'text-[#506072] hover:bg-[#F3F6F8] hover:text-[#10243A]'
+                          ? 'bg-[var(--color-secondary-06)] text-[var(--color-secondary)] font-semibold'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--color-secondary-04)] hover:text-[var(--color-secondary)]'
                       }`}
                     >
                       {link.label}
@@ -143,16 +137,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-[#DCE3EA] bg-[#10243A] text-white [overflow-anchor:none]">
+      <footer className="border-t border-[var(--border-on-dark)] bg-[var(--color-secondary)] text-[var(--color-dominant)] [overflow-anchor:none]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="text-lg font-bold tracking-tight text-white">
-                GO CAB <span className="text-[#4FE0C3]">UK</span>
+            <div className="space-y-4">
+              <p className="font-bold tracking-tight text-[var(--color-dominant)]">
+                GO CAB <span className="text-[var(--color-dominant-75)]">UK</span>
               </p>
-              <p className="mt-2 text-sm text-[#C7D3DF]">{SITE_CONFIG.tagline}</p>
+              <p className="text-[var(--color-dominant-75)]">{SITE_CONFIG.tagline}</p>
               {pathname !== '/london-city-airport-transfers' && (
-                <p className="mt-3 text-xs leading-relaxed text-[#9DB1C6]">
+                <p className="text-[var(--color-dominant-75)]">
                   Our own fleet. Our own drivers. Direct airport transfers across the UK, with
                   Heathrow Airport transfers as our primary focus.
                 </p>
@@ -160,69 +154,77 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-white">Navigation</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
-                <li><Link to="/" className="hover:text-white">Home</Link></li>
-                <li><Link to="/airport-transfers" className="hover:text-white">Airport Transfers</Link></li>
-                <li><Link to="/destinations" className="hover:text-white">Destinations</Link></li>
-                <li><Link to="/our-fleet" className="hover:text-white">Our Fleet</Link></li>
-                <li><Link to="/our-services" className="hover:text-white">Our Services</Link></li>
-                <li><Link to="/corporate-travel" className="hover:text-white">Corporate Travel</Link></li>
+              <p className="font-semibold text-[var(--color-dominant)]">Navigation</p>
+              <ul className="mt-4 space-y-2 text-[var(--color-dominant-75)]">
+                <li><Link to="/" className="nav-link-animated hover:text-[var(--color-dominant)]">Home</Link></li>
+                <li><Link to="/airport-transfers" className="nav-link-animated hover:text-[var(--color-dominant)]">Airport Transfers</Link></li>
+                <li><Link to="/destinations" className="nav-link-animated hover:text-[var(--color-dominant)]">Destinations</Link></li>
+                <li><Link to="/our-fleet" className="nav-link-animated hover:text-[var(--color-dominant)]">Our Fleet</Link></li>
+                <li><Link to="/our-services" className="nav-link-animated hover:text-[var(--color-dominant)]">Our Services</Link></li>
+                <li><Link to="/corporate-travel" className="nav-link-animated hover:text-[var(--color-dominant)]">Corporate Travel</Link></li>
               </ul>
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-white">Popular Airports</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
-                <li><Link to="/heathrow-airport-transfers/" className="hover:text-white">Heathrow Airport (LHR)</Link></li>
-                <li><Link to="/gatwick-airport-transfers/" className="hover:text-white">Gatwick Airport (LGW)</Link></li>
-                <li><Link to="/luton-airport-transfers/" className="hover:text-white">Luton Airport (LTN)</Link></li>
-                <li><Link to="/stansted-airport-transfers/" className="hover:text-white">Stansted Airport (STN)</Link></li>
-                <li><Link to="/london-city-airport-transfers/" className="hover:text-white">London City Airport (LCY)</Link></li>
-                <li><Link to="/manchester-airport-transfers/" className="hover:text-white">Manchester Airport (MAN)</Link></li>
-                <li><Link to="/birmingham-airport-transfers/" className="hover:text-white">Birmingham Airport (BHX)</Link></li>
-                <li><Link to="/bristol-airport-transfers/" className="hover:text-white">Bristol Airport (BRS)</Link></li>
-                <li><Link to="/edinburgh-airport-transfers/" className="hover:text-white">Edinburgh Airport (EDI)</Link></li>
-                <li><Link to="/glasgow-airport-transfers/" className="hover:text-white">Glasgow Airport (GLA)</Link></li>
+              <p className="font-semibold text-[var(--color-dominant)]">Popular Airports</p>
+              <ul className="mt-4 space-y-2 text-[var(--color-dominant-75)]">
+                <li><Link to="/heathrow-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Heathrow Airport (LHR)</Link></li>
+                <li><Link to="/gatwick-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Gatwick Airport (LGW)</Link></li>
+                <li><Link to="/luton-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Luton Airport (LTN)</Link></li>
+                <li><Link to="/stansted-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Stansted Airport (STN)</Link></li>
+                <li><Link to="/london-city-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">London City Airport (LCY)</Link></li>
+                <li><Link to="/manchester-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Manchester Airport (MAN)</Link></li>
+                <li><Link to="/birmingham-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Birmingham Airport (BHX)</Link></li>
+                <li><Link to="/bristol-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Bristol Airport (BRS)</Link></li>
+                <li><Link to="/edinburgh-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Edinburgh Airport (EDI)</Link></li>
+                <li><Link to="/glasgow-airport-transfers/" className="nav-link-animated hover:text-[var(--color-dominant)]">Glasgow Airport (GLA)</Link></li>
               </ul>
             </div>
 
             <div>
-              <p className="text-sm font-semibold text-white">Contact &amp; Legal</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#C7D3DF]">
+              <p className="font-semibold text-[var(--color-dominant)]">Contact &amp; Legal</p>
+              <ul className="mt-4 space-y-2 text-[var(--color-dominant-75)]">
                 <li>
-                  <span className="text-[#C7D3DF]">For Enquiries: </span>
-                  <a href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`} className="hover:text-white">
+                  <span>For Enquiries: </span>
+                  <a
+                    href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`}
+                    className="underline underline-offset-4 hover:text-[var(--color-dominant)] break-words"
+                  >
                     {SITE_CONFIG.contactPlaceholders.email}
                   </a>
                 </li>
                 {pathname !== '/heathrow-airport-transfers' &&
                   pathname !== '/london-city-airport-transfers' && (
                     <>
-                      <li className="text-xs text-[#9DB1C6]">
+                      <li className="text-[var(--color-dominant-75)]">
                         {SITE_CONFIG.contactPlaceholders.phoneNotice}
                       </li>
-                      <li className="text-xs text-[#9DB1C6]">
+                      <li className="text-[var(--color-dominant-75)]">
                         {SITE_CONFIG.contactPlaceholders.addressNotice}
                       </li>
                     </>
                   )}
-                <li className="pt-2"><Link to="/about-us" className="hover:text-white">About Us</Link></li>
-                <li><Link to="/contact-us" className="hover:text-white">Contact Us</Link></li>
-                <li><Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-                <li><Link to="/terms-and-conditions" className="hover:text-white">Terms &amp; Conditions</Link></li>
-                <li><Link to="/cancellation-policy" className="hover:text-white">Cancellation Policy</Link></li>
+                <li className="pt-2"><Link to="/about-us" className="nav-link-animated hover:text-[var(--color-dominant)]">About Us</Link></li>
+                <li><Link to="/contact-us" className="nav-link-animated hover:text-[var(--color-dominant)]">Contact Us</Link></li>
+                <li><Link to="/privacy-policy" className="nav-link-animated hover:text-[var(--color-dominant)]">Privacy Policy</Link></li>
+                <li><Link to="/terms-and-conditions" className="nav-link-animated hover:text-[var(--color-dominant)]">Terms &amp; Conditions</Link></li>
+                <li><Link to="/cancellation-policy" className="nav-link-animated hover:text-[var(--color-dominant)]">Cancellation Policy</Link></li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#9DB1C6]">
+          <div className="mt-12 flex flex-col gap-4 border-t border-[var(--border-on-dark)] pt-6 text-[var(--color-dominant-75)] sm:flex-row sm:items-center sm:justify-between">
             <p>
               &copy; {copyrightYear} GO CAB UK ({SITE_CONFIG.domain.replace(/^https?:\/\//, '')}).
               All rights reserved.
             </p>
             <div className="flex items-center gap-4">
-              <Link to="/sitemap.xml" target="_blank" rel="noopener" className="hover:text-white">
+              <Link
+                to="/sitemap.xml"
+                target="_blank"
+                rel="noopener"
+                className="nav-link-animated hover:text-[var(--color-dominant)]"
+              >
                 XML Sitemap
               </Link>
             </div>

@@ -18,7 +18,7 @@ const HERO_IMAGE_ALT = 'Private hire saloon for Bristol Airport transfers from B
 const FORM_ID = 'quote-form';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
 
 const TRANSPORT_COMPARISON = [
   {
@@ -193,7 +193,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
       />
 
       {/* Hero: H1, intro, two buttons + hero image left, quote form right */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
@@ -204,11 +204,11 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
           />
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Bristol Airport Transfers
               </h1>
-              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#202B38]">
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-92)]">
                 GO CAB UK arranges Bristol Airport transfers using our own fleet and drivers, so
                 your enquiry comes straight to the company that runs the journey. Whether you are
                 heading home to Clifton, catching an early flight from Bath or travelling over from
@@ -216,28 +216,28 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
                 written quote.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={`#${FORM_ID}`}
                   onClick={(e) => {
                     e.preventDefault();
                     jumpToForm();
                   }}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Get My Quote
                 </a>
                 <button
                   type="button"
                   onClick={() => navigate('/book?destination=Bristol%20Airport%20(BRS)')}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#10243A] transition-colors hover:bg-[#F3F6F8] motion-reduce:transition-none sm:w-auto cursor-pointer ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[var(--color-secondary)] bg-[var(--color-dominant)] px-4 py-2 text-center text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary-04)] motion-reduce:transition-none sm:w-auto cursor-pointer ${FOCUS_RING}`}
                 >
                   Flying out? Quote my trip to the airport
                 </button>
               </div>
             </div>
 
-            <div className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+            <div className="scroll-mt-20 lg:col-span-12">
               <BookingForm
                 id={FORM_ID}
                 heading="Request a BRS Transfer Quote"
@@ -249,8 +249,8 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -280,13 +280,13 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {/* Picking Up and Dropping Off */}
         <section>
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Picking Up and Dropping Off at Bristol Airport
           </h2>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             BRS has a single passenger terminal, reached by road from the A38 south of Bristol. The
             airport&apos;s pick-up and drop-off layout changed in 2025, so directions you remember
             from an earlier trip may no longer apply.
@@ -294,8 +294,8 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
 
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">Drop Off &amp; Pick Up</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Drop Off &amp; Pick Up</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 This car park is on the Transport Interchange, about a three to five minute walk
                 from the terminal. It is meant for quick stops and it is chargeable. Stopping on the
                 airport roads or Red Routes to let someone out is not allowed.
@@ -303,8 +303,8 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">Waiting Zone</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Waiting Zone</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Drivers can wait free of charge for up to one hour near the Car Rental Centre.
                 However, passengers are not normally collected from the front of the terminal, so
                 the driver moves on to the agreed pick-up point when you are ready.
@@ -312,10 +312,10 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">
                 Short Stay and larger vehicles
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Short Stay is now for parking rather than passenger pick-up. In addition, the Drop
                 Off &amp; Pick Up area has a 2.5m height limit, so taller minibuses use a separate
                 Minibus and Over Height car park.
@@ -323,13 +323,13 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
           </div>
 
-          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             Charges and rules change, so check the{' '}
             <a
               href="https://www.bristolairport.co.uk/to-and-from-the-airport/drop-off-and-pick-up/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               official drop-off and pick-up page
             </a>{' '}
@@ -339,11 +339,11 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Arriving at Bristol Airport */}
-        <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
             Arriving at Bristol Airport
           </h2>
-          <div className="space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+          <div className="space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
             <p>
               Please add your flight number to the form, along with your scheduled arrival time. It
               helps us identify the correct flight. Once your booking is confirmed, we will send
@@ -358,7 +358,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
               will then tell you what we can arrange. For cancellations, please read our{' '}
               <Link
                 to="/cancellation-policy"
-                className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
               >
                 cancellation policy
               </Link>
@@ -368,41 +368,41 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Comparing Bristol Airport Transfers and Public Transport */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Comparing Bristol Airport Transfers and Public Transport
           </h2>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             A pre-booked car is not the right answer for every journey, so here is a straightforward
             comparison.
           </p>
 
           {/* Desktop Comparison Table */}
-          <div className="mt-6 hidden overflow-hidden rounded-lg border border-[#DCE3EA] bg-white sm:block">
+          <div className="mt-6 hidden overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] sm:block">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">
                 Comparison of Bristol Airport transport options including pre-booked private hire,
                 airport taxi, Airport Flyer bus services, and rail links
               </caption>
-              <thead className="bg-[#F3F6F8] text-[#10243A]">
+              <thead className="bg-[var(--color-secondary-04)] text-[var(--color-secondary)]">
                 <tr>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
+                  <th scope="col" className="border-b border-[var(--color-secondary-16)] px-6 py-4 font-semibold">
                     Option
                   </th>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
+                  <th scope="col" className="border-b border-[var(--color-secondary-16)] px-6 py-4 font-semibold">
                     Often suits
                   </th>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
+                  <th scope="col" className="border-b border-[var(--color-secondary-16)] px-6 py-4 font-semibold">
                     Worth knowing
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE3EA] text-[#506072]">
+              <tbody className="divide-y divide-[var(--color-secondary-16)] text-[var(--color-secondary-75)]">
                 {TRANSPORT_COMPARISON.map((row) => (
                   <tr key={row.option}>
-                    <td className="px-5 py-3.5 font-semibold text-[#10243A]">{row.option}</td>
-                    <td className="px-5 py-3.5">{row.suits}</td>
-                    <td className="px-5 py-3.5">{row.note}</td>
+                    <td className="px-6 py-4 font-semibold text-[var(--color-secondary)]">{row.option}</td>
+                    <td className="px-6 py-4">{row.suits}</td>
+                    <td className="px-6 py-4">{row.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -410,27 +410,27 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
           </div>
 
           {/* Mobile Stacked Rows */}
-          <ul className="mt-6 divide-y divide-[#DCE3EA] rounded-lg border border-[#DCE3EA] bg-white sm:hidden">
+          <ul className="mt-6 divide-y divide-[var(--color-secondary-16)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] sm:hidden">
             {TRANSPORT_COMPARISON.map((row) => (
               <li key={row.option} className="px-4 py-4 text-sm">
-                <p className="font-semibold text-[#10243A]">{row.option}</p>
-                <p className="mt-1.5 text-[#506072]">
-                  <span className="font-medium text-[#10243A]">Often suits:</span> {row.suits}
+                <p className="font-semibold text-[var(--color-secondary)]">{row.option}</p>
+                <p className="mt-2 text-[var(--color-secondary-75)]">
+                  <span className="font-medium text-[var(--color-secondary)]">Often suits:</span> {row.suits}
                 </p>
-                <p className="mt-1 text-[#506072]">
-                  <span className="font-medium text-[#10243A]">Worth knowing:</span> {row.note}
+                <p className="mt-2 text-[var(--color-secondary-75)]">
+                  <span className="font-medium text-[var(--color-secondary)]">Worth knowing:</span> {row.note}
                 </p>
               </li>
             ))}
           </ul>
 
-          <p className="mt-5 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             You can check current times on the{' '}
             <a
               href="https://www.bristolairport.co.uk/to-and-from-the-airport/by-airport-flyer/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Airport Flyer page
             </a>
@@ -440,15 +440,15 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Where We Travel From Bristol Airport */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Where We Travel From Bristol Airport
           </h2>
 
           <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">Bristol city</h3>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#506072]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Bristol city</h3>
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 The centre is roughly 8 to 10 road miles north via the A38. For Clifton,
                 Harbourside, Temple Meads, Bedminster, Filton or South Bristol, give us the full
                 postcode. Narrow streets and limited stopping space can affect where your driver
@@ -457,8 +457,8 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">Bath and Keynsham</h3>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#506072]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Bath and Keynsham</h3>
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Bath is around 20 road miles away, on routes that cross country rather than follow a
                 motorway. Therefore, allow extra time at busy periods. Hotel guests should include
                 the hotel name as well as the postcode.
@@ -466,10 +466,10 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">
                 North Somerset and Weston-super-Mare
               </h3>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#506072]">
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 We welcome enquiries for Weston-super-Mare, Clevedon, Portishead, Nailsea and
                 elsewhere in Somerset. Early departures are a common reason to book door to door,
                 particularly when several people are sharing the luggage.
@@ -477,10 +477,10 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-[#10243A]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">
                 Cardiff, Newport and South Wales
               </h3>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#506072]">
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Cardiff is about 50 road miles away, usually by way of the Prince of Wales Bridge,
                 which has no toll. The airport&apos;s Flyer services do not run to Wales, so public
                 transport normally means changing in Bristol. Newport passengers can request a
@@ -489,27 +489,27 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
 
             <div className="md:col-span-2">
-              <h3 className="text-lg font-semibold text-[#10243A]">Longer journeys</h3>
-              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+              <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Longer journeys</h3>
+              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                 Oxford is about 78 miles away and Birmingham about 98 miles. For other long trips,
                 see{' '}
                 <Link
                   to="/services/long-distance-transfers"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   long-distance transfers
                 </Link>{' '}
                 or{' '}
                 <Link
                   to="/services/city-to-city-transfers"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   city-to-city travel
                 </Link>
                 . If your flight is from London instead, our{' '}
                 <Link
                   to="/heathrow-airport-transfers/"
-                  className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   Heathrow Airport transfers
                 </Link>{' '}
@@ -518,32 +518,32 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </div>
           </div>
 
-          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             For local journeys that do not involve BRS, visit our{' '}
             <Link
               to="/destinations/bristol"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Bristol private hire page
             </Link>
             . We also cover travel to{' '}
             <Link
               to="/destinations/cardiff"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Cardiff
             </Link>
             ,{' '}
             <Link
               to="/destinations/oxford"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Oxford
             </Link>{' '}
             and{' '}
             <Link
               to="/destinations/birmingham"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Birmingham
             </Link>
@@ -552,25 +552,25 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Vehicles */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Which Vehicle Fits Your Group?
           </h2>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Most Bristol Airport transfers involve luggage, so count suitcases as carefully as
             passengers. Four adults may fit in a saloon, for instance, but four holiday cases will
             not.
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FLEET_CATEGORIES.map((vehicle) => {
               const failed = failedImages[vehicle.id];
               return (
                 <article
                   key={vehicle.id}
-                  className="flex h-full flex-col overflow-hidden rounded-lg border border-[#DCE3EA] bg-white"
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6F8]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-secondary-04)]">
                     {!failed ? (
                       <picture>
                         {vehicle.imageAvifSrc && (
@@ -593,22 +593,22 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
                         />
                       </picture>
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#F3F6F8] px-4 text-center">
-                        <span className="text-sm font-semibold text-[#10243A]">{vehicle.name}</span>
+                      <div className="flex h-full w-full items-center justify-center bg-[var(--color-secondary-04)] px-4 text-center">
+                        <span className="text-sm font-semibold text-[var(--color-secondary)]">{vehicle.name}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-lg font-semibold text-[#10243A]">{vehicle.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#506072] tabular-nums">
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-lg font-semibold text-[var(--color-secondary)]">{vehicle.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)] tabular-nums">
                       {BRS_VEHICLE_COPY[vehicle.id]}
                     </p>
                     <div className="mt-auto pt-4">
                       <button
                         type="button"
                         onClick={() => jumpToForm(vehicle.id as VehicleCategoryId)}
-                        className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline-offset-4 hover:text-[#10243A] hover:underline ${FOCUS_RING}`}
+                        className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline-offset-4 hover:text-[var(--color-secondary)] hover:underline ${FOCUS_RING}`}
                       >
                         Select {vehicle.name} for quote
                       </button>
@@ -619,28 +619,28 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             })}
           </div>
 
-          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             Pushchairs, golf clubs, skis and wheelchairs all take up room, so list them in the
             notes. We can also provide child seats, so tell us each child&apos;s age when you
             request your quote. The pictures show vehicle types rather than a particular make or
             model. You can compare{' '}
             <Link
               to="/our-fleet"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               our vehicle categories
             </Link>{' '}
             or read about{' '}
             <Link
               to="/services/family-airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               travelling with children
             </Link>
             . Companies arranging staff travel may prefer our{' '}
             <Link
               to="/corporate-travel"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               corporate travel service
             </Link>
@@ -649,29 +649,29 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* How to Book */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             How to Book Bristol Airport Transfers
           </h2>
-          <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BOOKING_STEPS.map((item) => (
               <li
                 key={item.step}
-                className="flex flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5"
+                className="flex flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#10243A] text-sm font-bold text-white tabular-nums">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-secondary)] text-sm font-bold text-[var(--color-dominant)] tabular-nums">
                   {item.step}
                 </span>
-                <p className="mt-3 text-base font-semibold text-[#10243A]">{item.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">{item.body}</p>
+                <p className="mt-4 text-base font-semibold text-[var(--color-secondary)]">{item.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">{item.body}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
             Return trips can be requested on the same form. Also, you can read{' '}
             <Link
               to="/services/airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               how our airport transfers work
             </Link>{' '}
@@ -680,25 +680,25 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* FAQs */}
-        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-12 lg:grid-cols-12 lg:gap-12">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Questions About Bristol Airport Transfers
             </h2>
           </div>
-          <div className="divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] lg:col-span-8">
+          <div className="divide-y divide-[var(--color-secondary-16)] border-t border-b border-[var(--color-secondary-16)] lg:col-span-8">
             {BRS_FAQS.map((item, idx) => (
-              <details key={`brs-faq-${idx}`} className="group py-1">
+              <details key={`brs-faq-${idx}`} className="group py-2">
                 <summary
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] ${FOCUS_RING}`}
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] ${FOCUS_RING}`}
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                    className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                <p className="max-w-[70ch] pb-4 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                   {item.answer}
                 </p>
               </details>
@@ -707,17 +707,17 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Useful Bristol Airport Links */}
-        <section className="border-t border-[#DCE3EA] pt-12">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Useful Bristol Airport Links
           </h2>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Check flight information and terminal services with{' '}
             <a
               href="https://www.bristolairport.co.uk"
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Bristol Airport
             </a>
@@ -726,26 +726,26 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
               href="https://www.bristolairport.co.uk/parking/waiting-zone/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Waiting Zone page
             </a>
             . To compare other airports, browse our{' '}
             <Link
               to="/airport-transfers"
-              className={`font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+              className={`font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               UK airport transfer directory
             </Link>
             .
           </p>
 
-          <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className={`inline-flex min-h-[44px] items-center text-[#506072] underline-offset-4 hover:text-[#0F7E69] hover:underline ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] items-center text-[var(--color-secondary-75)] underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] hover:underline ${FOCUS_RING}`}
                 >
                   {a.name} Transfers ({a.iata})
                 </Link>
@@ -755,12 +755,12 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
         </section>
 
         {/* Plan Your Journey */}
-        <section className="flex flex-col gap-6 border-t border-[#DCE3EA] pt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <section className="flex flex-col gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-[68ch]">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Plan Your Journey
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
               Planning ahead makes Bristol Airport transfers easier to arrange. Send us the date,
               addresses and luggage details, and we will come back to you with a written answer about
               your transfer.
@@ -772,7 +772,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
               e.preventDefault();
               jumpToForm();
             }}
-            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none whitespace-nowrap ${FOCUS_RING}`}
           >
             Get My Quote
           </a>

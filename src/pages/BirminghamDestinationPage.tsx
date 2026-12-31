@@ -17,8 +17,8 @@ const HERO_IMAGE_ALT =
   'Private hire saloon at a UK airport, illustrating Birmingham private hire transfers';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
-const LINK_CLASS = `font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+const LINK_CLASS = `font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 transition-colors hover:text-[var(--color-secondary)] motion-reduce:transition-none ${FOCUS_RING}`;
 
 const ON_PAGE_LINKS = [
   { label: 'Heathrow', href: '#heathrow' },
@@ -120,8 +120,8 @@ export default function BirminghamDestinationPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -130,12 +130,12 @@ export default function BirminghamDestinationPage() {
             ]}
           />
 
-          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
+          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
                 Birmingham Private Hire Transfers and Airport Travel
               </h1>
-              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#202B38] sm:text-[1.0625rem]">
+              <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-92)] sm:text-[1.0625rem]">
                 GO CAB UK arranges Birmingham private hire transfers to Heathrow, Birmingham
                 Airport, the NEC and addresses further afield, using our own vehicles and drivers.
                 Send us your journey details and a person will review them, then reply with a
@@ -145,7 +145,7 @@ export default function BirminghamDestinationPage() {
               <div className="mt-6">
                 <a
                   href="#quote"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Request a Birmingham quote
                 </a>
@@ -154,13 +154,13 @@ export default function BirminghamDestinationPage() {
 
             <div
               id="quote"
-              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-20 lg:col-span-12"
             >
               <div className="mb-4 max-w-[70ch]">
-                <h2 className="text-xl font-bold tracking-tight text-[#10243A] sm:text-2xl">
+                <h2 className="text-xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-2xl">
                   Request a quote for your Birmingham transfer
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                   One form covers all our Birmingham private hire transfers. Tell us the pick-up and
                   destination addresses, date, time, passenger numbers and luggage. Add your flight
                   number for airport journeys. We will review the request and send a written quote;
@@ -175,8 +175,8 @@ export default function BirminghamDestinationPage() {
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_3px_rgba(16,36,58,0.06)]">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(11,31,58,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -207,9 +207,9 @@ export default function BirminghamDestinationPage() {
       </section>
 
       {/* On this page */}
-      <nav aria-label="On this page" className="border-b border-[#DCE3EA] bg-white">
+      <nav aria-label="On this page" className="border-b border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-secondary-75)]">
             On this page:
           </span>
           <div className="flex items-center whitespace-nowrap">
@@ -217,7 +217,7 @@ export default function BirminghamDestinationPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-4 text-sm font-medium text-[var(--color-secondary-92)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {item.label}
               </a>
@@ -227,14 +227,14 @@ export default function BirminghamDestinationPage() {
       </nav>
 
       {/* Band 1: Heathrow & Other Airports */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="bg-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="heathrow" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Birmingham to Heathrow Airport and back
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   There is no direct train from Birmingham to Heathrow. A direct coach can suit a
                   solo traveller with light luggage, but a private car makes more sense when you
@@ -260,12 +260,12 @@ export default function BirminghamDestinationPage() {
 
             <section
               id="airports"
-              className="scroll-mt-20 border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-10)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Birmingham Airport, Manchester Airport and longer journeys
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Birmingham Airport (BHX) sits east of the city, next to Birmingham International
                   station. For terminal pick-up points, drop-off charges and flight arrivals, read
@@ -295,14 +295,14 @@ export default function BirminghamDestinationPage() {
       </div>
 
       {/* Band 2: NEC & Local Areas */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="border-y border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="nec" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 NEC, Resorts World and Birmingham International
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   The NEC is signposted from the M42, M40 and M6, and Resorts World is next to it.
                   Private hire vehicles like ours can use the NEC&apos;s Piazza drop-off and pick-up
@@ -318,14 +318,14 @@ export default function BirminghamDestinationPage() {
                   Exhibitors should list display stands, sample cases and other bulky items. A team
                   of four with equipment may need an MPV rather than a car.
                 </p>
-                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-sm">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-sm">
                   <a
                     href="https://www.thenec.co.uk/visitors/getting-here/"
                     className={`inline-flex min-h-[44px] items-center ${LINK_CLASS}`}
                   >
                     NEC travel information
                   </a>
-                  <span aria-hidden="true" className="text-[#94A3B8]">
+                  <span aria-hidden="true" className="text-[var(--color-secondary-65)]">
                     |
                   </span>
                   <a
@@ -340,12 +340,12 @@ export default function BirminghamDestinationPage() {
 
             <section
               id="areas"
-              className="scroll-mt-20 border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-16)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Private hire across Birmingham and the West Midlands
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   In the city centre, journeys often start at hotels, offices around Colmore Row and
                   Brindleyplace, the ICC, or New Street, Moor Street and Snow Hill stations. Digbeth
@@ -384,43 +384,43 @@ export default function BirminghamDestinationPage() {
       </div>
 
       {/* Band 3: Vehicles Table */}
-      <div className="bg-white">
+      <div className="bg-[var(--color-dominant)]">
         <section
           id="vehicles"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
           <div className="max-w-[70ch]">
-            <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
               Vehicles for Birmingham private hire transfers
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
               Count the bags as carefully as the passengers.
             </p>
           </div>
 
           {/* Desktop / Tablet Table */}
-          <div className="mt-6 hidden w-full overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_2px_rgba(16,36,58,0.04)] sm:block">
+          <div className="mt-6 hidden w-full overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_2px_rgba(11,31,58,0.04)] sm:block">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">
                 Typical passenger and luggage capacities for Birmingham private hire vehicles
               </caption>
-              <thead className="bg-[#F3F6F8] text-[#10243A]">
+              <thead className="bg-[var(--color-secondary-04)] text-[var(--color-secondary)]">
                 <tr>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold whitespace-nowrap">
+                  <th scope="col" className="border-b border-[var(--color-secondary-16)] px-6 py-4 font-semibold whitespace-nowrap">
                     Vehicle
                   </th>
-                  <th scope="col" className="border-b border-[#DCE3EA] px-5 py-3 font-semibold">
+                  <th scope="col" className="border-b border-[var(--color-secondary-16)] px-6 py-4 font-semibold">
                     Capacity
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6ECF1] text-[#202B38]">
+              <tbody className="divide-y divide-[var(--color-secondary-10)] text-[var(--color-secondary-92)]">
                 {VEHICLE_ROWS.map((row) => (
-                  <tr key={row.id} className="transition-colors hover:bg-[#F8FAFC]">
-                    <th scope="row" className="px-5 py-3.5 font-semibold text-[#10243A] whitespace-nowrap">
+                  <tr key={row.id} className="transition-colors hover:bg-[var(--color-secondary-04)]">
+                    <th scope="row" className="px-6 py-4 font-semibold text-[var(--color-secondary)] whitespace-nowrap">
                       {row.vehicle}
                     </th>
-                    <td className="px-5 py-3.5 tabular-nums text-[#506072]">{row.capacity}</td>
+                    <td className="px-6 py-4 tabular-nums text-[var(--color-secondary-75)]">{row.capacity}</td>
                   </tr>
                 ))}
               </tbody>
@@ -428,16 +428,16 @@ export default function BirminghamDestinationPage() {
           </div>
 
           {/* Mobile Stacked Blocks */}
-          <ul className="mt-6 divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white sm:hidden">
+          <ul className="mt-6 divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] sm:hidden">
             {VEHICLE_ROWS.map((row) => (
-              <li key={row.id} className="px-4 py-3.5 text-sm">
-                <p className="font-semibold text-[#10243A]">{row.vehicle}</p>
-                <p className="mt-1 text-[#506072] tabular-nums">{row.capacity}</p>
+              <li key={row.id} className="px-4 py-4 text-sm">
+                <p className="font-semibold text-[var(--color-secondary)]">{row.vehicle}</p>
+                <p className="mt-2 text-[var(--color-secondary-75)] tabular-nums">{row.capacity}</p>
               </li>
             ))}
           </ul>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 text-base leading-relaxed text-[#506072] md:grid-cols-2 lg:gap-12">
+          <div className="mt-6 grid grid-cols-1 gap-6 text-base leading-relaxed text-[var(--color-secondary-75)] md:grid-cols-2 lg:gap-12">
             <p className="max-w-[65ch]">
               These are typical figures for standard suitcases (23kg max). In the MPV 7 Seater,
               luggage space changes when all seven seats are used.{' '}
@@ -459,32 +459,32 @@ export default function BirminghamDestinationPage() {
       </div>
 
       {/* Band 4: FAQs */}
-      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <section
           id="faqs"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Birmingham private hire transfers: common questions
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
+              <div className="divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 sm:px-8">
                 {BIRMINGHAM_FAQS.map((item, idx) => (
-                  <details key={`bham-faq-${idx}`} className="group py-1">
+                  <details key={`bham-faq-${idx}`} className="group py-2">
                     <summary
-                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                        className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                         aria-hidden="true"
                       />
                     </summary>
-                    <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                    <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {item.answer}
                     </p>
                   </details>

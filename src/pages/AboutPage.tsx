@@ -75,19 +75,19 @@ export default function AboutPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <div className="lg:col-span-12">
+            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
               About GO CAB UK
             </h1>
-            <p className="mt-3 text-lg font-medium text-[#0F7E69]">
+            <p className="mt-4 text-lg font-medium text-[var(--color-secondary)]">
               Affordable Rides. Across the UK.
             </p>
           </div>
-          <div className="space-y-3 text-[15px] leading-relaxed text-[#506072] lg:col-span-8">
+          <div className="space-y-4 text-[15px] leading-relaxed text-[var(--color-secondary-75)] lg:col-span-12">
             <p>
               GO CAB UK is a UK-based airport transfer and private hire transport company operating
               its own fleet of vehicles and providing direct transport services to customers across
@@ -105,13 +105,13 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-12 text-[15px] leading-relaxed text-[#202B38]">
+        <div className="mt-12 space-y-12 text-[15px] leading-relaxed text-[var(--color-secondary-92)]">
 
-          <section className="border-t border-[#DCE3EA] pt-10">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+          <section className="border-t border-[var(--color-secondary-16)] pt-12">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Our Own Fleet. Our Own Service.
             </h2>
-            <div className="mt-2.5 max-w-[75ch] space-y-2 text-[#506072]">
+            <div className="mt-2 max-w-[75ch] space-y-2 text-[var(--color-secondary-75)]">
               <p>
                 At GO CAB UK, we take pride in operating our own fleet and managing our transport
                 services directly.
@@ -120,23 +120,23 @@ export default function AboutPage() {
                 Customers can choose from a range of practical vehicles to suit their journey:
               </p>
             </div>
-            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {VEHICLE_SUMMARY.map((vehicle) => (
                 <li
                   key={vehicle.name}
-                  className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white px-5 py-4 text-sm"
+                  className="flex h-full flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 py-4 text-sm"
                 >
-                  <h3 className="font-semibold text-[#10243A]">{vehicle.name}</h3>
-                  <p className="mt-1.5 text-[#506072]">{vehicle.detail}</p>
+                  <h3 className="font-semibold text-[var(--color-secondary)]">{vehicle.name}</h3>
+                  <p className="mt-2 text-[var(--color-secondary-75)]">{vehicle.detail}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 max-w-[75ch] text-[#506072]">
+            <p className="mt-6 max-w-[75ch] text-[var(--color-secondary-75)]">
               Our aim is to provide dependable transport, clear communication and a straightforward
               booking experience. Explore full passenger and luggage capacities on{' '}
               <Link
                 to="/our-fleet"
-                className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
               >
                 our fleet page
               </Link>
@@ -144,15 +144,15 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <div className="grid grid-cols-1 gap-10 border-t border-[#DCE3EA] pt-10 lg:grid-cols-2 lg:gap-12">
+          <div className="grid grid-cols-1 gap-12 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-2 lg:gap-12">
             <section>
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Our Main Focus: Heathrow Airport Transfers
               </h2>
-              <p className="mt-2.5 text-[#506072]">
+              <p className="mt-2 text-[var(--color-secondary-75)]">
                 <Link
                   to="/heathrow-airport-transfers/"
-                  className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                  className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                 >
                   Heathrow Airport
                 </Link>{' '}
@@ -160,7 +160,7 @@ export default function AboutPage() {
                 whether you are travelling for business, going on holiday or collecting family and
                 friends.
               </p>
-              <p className="mt-2.5 text-[#506072]">
+              <p className="mt-2 text-[var(--color-secondary-75)]">
                 We also provide airport transfer services for other major UK airports, including{' '}
                 {OTHER_AIRPORTS.map((airport, index) => (
                   <span key={airport.to}>
@@ -168,7 +168,7 @@ export default function AboutPage() {
                     {index === OTHER_AIRPORTS.length - 1 && ' and '}
                     <Link
                       to={airport.to}
-                      className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                      className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                     >
                       {airport.name}
                     </Link>
@@ -177,7 +177,7 @@ export default function AboutPage() {
                 . Browse all guides on our{' '}
                 <Link
                   to="/airport-transfers"
-                  className="font-medium text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                  className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                 >
                   UK airport transfers hub
                 </Link>
@@ -186,10 +186,10 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Nationwide UK Coverage
               </h2>
-              <div className="mt-2.5 space-y-2.5 text-[#506072]">
+              <div className="mt-2 space-y-2 text-[var(--color-secondary-75)]">
                 <p>GO CAB UK serves customers across England, Wales and Scotland.</p>
                 <p>
                   From airport transfers and city journeys to longer-distance private hire trips, we
@@ -204,45 +204,45 @@ export default function AboutPage() {
             </section>
           </div>
 
-          <section className="grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+          <section className="grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Why Choose GO CAB UK?
             </h2>
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 list-disc pl-5 text-[#506072] sm:grid-cols-2 lg:col-span-8">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2 list-disc pl-6 text-[var(--color-secondary-75)] sm:grid-cols-2 lg:col-span-8">
               {WHY_CHOOSE_ITEMS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
 
-          <section className="flex flex-col gap-6 rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <section className="flex flex-col gap-6 rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
             <div className="max-w-2xl">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Book Your Journey with GO CAB UK
               </h2>
-              <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
+              <p className="mt-2 text-sm sm:text-[15px] text-[var(--color-secondary-75)]">
                 Whether you need a Heathrow Airport transfer or transport anywhere across the UK,
                 contact our team for a quotation.
               </p>
-              <p className="mt-2 text-sm sm:text-[15px] text-[#506072]">
+              <p className="mt-2 text-sm sm:text-[15px] text-[var(--color-secondary-75)]">
                 Tell us your pickup location, destination, travel date, time and passenger
                 requirements. We will help you choose a suitable vehicle and provide a quotation
                 directly.
               </p>
-              <p className="mt-3 text-sm font-semibold text-[#10243A]">
+              <p className="mt-4 text-sm font-semibold text-[var(--color-secondary)]">
                 GO CAB UK — Affordable Rides. Across the UK.
               </p>
             </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
               <Link
                 to="/book"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0C6957] transition-colors"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-accent-88)] transition-colors"
               >
                 Request a Journey Quote
               </Link>
               <Link
                 to="/contact-us"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654] transition-colors"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[var(--color-secondary)] px-6 py-2 text-sm font-semibold text-[var(--color-dominant)] hover:bg-[var(--color-secondary-92)] transition-colors"
               >
                 Contact GO CAB UK
               </Link>

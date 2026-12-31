@@ -23,8 +23,8 @@ const OG_IMAGE_ALT =
 const FORM_ID = 'heathrow-booking-form';
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
-const LINK_CLASS = `font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+const LINK_CLASS = `font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 transition-colors hover:text-[var(--color-secondary)] motion-reduce:transition-none ${FOCUS_RING}`;
 
 const ON_PAGE_LINKS = [
   { label: 'Quote', href: '#quote' },
@@ -155,7 +155,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       />
 
       {/* Hero + Quote Form */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
@@ -165,12 +165,12 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
             ]}
           />
 
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Heathrow Airport Transfers
               </h1>
-              <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[#202B38]">
+              <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-92)]">
                 GO CAB UK provides Heathrow airport transfers with our own vehicles and drivers, so
                 your booking is not passed to a broker. We cover Terminals 2, 3, 4 and 5, with
                 journeys to London and much further afield. First, send us your details. Then we
@@ -184,7 +184,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
                     e.preventDefault();
                     jumpToForm();
                   }}
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Get my quote
                 </a>
@@ -193,7 +193,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
             <div
               id="quote"
-              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-20 lg:col-span-12"
             >
               <BookingForm
                 id={FORM_ID}
@@ -206,8 +206,8 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -238,9 +238,9 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </section>
 
       {/* On this page */}
-      <nav aria-label="On this page" className="border-b border-[#DCE3EA] bg-white">
+      <nav aria-label="On this page" className="border-b border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-secondary-75)]">
             On this page:
           </span>
           <div className="flex items-center whitespace-nowrap">
@@ -248,7 +248,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
               <a
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-4 text-sm font-medium text-[var(--color-secondary-92)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {item.label}
               </a>
@@ -258,16 +258,16 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </nav>
 
       {/* Arrivals, Terminals & Departures */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="bg-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
           <section
             id="arrivals"
             className="scroll-mt-20 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Arriving at Heathrow: how your pick-up works
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Cars cannot collect passengers from the terminal forecourts. At Terminals 2, 3 and
                 5, pick-ups use the Terminal Parking or Park &amp; Ride car parks. Terminal 4 is
@@ -294,13 +294,13 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
           <section
             id="terminals"
-            className="scroll-mt-20 border-t border-[#DCE3EA] pt-10"
+            className="scroll-mt-20 border-t border-[var(--color-secondary-16)] pt-12"
           >
             <div className="max-w-[70ch]">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Terminal by terminal
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#506072]">
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 Your airline decides which terminal you use, and this can change. So, check your
                 ticket or flight status shortly before you travel.
               </p>
@@ -310,10 +310,10 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
               {HEATHROW_TERMINALS.map((terminal) => (
                 <article
                   key={terminal.name}
-                  className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5"
+                  className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6"
                 >
-                  <h3 className="text-lg font-semibold text-[#10243A]">{terminal.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#506072]">
+                  <h3 className="text-lg font-semibold text-[var(--color-secondary)]">{terminal.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                     {terminal.body}
                   </p>
                 </article>
@@ -323,12 +323,12 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
 
           <section
             id="departures"
-            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12"
+            className="scroll-mt-20 grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Dropping off for your departure
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 For departures, we take you to the drop-off area for your terminal. Heathrow charges
                 vehicles each time they enter these areas, and stays there are short. Meanwhile,
@@ -355,16 +355,16 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </div>
 
       {/* Destinations */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="border-y border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
           <section
             id="destinations"
             className="scroll-mt-20 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12"
           >
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
               Heathrow airport transfers to London and beyond
             </h2>
-            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Many passengers travel to central London, where a door-to-door car avoids changing
                 trains with luggage. However, the Elizabeth line or Piccadilly line may suit you
@@ -401,16 +401,16 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </div>
 
       {/* Vehicles + Capacity Table */}
-      <div className="bg-white">
+      <div className="bg-[var(--color-dominant)]">
         <section
           id="vehicles"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12"
         >
           <div className="max-w-[70ch]">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Choosing a car for your group
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#506072]">
+            <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
               Count bags as carefully as people, because a full car may not take every large case.
               If you are unsure, choose &ldquo;Recommend for my group&rdquo; on the form.
             </p>
@@ -422,36 +422,36 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
             />
           </div>
 
-          <div className="mt-8 rounded-lg border border-[#DCE3EA] bg-white">
+          <div className="mt-8 overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
             <table className="w-full text-left text-sm md:border-collapse">
-              <thead className="sr-only md:not-sr-only md:table-header-group md:bg-[#F3F6F8] md:text-[#10243A] md:border-b md:border-[#DCE3EA]">
+              <thead className="sr-only md:not-sr-only md:table-header-group md:bg-[var(--color-secondary-04)] md:text-[var(--color-secondary)] md:border-b md:border-[var(--color-secondary-16)]">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">
+                  <th scope="col" className="px-4 py-4 font-semibold">
                     Category
                   </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
+                  <th scope="col" className="px-4 py-4 font-semibold">
                     Passenger &amp; Luggage Capacity
                   </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
+                  <th scope="col" className="px-4 py-4 font-semibold">
                     Ideal For
                   </th>
                 </tr>
               </thead>
-              <tbody className="block divide-y divide-[#DCE3EA] md:table-row-group">
+              <tbody className="block divide-y divide-[var(--color-secondary-16)] md:table-row-group">
                 {FLEET_CATEGORIES.map((v) => (
-                  <tr key={v.id} className="block space-y-1 p-4 md:table-row md:space-y-0 md:p-0">
-                    <td className="block font-semibold text-[#10243A] md:table-cell md:px-4 md:py-3 md:whitespace-nowrap">
+                  <tr key={v.id} className="block space-y-2 p-4 md:table-row md:space-y-0 md:p-0">
+                    <td className="block font-semibold text-[var(--color-secondary)] md:table-cell md:px-4 md:py-4 md:whitespace-nowrap">
                       {v.name}
                     </td>
-                    <td className="block text-[#202B38] tabular-nums md:table-cell md:px-4 md:py-3">
-                      <span className="font-medium text-[#10243A] md:hidden" aria-hidden="true">
+                    <td className="block text-[var(--color-secondary-92)] tabular-nums md:table-cell md:px-4 md:py-4">
+                      <span className="font-medium text-[var(--color-secondary)] md:hidden" aria-hidden="true">
                         Capacity:{' '}
                       </span>
                       {v.capacityNote ??
                         `Up to ${v.maxPassengers} passengers, ${v.maxSuitcases} suitcases and ${v.maxHandLuggage} hand bags.`}
                     </td>
-                    <td className="block text-[#506072] md:table-cell md:px-4 md:py-3">
-                      <span className="font-medium text-[#10243A] md:hidden" aria-hidden="true">
+                    <td className="block text-[var(--color-secondary-75)] md:table-cell md:px-4 md:py-4">
+                      <span className="font-medium text-[var(--color-secondary)] md:hidden" aria-hidden="true">
                         Ideal for:{' '}
                       </span>
                       {v.idealFor}
@@ -462,7 +462,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
             </table>
           </div>
 
-          <p className="mt-6 max-w-[70ch] text-base leading-relaxed text-[#506072]">
+          <p className="mt-6 max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
             Child seats are available, so tell us each child&apos;s age. Our{' '}
             <Link to="/services/family-airport-transfers" className={LINK_CLASS}>
               family airport transfer guide
@@ -481,32 +481,32 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </div>
 
       {/* FAQs */}
-      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <section
           id="faqs"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                 Heathrow airport transfers: common questions
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
+              <div className="divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 sm:px-8">
                 {HEATHROW_FAQS.map((item) => (
-                  <details key={item.question} className="group py-1">
+                  <details key={item.question} className="group py-2">
                     <summary
-                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                      className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                        className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                         aria-hidden="true"
                       />
                     </summary>
-                    <p className="max-w-[70ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                    <p className="max-w-[70ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {item.answer}
                     </p>
                   </details>
@@ -527,17 +527,17 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
       </div>
 
       {/* Other UK Airport Transfer Guides */}
-      <div className="border-t border-[#DCE3EA] bg-white">
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
             Other UK Airport Transfer Guides
           </h2>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className={`inline-flex min-h-[44px] items-center text-[#506072] underline-offset-4 hover:text-[#0F7E69] hover:underline ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] items-center text-[var(--color-secondary-75)] underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] hover:underline ${FOCUS_RING}`}
                 >
                   {a.name} Transfers ({a.iata})
                 </Link>

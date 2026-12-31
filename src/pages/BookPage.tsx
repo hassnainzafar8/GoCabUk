@@ -50,24 +50,24 @@ export default function BookPage() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Book Now' }]} />
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-12 space-y-6">
             <div>
-              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+              <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
                 Request a Booking Quote
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#506072]">
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 Submit your journey details below. Our team reviews enquiries manually to check
                 availability across our own fleet and send your written fixed-fare quotation. No
                 payment is collected at this stage.
               </p>
             </div>
-            <div className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5 text-sm text-[#506072] space-y-2.5">
-              <p className="font-semibold text-[#10243A]">Before you send your enquiry</p>
-              <ul className="list-disc space-y-1.5 pl-4 leading-relaxed">
+            <div className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 text-sm text-[var(--color-secondary-75)] space-y-2">
+              <p className="font-semibold text-[var(--color-secondary)]">Before you send your enquiry</p>
+              <ul className="list-disc space-y-2 pl-4 leading-relaxed">
                 <li>Add your exact pickup postcode, terminal number, and flight number for arrivals.</li>
                 <li>Count checked suitcases, cabin bags, pushchairs, or sports equipment together.</li>
                 <li>For a return trip, select Return and include both dates, times, and flights.</li>
@@ -76,7 +76,7 @@ export default function BookPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-12">
             <BookingForm
               id="standalone-booking-form"
               heading="Journey & Passenger Details"

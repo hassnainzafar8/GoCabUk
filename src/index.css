@@ -1,16 +1,15 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
 @theme {
-  --color-brand-navy: #10243A;
-  --color-brand-navy-light: #1A3654;
-  --color-brand-green: #16A58A;
-  --color-brand-green-dark: #0F7E69;
-  --color-brand-green-hover: #0C6957;
-  --color-surface-light: #F3F6F8;
-  --color-text-primary: #202B38;
-  --color-text-muted: #506072;
-  --color-border-subtle: #DCE3EA;
+  --color-dominant: #f8f7f3;
+  --color-secondary: #0b1f3a;
+  --color-accent: #ffb81c;
+  --color-brand-navy: #0b1f3a;
+  --color-brand-green: #ffb81c;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
@@ -24,9 +23,9 @@
 
   html,
   body {
-    font-family: var(--font-sans);
-    color: var(--color-text-primary);
-    background-color: #ffffff;
+    font-family: var(--font-body);
+    color: var(--text-body);
+    background-color: var(--surface-canvas);
     -webkit-text-size-adjust: 100%;
     max-width: 100%;
     overflow-x: clip;
@@ -50,11 +49,10 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    height: 2.75rem;
-    min-height: 2.75rem;
+    min-height: 48px;
     line-height: 1.25;
-    background-color: #ffffff;
-    color: var(--color-text-primary);
+    background-color: var(--color-dominant);
+    color: var(--text-strong);
     font-variant-numeric: tabular-nums;
   }
 
@@ -81,23 +79,23 @@
   select {
     -webkit-appearance: none;
     appearance: none;
-    height: 2.75rem;
-    min-height: 2.75rem;
-    background-color: #ffffff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23506072' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    min-height: 48px;
+    background-color: var(--color-dominant);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B1F3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1rem 1rem;
-    padding-right: 2.25rem;
+    background-position: right 16px center;
+    background-size: 16px 16px;
+    padding-right: 48px;
   }
 
   h1, h2, h3, h4 {
-    color: var(--color-brand-navy);
+    color: var(--text-strong);
+    font-family: var(--font-heading);
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-green);
+    outline: 2px solid var(--cta-focus-ring);
     outline-offset: 2px;
   }
 
@@ -111,6 +109,300 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* ── Site-wide 3-size Type Scale & Strict 3-Colour Token Enforcement ─────
+   Scoped to .site-shell so the CMS admin console remains unaffected.
+   Desktop (1280px+): headline 124px | body 30px | label 26px
+   Tablet (768–1279px): headline 72px | body 22px | label 18px
+   Mobile (< 768px): headline 48px | body 18px | label 16px
+*/
+.site-shell {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--text-body);
+  background-color: var(--surface-canvas);
+  overflow-x: clip;
+}
+
+.site-shell h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-headline);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 479px) {
+  .site-shell h1 {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+.site-shell h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  line-height: 1.2;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.site-shell h3,
+.site-shell h4 {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  line-height: 1.28;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.site-shell p,
+.site-shell li,
+.site-shell dd,
+.site-shell blockquote {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.site-shell button,
+.site-shell input,
+.site-shell select,
+.site-shell textarea,
+.site-shell label,
+.site-shell table,
+.site-shell thead,
+.site-shell tbody,
+.site-shell tr,
+.site-shell th,
+.site-shell td,
+.site-shell dt,
+.site-shell summary,
+.site-shell nav a,
+.site-shell [data-ui-label="true"],
+.site-shell a.ui-btn,
+.site-shell a[href^="#"],
+.site-shell footer p,
+.site-shell footer li,
+.site-shell footer a {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.site-shell input:not([type="checkbox"]):not([type="radio"]),
+.site-shell select,
+.site-shell textarea {
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-dominant);
+  color: var(--text-strong);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.site-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.site-shell select:focus,
+.site-shell textarea:focus {
+  outline: none;
+  border-color: var(--cta-focus-ring);
+  box-shadow: 0 0 0 3px var(--color-accent-24);
+}
+
+.site-shell input[aria-invalid="true"],
+.site-shell select[aria-invalid="true"],
+.site-shell textarea[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--state-error-border);
+  background-color: var(--state-error-bg);
+}
+
+/* Keep tables horizontally scrollable on narrow viewports with zero page overflow */
+.site-shell table {
+  border-collapse: collapse;
+}
+.site-shell th,
+.site-shell td {
+  padding: var(--space-2);
+  overflow-wrap: break-word;
+}
+
+/* ── Micro Interactions (150–300ms, transform & opacity only) ─────────── */
+.site-shell button:not(:disabled),
+.site-shell a.ui-btn,
+.site-shell .ui-btn {
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  will-change: transform;
+}
+
+.site-shell button:not(:disabled):hover,
+.site-shell a.ui-btn:hover,
+.site-shell .ui-btn:hover {
+  transform: translateY(-2px);
+}
+
+.site-shell button:not(:disabled):active,
+.site-shell a.ui-btn:active,
+.site-shell .ui-btn:active {
+  transform: translateY(0) scale(0.98);
+  opacity: 0.92;
+}
+
+/* Subtle interactive card lift & tilt */
+.ui-card-tilt {
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard);
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-card-tilt:hover {
+    transform: perspective(900px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-4px);
+  }
+}
+
+/* Animated nav underline */
+.nav-link-animated {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-1);
+}
+
+.nav-link-animated::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.nav-link-animated:hover::after,
+.nav-link-animated[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Compact sticky header on scroll */
+.site-header {
+  background-color: var(--color-dominant-95);
+  border-bottom: 1px solid var(--border-hairline);
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard);
+}
+
+.site-header-inner {
+  padding-block: var(--space-2);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.site-header--compact .site-header-inner {
+  padding-block: var(--space-1);
+}
+
+/* Booking button loading spinner */
+.ui-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-secondary-24);
+  border-top-color: var(--color-secondary);
+  animation: ui-spin 650ms linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Homepage Static Frosted-Glass Fallback (shown before Three.js or without WebGL) */
+.hero-glass-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-glass-pane {
+  position: absolute;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: linear-gradient(
+    135deg,
+    var(--color-dominant-88) 0%,
+    var(--color-secondary-06) 100%
+  );
+  box-shadow: var(--shadow-card);
+  opacity: 0.72;
+}
+
+.hero-glass-pane--1 {
+  width: 34%;
+  height: 44%;
+  top: 6%;
+  left: -4%;
+  transform: rotate(-8deg);
+}
+
+.hero-glass-pane--2 {
+  width: 30%;
+  height: 40%;
+  top: 10%;
+  right: -3%;
+  transform: rotate(9deg);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-10) 0%,
+    var(--color-dominant-75) 100%
+  );
+}
+
+.hero-glass-pane--3 {
+  width: 28%;
+  height: 30%;
+  bottom: 8%;
+  right: 12%;
+  transform: rotate(-4deg);
+}
+
+/* ── Homepage GSAP ScrollTrigger Story Track ──────────────────────────── */
+.scroll-story-track {
+  height: 4px;
+  background-color: var(--color-secondary-10);
+}
+
+.scroll-story-line {
+  background-color: var(--color-accent);
+  will-change: transform;
+}
+
+.scroll-story-car {
+  position: absolute;
+  top: 2px;
+  left: var(--space-1);
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(11, 31, 58, 0.2));
 }
 
 .tabular-nums {

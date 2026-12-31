@@ -23,7 +23,7 @@ export function FleetGrid({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {FLEET_CATEGORIES.map((vehicle) => {
         const failed = failedImages[vehicle.id];
         const quoteHref = pickupPrefill
@@ -33,9 +33,9 @@ export function FleetGrid({
         return (
           <article
             key={vehicle.id}
-            className="flex flex-col border border-[#DCE3EA] bg-white rounded-lg overflow-hidden"
+            className="ui-card-tilt flex flex-col overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]"
           >
-            <div className="relative aspect-[4/3] w-full bg-[#F3F6F8] overflow-hidden">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface-band)]">
               {!failed ? (
                 <picture>
                   {vehicle.imageAvifSrc && (
@@ -56,16 +56,18 @@ export function FleetGrid({
                   />
                 </picture>
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F3F6F8] text-[#506072] px-4 text-center">
-                  <Car className="h-10 w-10 text-[#10243A]" aria-hidden="true" />
-                  <span className="text-sm font-semibold text-[#10243A]">{vehicle.name}</span>
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--surface-band)] px-4 text-center text-[var(--text-muted)]">
+                  <Car className="h-12 w-12 text-[var(--color-secondary)]" aria-hidden="true" />
+                  <span className="font-semibold text-[var(--color-secondary)]">{vehicle.name}</span>
                 </div>
               )}
             </div>
 
-            <div className="flex flex-1 flex-col p-5">
-              <HeadingTag className="text-lg font-semibold text-[#10243A]">{vehicle.name}</HeadingTag>
-              <p className="mt-1.5 text-sm text-[#506072] leading-snug">
+            <div className="flex flex-1 flex-col p-6">
+              <HeadingTag className="font-bold text-[var(--color-secondary)]">
+                {vehicle.name}
+              </HeadingTag>
+              <p className="mt-2 text-[var(--text-muted)]">
                 {vehicle.capacityNote ?? (
                   <span className="tabular-nums">
                     Up to {vehicle.maxPassengers} passengers
@@ -76,18 +78,18 @@ export function FleetGrid({
                   </span>
                 )}
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#202B38]">
+              <p className="mt-4 text-[var(--text-body)]">
                 {compact ? vehicle.idealFor : vehicle.description}
               </p>
               {!compact && (
-                <p className="mt-2 text-xs text-[#506072]">{vehicle.exampleModels}</p>
+                <p className="mt-2 text-[var(--text-muted)]">{vehicle.exampleModels}</p>
               )}
               <div className="mt-auto pt-4">
                 {onSelectVehicle ? (
                   <button
                     type="button"
                     onClick={() => onSelectVehicle(vehicle.id)}
-                    className="inline-flex items-center text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline-offset-4 hover:underline whitespace-nowrap"
+                    className="inline-flex min-h-[48px] items-center font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline-offset-4 hover:text-[var(--color-secondary)] hover:underline cursor-pointer"
                   >
                     Select {vehicle.name} for quote &rarr;
                   </button>
@@ -95,7 +97,7 @@ export function FleetGrid({
                   <button
                     type="button"
                     onClick={() => navigate(quoteHref)}
-                    className="inline-flex items-center text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline-offset-4 hover:underline whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[48px] items-center font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline-offset-4 hover:text-[var(--color-secondary)] hover:underline cursor-pointer"
                   >
                     Request {vehicle.name} quote &rarr;
                   </button>

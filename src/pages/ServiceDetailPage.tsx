@@ -99,7 +99,7 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         jsonLd={jsonLd}
       />
 
-      <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
+      <section className="bg-[var(--color-secondary-04)] border-b border-[var(--color-secondary-16)]">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
@@ -108,14 +108,14 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
               { label: service.title },
             ]}
           />
-          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <h1 className="mt-2 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
             {service.h1}
           </h1>
-          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[var(--color-secondary-75)]">
             {service.intro}
           </p>
 
-          <div className="mt-5">
+          <div className="mt-6">
             <BookingForm
               id={`service-form-${service.slug}`}
               heading={`Request a ${service.title} Quote`}
@@ -126,14 +126,14 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
         {service.processSteps && service.processSteps.length > 0 && (
           <section>
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Step-by-Step {serviceLabel} Booking Process
             </h2>
             <ol
-              className={`mt-5 grid grid-cols-1 gap-4 ${
+              className={`mt-6 grid grid-cols-1 gap-4 ${
                 service.processSteps.length === 4
                   ? 'sm:grid-cols-2 lg:grid-cols-4'
                   : service.processSteps.length === 3
@@ -144,13 +144,13 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
               {service.processSteps.map((item) => (
                 <li
                   key={item.step}
-                  className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-white p-5"
+                  className="flex h-full flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6"
                 >
-                  <p className="text-xs font-semibold text-[#0F7E69] tabular-nums">
+                  <p className="text-xs font-semibold text-[var(--color-secondary)] tabular-nums">
                     Step {item.step}
                   </p>
-                  <h3 className="mt-1.5 text-base font-semibold text-[#10243A]">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#506072]">
+                  <h3 className="mt-2 text-base font-semibold text-[var(--color-secondary)]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                     {item.description}
                   </p>
                 </li>
@@ -159,26 +159,26 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
           </section>
         )}
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+            <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
               Who {serviceLabel} Suit
             </h2>
-            <ul className="mt-3 space-y-2.5 text-[15px] text-[#202B38]">
+            <ul className="mt-4 space-y-2 text-[15px] text-[var(--color-secondary-92)]">
               {service.whoItSuits.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 shrink-0 text-[#0F7E69] mt-1" aria-hidden="true" />
+                <li key={item} className="flex items-start gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-[var(--color-secondary)] mt-1" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+            <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
               What to Expect from {serviceLabel}
             </h2>
-            <ul className="mt-3 space-y-2.5 text-[15px] text-[#506072] list-disc pl-5">
+            <ul className="mt-4 space-y-2 text-[15px] text-[var(--color-secondary-75)] list-disc pl-6">
               {service.includedHighlights.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -186,24 +186,24 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
           </section>
         </div>
 
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
             Vehicle Options for {serviceLabel}
           </h2>
           <ul
-            className={`mt-5 grid grid-cols-1 gap-4 text-sm ${
+            className={`mt-6 grid grid-cols-1 gap-4 text-sm ${
               recommendedFleet.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
             }`}
           >
             {recommendedFleet.map((v) => (
               <li
                 key={v.id}
-                className="flex h-full flex-col rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-5 text-[#506072]"
+                className="flex h-full flex-col rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 text-[var(--color-secondary-75)]"
               >
                 <button
                   type="button"
                   onClick={() => navigate(`/book?vehicle=${v.id}`)}
-                  className="text-left text-base font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] cursor-pointer"
+                  className="text-left text-base font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] cursor-pointer"
                 >
                   {v.name}
                 </button>
@@ -213,11 +213,11 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-[#506072]">
+          <p className="mt-4 text-sm text-[var(--color-secondary-75)]">
             Compare passenger and luggage capacities across all vehicle classes on{' '}
             <Link
               to="/our-fleet"
-              className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+              className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
             >
               our fleet page
             </Link>
@@ -226,19 +226,19 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         </section>
 
         {service.slug === 'city-to-city-transfers' && (
-          <section className="border-t border-[#DCE3EA] pt-10">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+          <section className="border-t border-[var(--color-secondary-16)] pt-12">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               UK Cities Covered
             </h2>
-            <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+            <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
               Explore transfer notes and nearby airports for the major UK cities we connect:
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
               {cityToCityDestinations.map((dest) => (
                 <li key={dest.slug}>
                   <Link
                     to={`/destinations/${dest.slug}`}
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                    className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
                   >
                     {dest.city}
                   </Link>
@@ -249,23 +249,23 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         )}
 
         {service.slug === 'long-distance-transfers' && (
-          <section className="border-t border-[#DCE3EA] pt-10">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+          <section className="border-t border-[var(--color-secondary-16)] pt-12">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               Popular Long-Distance Route Guides
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-x-10 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA] text-sm sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-12 divide-y divide-[var(--color-secondary-16)] border-t border-b border-[var(--color-secondary-16)] text-sm sm:grid-cols-2">
               {ROUTES.map((route) => (
                 <li
                   key={route.slug}
-                  className="flex flex-wrap items-center justify-between gap-2 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 py-4"
                 >
                   <Link
                     to={`/routes/${route.slug}`}
-                    className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                    className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
                   >
                     {route.from} to {route.to}
                   </Link>
-                  <span className="text-xs text-[#506072] tabular-nums">
+                  <span className="text-xs text-[var(--color-secondary-75)] tabular-nums">
                     {route.approximateDistance}
                   </span>
                 </li>
@@ -275,27 +275,27 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         )}
 
         {service.slug === 'private-taxi-transfers' && (
-          <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6">
-            <h2 className="text-lg font-semibold text-[#10243A]">Plan Your Private Taxi Journey</h2>
-            <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[#506072]">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6">
+            <h2 className="text-lg font-semibold text-[var(--color-secondary)]">Plan Your Private Taxi Journey</h2>
+            <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
               Learn more about GO CAB UK and our own fleet on our{' '}
               <Link
                 to="/about-us"
-                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
               >
                 About Us
               </Link>{' '}
               page, browse coverage notes across{' '}
               <Link
                 to="/destinations"
-                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
               >
                 UK destinations
               </Link>
               , or open the{' '}
               <Link
                 to="/book"
-                className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
               >
                 booking enquiry form
               </Link>{' '}
@@ -305,20 +305,20 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
         )}
 
         {service.hubLink && (
-          <section className="flex flex-col gap-4 rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <section className="flex flex-col gap-4 rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
             <div>
-              <h2 className="text-lg font-semibold text-[#10243A]">
+              <h2 className="text-lg font-semibold text-[var(--color-secondary)]">
                 {service.hubLink.heading ?? 'Explore UK Airport Transfers'}
               </h2>
               {service.hubLink.description && (
-                <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-[#506072]">
+                <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[var(--color-secondary-75)]">
                   {service.hubLink.description}
                 </p>
               )}
             </div>
             <Link
               to={service.hubLink.to}
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4 whitespace-nowrap"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4 whitespace-nowrap"
             >
               <span>{service.hubLink.label}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -326,16 +326,16 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
           </section>
         )}
 
-        <section className="border-t border-[#DCE3EA] pt-10">
-          <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+        <section className="border-t border-[var(--color-secondary-16)] pt-12">
+          <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
             Airport Guides for {serviceLabel}
           </h2>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-4 text-sm">
             {featuredAirports.map((a) => (
               <li key={a.slug}>
                 <Link
                   to={a.routePath}
-                  className="font-medium text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                  className="font-medium text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
                 >
                   {a.name} transfers ({a.iata})
                 </Link>
@@ -344,9 +344,9 @@ export default function ServiceDetailPage({ service }: { service: ServicePageDat
           </ul>
         </section>
 
-        <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+        <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
               {serviceLabel} FAQs
             </h2>
           </div>

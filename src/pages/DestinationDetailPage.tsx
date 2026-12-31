@@ -72,7 +72,7 @@ export default function DestinationDetailPage({
         jsonLd={jsonLd}
       />
 
-      <section className="bg-[#F3F6F8] border-b border-[#DCE3EA]">
+      <section className="bg-[var(--color-secondary-04)] border-b border-[var(--color-secondary-16)]">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <Breadcrumbs
             items={[
@@ -81,15 +81,15 @@ export default function DestinationDetailPage({
               { label: destination.city },
             ]}
           />
-          <p className="text-xs sm:text-sm font-semibold text-[#0F7E69]">{destination.region}</p>
-          <h1 className="mt-1.5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+          <p className="text-xs sm:text-sm font-semibold text-[var(--color-secondary)]">{destination.region}</p>
+          <h1 className="mt-2 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
             {destination.h1}
           </h1>
-          <p className="mt-2.5 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#506072]">
+          <p className="mt-2 max-w-[70ch] text-sm sm:text-base leading-relaxed text-[var(--color-secondary-75)]">
             {destination.intro}
           </p>
 
-          <div className="mt-5">
+          <div className="mt-6">
             <BookingForm
               id={`dest-form-${destination.slug}`}
               heading={`Request a Quote in ${destination.city}`}
@@ -101,22 +101,22 @@ export default function DestinationDetailPage({
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12 space-y-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+            <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
               {destination.city} Travel Notes
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#506072]">
+            <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
               {destination.travelContext}
             </p>
           </section>
 
-          <section className="rounded-lg border border-[#DCE3EA] bg-white p-6">
-            <h2 className="text-xl font-semibold text-[#10243A]">
+          <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6">
+            <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
               Common Journeys from {destination.city}
             </h2>
-            <ul className="mt-3 space-y-2 text-[15px] text-[#202B38] list-disc pl-5">
+            <ul className="mt-4 space-y-2 text-[15px] text-[var(--color-secondary-92)] list-disc pl-6">
               {destination.commonJourneyTypes.map((j) => (
                 <li key={j}>{j}</li>
               ))}
@@ -124,21 +124,21 @@ export default function DestinationDetailPage({
           </section>
 
           <section className={relatedRoutes.length === 0 ? 'md:col-span-2' : ''}>
-            <h2 className="text-xl font-semibold text-[#10243A]">
+            <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
               Airports Serving {destination.city}
             </h2>
             <ul
-              className={`mt-3 border-t border-b border-[#DCE3EA] divide-y divide-[#DCE3EA] ${
+              className={`mt-4 border-t border-b border-[var(--color-secondary-16)] divide-y divide-[var(--color-secondary-16)] ${
                 relatedRoutes.length === 0
-                  ? 'grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3'
+                  ? 'grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3'
                   : ''
               }`}
             >
               {nearbyAirports.map((a) => (
-                <li key={a.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
+                <li key={a.slug} className="flex items-center justify-between gap-4 py-4 text-sm">
                   <Link
                     to={a.routePath}
-                    className="font-semibold text-[#10243A] hover:text-[#0F7E69]"
+                    className="font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]"
                   >
                     {a.name} ({a.iata})
                   </Link>
@@ -149,7 +149,7 @@ export default function DestinationDetailPage({
                         `/book?pickup=${encodeURIComponent(destination.city)}&destination=${encodeURIComponent(a.name)}`
                       )
                     }
-                    className="text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Request quote &rarr;
                   </button>
@@ -160,19 +160,19 @@ export default function DestinationDetailPage({
 
           {relatedRoutes.length > 0 && (
             <section>
-              <h2 className="text-xl font-semibold text-[#10243A]">
+              <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
                 {destination.city} Route Guides
               </h2>
-              <ul className="mt-3 divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
+              <ul className="mt-4 divide-y divide-[var(--color-secondary-16)] border-t border-b border-[var(--color-secondary-16)]">
                 {relatedRoutes.map((route) => (
-                  <li key={route.slug} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <li key={route.slug} className="flex items-center justify-between gap-4 py-4 text-sm">
                     <Link
                       to={`/routes/${route.slug}`}
-                      className="font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                      className="font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                     >
                       {route.from} to {route.to}
                     </Link>
-                    <span className="text-xs text-[#506072] shrink-0">
+                    <span className="text-xs text-[var(--color-secondary-75)] shrink-0">
                       {route.approximateDistance}
                     </span>
                   </li>
@@ -183,9 +183,9 @@ export default function DestinationDetailPage({
         </div>
 
         {!hasGuideSections && (
-          <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A]">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)]">
                 {destination.city} FAQs
               </h2>
             </div>
@@ -196,25 +196,25 @@ export default function DestinationDetailPage({
         )}
 
         {hasGuideSections && (
-          <div className="space-y-10 border-t border-[#DCE3EA] pt-10">
+          <div className="space-y-12 border-t border-[var(--color-secondary-16)] pt-12">
             {destination.guideSections!.map((sec, idx) => (
               <section
                 key={sec.heading}
                 className={`grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12 ${
-                  idx > 0 ? 'border-t border-[#DCE3EA] pt-8' : ''
+                  idx > 0 ? 'border-t border-[var(--color-secondary-16)] pt-8' : ''
                 }`}
               >
-                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem] lg:col-span-4">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] lg:col-span-4">
                   {sec.heading}
                 </h2>
-                <div className="space-y-3 lg:col-span-8">
+                <div className="space-y-4 lg:col-span-8">
                   {sec.paragraphs.map((p) => (
-                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[#506072]">
+                    <p key={p.slice(0, 48)} className="text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                       {p}
                     </p>
                   ))}
                   {sec.bullets && sec.bullets.length > 0 && (
-                    <ul className="space-y-2 text-[15px] leading-relaxed text-[#506072] list-disc pl-5">
+                    <ul className="space-y-2 text-[15px] leading-relaxed text-[var(--color-secondary-75)] list-disc pl-6">
                       {sec.bullets.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -224,42 +224,42 @@ export default function DestinationDetailPage({
               </section>
             ))}
 
-            <section className="rounded-lg border border-[#DCE3EA] bg-[#F3F6F8] p-6 sm:p-8">
+            <section className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)] p-6 sm:p-8">
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
-                <div className="space-y-3 lg:col-span-8">
-                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+                <div className="space-y-4 lg:col-span-8">
+                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                     How to Request a {destination.city} Written Quote
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#506072]">
+                  <p className="text-sm leading-relaxed text-[var(--color-secondary-75)]">
                     GO CAB UK operates its own fleet and drivers. Every journey enquiry is reviewed
                     manually by our team—there is no instant automated price or obligation when you
                     submit a request.
                   </p>
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
                     <button
                       type="button"
                       onClick={() =>
                         navigate(`/book?pickup=${encodeURIComponent(destination.city)}`)
                       }
-                      className="inline-flex items-center justify-center rounded-md bg-[#0F7E69] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10243A] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] transition-colors cursor-pointer"
                     >
                       Request a Journey Quote
                     </button>
                     <Link
                       to="/our-fleet"
-                      className="inline-flex items-center justify-center rounded-md border border-[#10243A] bg-white px-4 py-2.5 text-sm font-semibold text-[#10243A] hover:bg-[#10243A] hover:text-white transition-colors"
+                      className="inline-flex items-center justify-center rounded-md border border-[var(--color-secondary)] bg-[var(--color-dominant)] px-4 py-2 text-sm font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] transition-colors"
                     >
                       Choose Your Vehicle
                     </Link>
                     <Link
                       to="/contact-us"
-                      className="inline-flex items-center justify-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] px-2 py-2"
+                      className="inline-flex items-center justify-center text-sm font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] px-2 py-2"
                     >
                       Contact GO CAB UK
                     </Link>
                   </div>
                 </div>
-                <ol className="space-y-2 text-sm text-[#202B38] list-decimal pl-5 lg:col-span-4">
+                <ol className="space-y-2 text-sm text-[var(--color-secondary-92)] list-decimal pl-6 lg:col-span-4">
                   <li>Provide your pickup address, destination, travel date, and time.</li>
                   <li>Select a suitable vehicle category for your passengers and luggage.</li>
                   <li>Request a written quotation directly from GO CAB UK.</li>
@@ -268,15 +268,15 @@ export default function DestinationDetailPage({
               </div>
             </section>
 
-            <section className="space-y-3 border-t border-[#DCE3EA] pt-8">
-              <h2 className="text-xl font-semibold text-[#10243A]">
+            <section className="space-y-4 border-t border-[var(--color-secondary-16)] pt-8">
+              <h2 className="text-xl font-semibold text-[var(--color-secondary)]">
                 Transfer &amp; Service Links for {destination.city}
               </h2>
-              <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {!destination.nearbyAirportSlugs.includes('heathrow-airport') && (
                   <Link
                     to="/heathrow-airport-transfers/"
-                    className="font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                    className="font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
                   >
                     Heathrow Airport (LHR) Transfers
                   </Link>
@@ -285,7 +285,7 @@ export default function DestinationDetailPage({
                   <Link
                     key={a.slug}
                     to={a.routePath}
-                    className="font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A]"
+                    className="font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)]"
                   >
                     {a.name} ({a.iata}) Guide
                   </Link>
@@ -294,7 +294,7 @@ export default function DestinationDetailPage({
                   <Link
                     key={s.slug}
                     to={`/services/${s.slug}`}
-                    className="font-medium text-[#10243A] underline underline-offset-4 hover:text-[#0F7E69]"
+                    className="font-medium text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]"
                   >
                     {s.title}
                   </Link>
@@ -302,23 +302,23 @@ export default function DestinationDetailPage({
                 {destination.includeCorporateLink && (
                   <Link
                     to="/corporate-travel"
-                    className="font-medium text-[#10243A] underline underline-offset-4 hover:text-[#0F7E69]"
+                    className="font-medium text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]"
                   >
                     Corporate Travel &amp; Business Transfers
                   </Link>
                 )}
                 <Link
                   to="/our-fleet"
-                  className="font-medium text-[#10243A] underline underline-offset-4 hover:text-[#0F7E69]"
+                  className="font-medium text-[var(--color-secondary)] underline underline-offset-4 hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]"
                 >
                   Saloon, Executive, Estate &amp; MPV Fleet
                 </Link>
               </div>
             </section>
 
-            <section className="grid grid-cols-1 items-start gap-8 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+            <section className="grid grid-cols-1 items-start gap-8 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
-                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+                <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem]">
                   {destination.city} FAQs
                 </h2>
               </div>
@@ -328,23 +328,23 @@ export default function DestinationDetailPage({
             </section>
 
             {destination.officialReferences && destination.officialReferences.length > 0 && (
-              <section className="border-t border-[#DCE3EA] pt-8">
-                <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A]">
+              <section className="border-t border-[var(--color-secondary-16)] pt-8">
+                <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)]">
                   Official {destination.city} Transport Information
                 </h2>
-                <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 text-sm md:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-sm md:grid-cols-2">
                   {destination.officialReferences.map((ref) => (
                     <li key={ref.url} className="leading-relaxed">
                       <a
                         href={ref.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+                        className="inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
                       >
                         <span>{ref.label}</span>
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </a>
-                      <span className="text-[#506072]"> — {ref.description}</span>
+                      <span className="text-[var(--color-secondary-75)]"> — {ref.description}</span>
                     </li>
                   ))}
                 </ul>

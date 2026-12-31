@@ -3,19 +3,17 @@ import type { FaqItem } from '../types/booking';
 
 export function FaqAccordion({ items, idPrefix = 'faq' }: { items: FaqItem[]; idPrefix?: string }) {
   return (
-    <div className="divide-y divide-[#DCE3EA] border-t border-b border-[#DCE3EA]">
+    <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
       {items.map((item, index) => (
-        <details key={`${idPrefix}-${index}`} className="group py-1">
-          <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] hover:text-[#0F7E69] transition-colors">
+        <details key={`${idPrefix}-${index}`} className="group py-2">
+          <summary className="flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]">
             <span>{item.question}</span>
             <ChevronDown
-              className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+              className="faq-chevron h-6 w-6 shrink-0 text-[var(--text-muted)] transition-transform duration-200"
               aria-hidden="true"
             />
           </summary>
-          <p className="pb-5 pr-8 text-[15px] leading-relaxed text-[#506072] max-w-[70ch]">
-            {item.answer}
-          </p>
+          <p className="max-w-[70ch] pb-6 pr-8 text-[var(--text-muted)]">{item.answer}</p>
         </details>
       ))}
     </div>

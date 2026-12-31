@@ -241,15 +241,15 @@ class RouteErrorBoundary extends Component<{ children: ReactNode; resetKey: stri
   render() {
     if (this.state.hasError) {
       return (
-        <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-bold text-[#10243A]">Unable to load this page</h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#506072]">
+        <div className="mx-auto max-w-2xl px-4 py-12 text-center sm:px-6 lg:px-8">
+          <h1 className="text-2xl font-bold text-[var(--color-secondary)]">Unable to load this page</h1>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--color-secondary-75)]">
             Please refresh the page to try again.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A]"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)]"
           >
             Reload page
           </button>
@@ -269,13 +269,13 @@ function PageFallback() {
       aria-live="polite"
     >
       <span className="sr-only">Loading page…</span>
-      <div className="h-4 w-40 animate-pulse rounded bg-[#DCE3EA]" />
-      <div className="mt-4 h-10 w-3/4 max-w-xl animate-pulse rounded bg-[#DCE3EA]" />
-      <div className="mt-4 h-4 w-full max-w-2xl animate-pulse rounded bg-[#E6ECF1]" />
-      <div className="mt-2 h-4 w-5/6 max-w-xl animate-pulse rounded bg-[#E6ECF1]" />
+      <div className="h-4 w-40 animate-pulse rounded bg-[var(--color-secondary-16)]" />
+      <div className="mt-4 h-10 w-3/4 max-w-xl animate-pulse rounded bg-[var(--color-secondary-16)]" />
+      <div className="mt-4 h-4 w-full max-w-2xl animate-pulse rounded bg-[var(--color-secondary-10)]" />
+      <div className="mt-2 h-4 w-5/6 max-w-xl animate-pulse rounded bg-[var(--color-secondary-10)]" />
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="h-56 animate-pulse rounded-lg bg-[#E6ECF1] lg:col-span-5" />
-        <div className="h-72 animate-pulse rounded-lg bg-[#E6ECF1] lg:col-span-7" />
+        <div className="h-56 animate-pulse rounded-lg bg-[var(--color-secondary-10)] lg:col-span-5" />
+        <div className="h-72 animate-pulse rounded-lg bg-[var(--color-secondary-10)] lg:col-span-7" />
       </div>
     </div>
   );

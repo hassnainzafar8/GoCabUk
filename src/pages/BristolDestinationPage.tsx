@@ -15,8 +15,8 @@ const HERO_IMAGE_URL = `${SITE_CONFIG.domain}${HERO_IMAGE_PATH}`;
 const HERO_IMAGE_ALT = SITE_CONFIG.heroImageAlt;
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
-const LINK_CLASS = `font-semibold text-[#0F7E69] underline underline-offset-4 transition-colors hover:text-[#10243A] motion-reduce:transition-none ${FOCUS_RING}`;
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+const LINK_CLASS = `font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 transition-colors hover:text-[var(--color-secondary)] motion-reduce:transition-none ${FOCUS_RING}`;
 
 const ON_PAGE_LINKS = [
   { label: 'Heathrow', href: '#heathrow' },
@@ -88,8 +88,8 @@ export default function BristolDestinationPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
@@ -98,12 +98,12 @@ export default function BristolDestinationPage() {
             ]}
           />
 
-          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-              <h1 className="text-balance text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
+          <div className="mt-2 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-span-12">
+              <h1 className="text-balance text-3xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
                 Bristol Private Hire Transfers and Airport Travel
               </h1>
-              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#202B38] sm:text-[1.0625rem]">
+              <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-92)] sm:text-[1.0625rem]">
                 GO CAB UK arranges Bristol private hire transfers from homes, hotels, offices and
                 stations to Heathrow, Gatwick, Bristol Airport and towns across the region. We use
                 our own vehicles and drivers. Tell us about your journey and we will reply with a
@@ -113,7 +113,7 @@ export default function BristolDestinationPage() {
               <div className="mt-6">
                 <a
                   href="#quote"
-                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[var(--color-accent)] px-6 py-2 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] motion-reduce:transition-none sm:w-auto ${FOCUS_RING}`}
                 >
                   Request a Bristol quote
                 </a>
@@ -122,13 +122,13 @@ export default function BristolDestinationPage() {
 
             <div
               id="quote"
-              className="scroll-mt-20 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-20 lg:col-span-12"
             >
               <div className="mb-4 max-w-[70ch]">
-                <h2 className="text-xl font-bold tracking-tight text-[#10243A] sm:text-2xl">
+                <h2 className="text-xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-2xl">
                   Request a quote for Bristol private hire transfers
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
                   Enter the pick-up and destination, date, time, passengers and bags, plus your
                   flight number if you have one. A person reviews every request. Your journey is
                   confirmed once you accept the written quote.
@@ -142,8 +142,8 @@ export default function BristolDestinationPage() {
               />
             </div>
 
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
-              <div className="overflow-hidden rounded-lg border border-[#DCE3EA] bg-white shadow-[0_1px_3px_rgba(16,36,58,0.06)]">
+            <div className="lg:col-span-12">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(11,31,58,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -174,9 +174,9 @@ export default function BristolDestinationPage() {
       </section>
 
       {/* On this page */}
-      <nav aria-label="On this page" className="border-b border-[#DCE3EA] bg-white">
+      <nav aria-label="On this page" className="border-b border-[var(--color-secondary-16)] bg-[var(--color-dominant)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
-          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[#506072]">
+          <span className="shrink-0 pr-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-secondary-75)]">
             On this page:
           </span>
           <div className="flex items-center whitespace-nowrap">
@@ -184,7 +184,7 @@ export default function BristolDestinationPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-[#202B38] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] shrink-0 items-center border-b-2 border-transparent px-4 text-sm font-medium text-[var(--color-secondary-92)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
               >
                 {item.label}
               </a>
@@ -194,14 +194,14 @@ export default function BristolDestinationPage() {
       </nav>
 
       {/* Band 1: Heathrow & Other Airports */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="bg-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="heathrow" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Bristol to Heathrow Airport and back
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Heathrow is our main airport focus, and from Bristol the road journey usually
                   follows the M4. There is no direct train from Temple Meads to Heathrow, although
@@ -224,12 +224,12 @@ export default function BristolDestinationPage() {
 
             <section
               id="airports"
-              className="scroll-mt-20 border-t border-[#E6ECF1] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-10)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Bristol Airport, Gatwick and Birmingham
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Bristol Airport (BRS) is south-west of the city on the A38. Pick-up arrangements,
                   parking areas and terminal advice are covered in our{' '}
@@ -262,14 +262,14 @@ export default function BristolDestinationPage() {
       </div>
 
       {/* Band 2: Bristol Areas, Bath & Clean Air Zone */}
-      <div className="border-y border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="border-y border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-0">
             <section id="areas" className="scroll-mt-20 lg:col-span-6 lg:pr-12">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Areas we quote from across Bristol
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   In the centre and Harbourside, give us the building name or hotel entrance,
                   because a postcode can cover several doors. At Temple Meads, say which entrance
@@ -289,12 +289,12 @@ export default function BristolDestinationPage() {
 
             <section
               id="bath"
-              className="scroll-mt-20 border-t border-[#DCE3EA] pt-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
+              className="scroll-mt-20 border-t border-[var(--color-secondary-16)] pt-12 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"
             >
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Bath, North Somerset and further afield
               </h2>
-              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#506072]">
+              <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--color-secondary-75)]">
                 <p>
                   Bath is a common onward destination for visitors arriving by air, while Keynsham
                   sits between the two cities. To the west and south-west, we can quote for
@@ -321,13 +321,13 @@ export default function BristolDestinationPage() {
             </section>
           </div>
 
-          <section className="mt-12 grid grid-cols-1 items-start gap-6 border-t border-[#DCE3EA] pt-10 lg:grid-cols-12 lg:gap-12">
+          <section className="mt-12 grid grid-cols-1 items-start gap-6 border-t border-[var(--color-secondary-16)] pt-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Bristol&apos;s Clean Air Zone and your pick-up
               </h2>
             </div>
-            <div className="max-w-[70ch] text-base leading-relaxed text-[#506072] lg:col-span-8">
+            <div className="max-w-[70ch] text-base leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
               <p>
                 Bristol operates a Clean Air Zone in the central part of the city. If your journey
                 starts or ends nearby, give us the full address so that we can check the approach
@@ -345,15 +345,15 @@ export default function BristolDestinationPage() {
       </div>
 
       {/* Band 3: Vehicles (no table, exact live vehicle copy preserved verbatim) */}
-      <div className="bg-white">
+      <div className="bg-[var(--color-dominant)]">
         <section
           id="vehicles"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
-          <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
             Vehicles for Bristol private hire transfers
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-5 text-base leading-relaxed text-[#506072] md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-6 text-base leading-relaxed text-[var(--color-secondary-75)] md:grid-cols-2">
             <div className="max-w-[70ch] space-y-4">
               <p>
                 Holidaymakers, university students, and business teams often underestimate suitcase
@@ -404,79 +404,79 @@ export default function BristolDestinationPage() {
       </div>
 
       {/* Band 4: FAQs */}
-      <div className="border-t border-[#DCE3EA] bg-[#F3F6F8]">
+      <div className="border-t border-[var(--color-secondary-16)] bg-[var(--color-secondary-04)]">
         <section
           id="faqs"
-          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+          className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
         >
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-bold tracking-tight text-[#10243A] sm:text-[1.75rem] sm:leading-tight">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--color-secondary)] sm:text-[1.75rem] sm:leading-tight">
                 Bristol private hire transfers: common questions
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E6ECF1] rounded-lg border border-[#DCE3EA] bg-white px-5 sm:px-7">
-                <details className="group py-1">
+              <div className="divide-y divide-[var(--color-secondary-10)] rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] px-6 sm:px-8">
+                <details className="group py-2">
                   <summary
-                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                   >
                     <span>Can you take us from Bath to Heathrow?</span>
                     <ChevronDown
-                      className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                      className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                  <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                     Yes, you can request this journey. Send the full Bath address, your flight
                     details and the number of bags.
                   </p>
                 </details>
 
-                <details className="group py-1">
+                <details className="group py-2">
                   <summary
-                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                   >
                     <span>Do you collect from Weston-super-Mare or Portishead?</span>
                     <ChevronDown
-                      className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                      className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                  <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                     Send the exact postcode and travel date, and we will confirm whether we can
                     cover it.
                   </p>
                 </details>
 
-                <details className="group py-1">
+                <details className="group py-2">
                   <summary
-                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                   >
                     <span>Can a family of six travel in one vehicle?</span>
                     <ChevronDown
-                      className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                      className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                  <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                     It may be possible, but luggage and child seats decide which vehicle fits. List
                     every item and we will advise in your quote.
                   </p>
                 </details>
 
-                <details className="group py-1">
+                <details className="group py-2">
                   <summary
-                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[#10243A] transition-colors hover:text-[#0F7E69] motion-reduce:transition-none ${FOCUS_RING}`}
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] motion-reduce:transition-none ${FOCUS_RING}`}
                   >
                     <span>Should I book a transfer from Bristol Airport on this page?</span>
                     <ChevronDown
-                      className="faq-chevron h-5 w-5 shrink-0 text-[#506072] transition-transform duration-150"
+                      className="faq-chevron h-5 w-5 shrink-0 text-[var(--color-secondary-75)] transition-transform duration-150"
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="max-w-[68ch] pb-5 pr-8 text-[15px] leading-relaxed text-[#506072]">
+                  <p className="max-w-[68ch] pb-6 pr-8 text-[15px] leading-relaxed text-[var(--color-secondary-75)]">
                     You can use the form here. Check our{' '}
                     <Link to="/bristol-airport-transfers/" className={LINK_CLASS}>
                       Bristol Airport guide

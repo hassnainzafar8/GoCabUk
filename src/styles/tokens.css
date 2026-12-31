@@ -1,0 +1,132 @@
+/**
+ * GO CAB UK — Central Design Token System
+ * ---------------------------------------
+ * Strictly 3 brand colours (with opacity variations only, zero new hues):
+ *   - Dominant  (60%): #F8F7F3  (warm ivory canvas backgrounds)
+ *   - Secondary (30%): #0B1F3A  (deep navy — cards, sections, typography, footer, text on accent)
+ *   - Accent    (10%): #FFB81C  (brand amber — primary CTAs, active indicators, focus; never used as text on light backgrounds)
+ *
+ * Strictly 2 font tokens (reusing existing system stack):
+ *   - --font-heading
+ *   - --font-body
+ *
+ * Strictly 1 spacing scale (8px grid):
+ *   - 8px, 16px, 24px, 32px, 48px
+ *
+ * Strictly 3 responsive type sizes:
+ *   - Desktop (1280px+):  headline 124px | body 30px | label 26px
+ *   - Tablet (768–1279px): headline 72px | body 22px | label 18px
+ *   - Mobile (< 768px):    headline 48px | body 18px | label 16px
+ */
+
+:root {
+  /* ── 1. Three Core Brand Colours (60-30-10) ───────────────────────── */
+  --color-dominant: #f8f7f3;
+  --color-secondary: #0b1f3a;
+  --color-accent: #ffb81c;
+
+  /* Opacity variations of Dominant (#F8F7F3) */
+  --color-dominant-95: rgba(248, 247, 243, 0.95);
+  --color-dominant-88: rgba(248, 247, 243, 0.88);
+  --color-dominant-75: rgba(248, 247, 243, 0.75); /* WCAG AAA muted text on #0B1F3A: 9.12:1 */
+  --color-dominant-25: rgba(248, 247, 243, 0.25);
+  --color-dominant-16: rgba(248, 247, 243, 0.16);
+  --color-dominant-08: rgba(248, 247, 243, 0.08);
+
+  /* Opacity variations of Secondary (#0B1F3A) */
+  --color-secondary-92: rgba(11, 31, 58, 0.92); /* WCAG AAA body text on #F8F7F3: 12.44:1 */
+  --color-secondary-75: rgba(11, 31, 58, 0.75); /* WCAG AAA muted text on #F8F7F3: 7.10:1 */
+  --color-secondary-65: rgba(11, 31, 58, 0.65); /* WCAG AA secondary text on #F8F7F3: 5.07:1 */
+  --color-secondary-24: rgba(11, 31, 58, 0.24);
+  --color-secondary-16: rgba(11, 31, 58, 0.16); /* Hairline border */
+  --color-secondary-10: rgba(11, 31, 58, 0.1);
+  --color-secondary-06: rgba(11, 31, 58, 0.06); /* Subtle tinted surface */
+  --color-secondary-04: rgba(11, 31, 58, 0.04); /* Soft section canvas */
+
+  /* Opacity variations of Accent (#FFB81C) */
+  --color-accent-88: rgba(255, 184, 28, 0.88);
+  --color-accent-24: rgba(255, 184, 28, 0.24);
+  --color-accent-16: rgba(255, 184, 28, 0.16);
+  --color-accent-10: rgba(255, 184, 28, 0.1);
+
+  /* Semantic Aliases */
+  --surface-canvas: var(--color-dominant);
+  --surface-band: var(--color-secondary-04);
+  --surface-card: var(--color-dominant);
+  --surface-card-muted: var(--color-secondary-06);
+  --surface-dark: var(--color-secondary);
+  --surface-glass: var(--color-dominant-88);
+  --text-strong: var(--color-secondary);
+  --text-body: var(--color-secondary-92);
+  --text-muted: var(--color-secondary-75);
+  --text-on-dark: var(--color-dominant);
+  --text-on-dark-muted: var(--color-dominant-75);
+  --text-on-accent: var(--color-secondary); /* WCAG AAA on #FFB81C: 9.54:1 */
+  --border-hairline: var(--color-secondary-16);
+  --border-strong: var(--color-secondary-24);
+  --border-on-dark: var(--color-dominant-25);
+  --cta-primary-bg: var(--color-accent);
+  --cta-primary-hover: var(--color-secondary);
+  --cta-focus-ring: var(--color-accent);
+
+  /* High-contrast state aliases (strictly 3 brand hues + icons/text labels) */
+  --state-error-border: var(--color-secondary);
+  --state-error-bg: var(--color-secondary-06);
+  --state-error-text: var(--color-secondary);
+  --state-success-border: var(--color-accent);
+  --state-success-bg: var(--color-accent-16);
+  --state-success-text: var(--color-secondary);
+
+  /* ── 2. Two Fonts (reusing existing brand font stack) ─────────────── */
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ── 3. Spacing Scale (Strict 8px Grid) ───────────────────────────── */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+
+  /* ── 4. Three-Size Responsive Type Scale (Mobile-First < 768px) ───── */
+  --text-headline: 48px;
+  --text-body: 18px;
+  --text-label: 16px;
+  --leading-headline: 1.04;
+  --leading-body: 1.5;
+  --leading-label: 1.35;
+  --tracking-headline: -0.03em;
+
+  /* ── 5. Shape & Micro-Interaction Motion Tokens (150–300ms) ───────── */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 8px 24px rgba(11, 31, 58, 0.08);
+  --shadow-card-hover: 0 16px 32px rgba(11, 31, 58, 0.14);
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+}
+
+/* Tablet (768px–1279px) */
+@media (min-width: 768px) {
+  :root {
+    --text-headline: 72px;
+    --text-body: 22px;
+    --text-label: 18px;
+    --leading-headline: 1.02;
+    --tracking-headline: -0.035em;
+  }
+}
+
+/* Desktop (1280px+) */
+@media (min-width: 1280px) {
+  :root {
+    --text-headline: 124px;
+    --text-body: 30px;
+    --text-label: 26px;
+    --leading-headline: 0.96;
+    --tracking-headline: -0.04em;
+  }
+}

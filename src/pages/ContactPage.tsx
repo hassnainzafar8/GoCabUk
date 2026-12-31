@@ -137,10 +137,10 @@ export default function ContactPage() {
   };
 
   const getInputClass = (hasError: boolean) =>
-    `mt-1.5 block w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-[#202B38] focus:outline-none focus:ring-2 ${
+    `mt-2 block w-full rounded-md border bg-[var(--color-dominant)] px-4 py-2 text-sm text-[var(--color-secondary-92)] focus:outline-none focus:ring-2 ${
       hasError
-        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
-        : 'border-[#DCE3EA] focus:border-[#0F7E69] focus:ring-[#16A58A]/25'
+        ? 'border-[var(--state-error-text)] focus:border-[var(--state-error-text)] focus:ring-[var(--state-error-text)]/20'
+        : 'border-[var(--color-secondary-16)] focus:border-[var(--color-accent)] focus:ring-[var(--color-accent)]/25'
     }`;
 
   return (
@@ -160,68 +160,68 @@ export default function ContactPage() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
-        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
           Contact GO CAB UK
         </h1>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#506072]">
+        <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[var(--color-secondary-75)]">
           Send a general message, airport transfer question, corporate travel enquiry, or genuine
           customer feedback directly to our team.
         </p>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-lg bg-[#F3F6F8] p-6 space-y-4 text-sm">
-              <h2 className="text-lg font-semibold text-[#10243A]">
+            <div className="rounded-lg bg-[var(--color-secondary-04)] p-6 space-y-4 text-sm">
+              <h2 className="text-lg font-semibold text-[var(--color-secondary)]">
                 Contact Details (Pre-Launch Placeholders)
               </h2>
               <div>
-                <p className="font-medium text-[#10243A]">Booking &amp; General Email</p>
+                <p className="font-medium text-[var(--color-secondary)]">Booking &amp; General Email</p>
                 <a
                   href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`}
-                  className="text-[#0F7E69] hover:underline"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:underline"
                 >
                   {SITE_CONFIG.contactPlaceholders.email}
                 </a>
               </div>
               <div>
-                <p className="font-medium text-[#10243A]">Corporate Enquiries</p>
+                <p className="font-medium text-[var(--color-secondary)]">Corporate Enquiries</p>
                 <a
                   href={`mailto:${SITE_CONFIG.contactPlaceholders.corporateEmail}`}
-                  className="text-[#0F7E69] hover:underline"
+                  className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:underline"
                 >
                   {SITE_CONFIG.contactPlaceholders.corporateEmail}
                 </a>
               </div>
-              <div className="border-t border-[#DCE3EA] pt-4 text-xs text-[#506072] space-y-1.5">
+              <div className="border-t border-[var(--color-secondary-16)] pt-4 text-xs text-[var(--color-secondary-75)] space-y-2">
                 <p>{SITE_CONFIG.contactPlaceholders.phoneNotice}</p>
                 <p>{SITE_CONFIG.contactPlaceholders.addressNotice}</p>
                 <p>{SITE_CONFIG.contactPlaceholders.hoursNotice}</p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DCE3EA] bg-white p-6 text-sm text-[#506072] space-y-3">
-              <h2 className="text-base font-semibold text-[#10243A]">
+            <div className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6 text-sm text-[var(--color-secondary-75)] space-y-4">
+              <h2 className="text-base font-semibold text-[var(--color-secondary)]">
                 Helpful Details to Include
               </h2>
               <p className="leading-relaxed">
                 Every enquiry is read directly by the GO CAB UK team rather than passed to a broker
                 network. Including a few details upfront helps us reply more clearly.
               </p>
-              <ul className="list-disc space-y-1.5 pl-4 leading-relaxed">
+              <ul className="list-disc space-y-2 pl-4 leading-relaxed">
                 <li>
-                  <strong className="text-[#10243A]">Airport transfers:</strong> share your travel
+                  <strong className="text-[var(--color-secondary)]">Airport transfers:</strong> share your travel
                   date, terminal or airport name, pickup postcode, passenger count, and luggage
                   total.
                 </li>
                 <li>
-                  <strong className="text-[#10243A]">Corporate travel:</strong> mention your
+                  <strong className="text-[var(--color-secondary)]">Corporate travel:</strong> mention your
                   company name, journey frequency, and any booking reference or receipt needs.
                 </li>
                 <li>
-                  <strong className="text-[#10243A]">Existing enquiries:</strong> quote the
+                  <strong className="text-[var(--color-secondary)]">Existing enquiries:</strong> quote the
                   reference shown after submission so our team can locate your details promptly.
                 </li>
               </ul>
@@ -239,21 +239,21 @@ export default function ContactPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-lg border border-[#DCE3EA] bg-white p-6 sm:p-8"
+                className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6 sm:p-8"
               >
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-6 w-6 text-[#0F7E69] shrink-0" aria-hidden="true" />
+                <div className="flex items-start gap-4">
+                  <CheckCircle2 className="h-6 w-6 text-[var(--color-secondary)] shrink-0" aria-hidden="true" />
                   <div>
-                    <h2 className="text-xl font-semibold text-[#10243A]">Message Received</h2>
-                    <p className="mt-2 text-sm text-[#506072]">
+                    <h2 className="text-xl font-semibold text-[var(--color-secondary)]">Message Received</h2>
+                    <p className="mt-2 text-sm text-[var(--color-secondary-75)]">
                       Your enquiry has been saved with reference{' '}
-                      <strong className="text-[#10243A] tabular-nums">{submittedRef}</strong>. Our
+                      <strong className="text-[var(--color-secondary)] tabular-nums">{submittedRef}</strong>. Our
                       team will review your message and respond directly.
                     </p>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="mt-5 rounded-md bg-[#10243A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A3654]"
+                      className="mt-6 rounded-md bg-[var(--color-secondary)] px-6 py-2 text-sm font-semibold text-[var(--color-dominant)] hover:bg-[var(--color-secondary-92)]"
                     >
                       Send another message
                     </button>
@@ -264,7 +264,7 @@ export default function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-lg border border-[#DCE3EA] bg-white p-6 space-y-4"
+                className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6 space-y-4"
               >
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="contact-website">Leave blank</label>
@@ -279,7 +279,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-type" className="block text-sm font-medium text-[#10243A]">
+                  <label htmlFor="contact-type" className="block text-sm font-medium text-[var(--color-secondary)]">
                     Enquiry type
                   </label>
                   <select
@@ -296,7 +296,7 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-[#10243A]">
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--color-secondary)]">
                       Full name *
                     </label>
                     <input
@@ -315,13 +315,13 @@ export default function ContactPage() {
                       className={getInputClass(!!fieldErrors.name)}
                     />
                     {fieldErrors.name && (
-                      <p id="contact-name-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                      <p id="contact-name-err" role="alert" className="mt-2 text-xs font-medium text-[var(--state-error-text)]">
                         {fieldErrors.name}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-medium text-[#10243A]">
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-[var(--color-secondary)]">
                       Email address *
                     </label>
                     <input
@@ -340,7 +340,7 @@ export default function ContactPage() {
                       className={getInputClass(!!fieldErrors.email)}
                     />
                     {fieldErrors.email && (
-                      <p id="contact-email-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                      <p id="contact-email-err" role="alert" className="mt-2 text-xs font-medium text-[var(--state-error-text)]">
                         {fieldErrors.email}
                       </p>
                     )}
@@ -349,7 +349,7 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#10243A]">
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[var(--color-secondary)]">
                       Phone number (optional)
                     </label>
                     <input
@@ -367,13 +367,13 @@ export default function ContactPage() {
                       className={getInputClass(!!fieldErrors.phone)}
                     />
                     {fieldErrors.phone && (
-                      <p id="contact-phone-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                      <p id="contact-phone-err" role="alert" className="mt-2 text-xs font-medium text-[var(--state-error-text)]">
                         {fieldErrors.phone}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="contact-org" className="block text-sm font-medium text-[#10243A]">
+                    <label htmlFor="contact-org" className="block text-sm font-medium text-[var(--color-secondary)]">
                       Company / organisation (optional)
                     </label>
                     <input
@@ -391,7 +391,7 @@ export default function ContactPage() {
                       className={getInputClass(!!fieldErrors.organisation)}
                     />
                     {fieldErrors.organisation && (
-                      <p id="contact-org-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                      <p id="contact-org-err" role="alert" className="mt-2 text-xs font-medium text-[var(--state-error-text)]">
                         {fieldErrors.organisation}
                       </p>
                     )}
@@ -399,7 +399,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-[#10243A]">
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--color-secondary)]">
                     Message *
                   </label>
                   <textarea
@@ -417,7 +417,7 @@ export default function ContactPage() {
                     className={getInputClass(!!fieldErrors.message)}
                   />
                   {fieldErrors.message && (
-                    <p id="contact-message-err" role="alert" className="mt-1 text-xs font-medium text-[#B42318]">
+                    <p id="contact-message-err" role="alert" className="mt-2 text-xs font-medium text-[var(--state-error-text)]">
                       {fieldErrors.message}
                     </p>
                   )}
@@ -426,7 +426,7 @@ export default function ContactPage() {
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
+                    className="flex items-center gap-2 rounded-md border border-[var(--state-error-border)] bg-[var(--state-error-bg)] px-4 py-2 text-sm text-[var(--state-error-text)]"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{error}</span>
@@ -436,7 +436,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-md bg-[#0F7E69] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0C6957] disabled:opacity-60 transition-colors"
+                  className="rounded-md bg-[var(--color-accent)] px-6 py-4 text-sm font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-accent-88)] disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Sending message…' : 'Send Message'}
                 </button>

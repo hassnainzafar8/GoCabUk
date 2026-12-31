@@ -120,26 +120,26 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
         canonicalPath={content.path}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: content.title }]} />
 
-        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
           {content.title}
         </h1>
-        <p className="mt-3 text-sm text-[#506072]">
+        <p className="mt-4 text-sm text-[var(--color-secondary-75)]">
           Draft policy structure ready for final legal review before commercial launch.
         </p>
 
-        <div className="mt-10 divide-y divide-[#DCE3EA] border-t border-[#DCE3EA]">
+        <div className="mt-12 divide-y divide-[var(--color-secondary-16)] border-t border-[var(--color-secondary-16)]">
           {content.sections.map((section) => (
             <section
               key={section.heading}
               className="grid grid-cols-1 items-start gap-4 py-8 lg:grid-cols-12 lg:gap-12"
             >
-              <h2 className="text-xl font-bold leading-snug tracking-tight text-[#10243A] lg:col-span-4">
+              <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-secondary)] lg:col-span-4">
                 {section.heading}
               </h2>
-              <p className="max-w-[70ch] text-[15px] leading-relaxed text-[#506072] lg:col-span-8">
+              <p className="max-w-[70ch] text-[15px] leading-relaxed text-[var(--color-secondary-75)] lg:col-span-8">
                 {section.body}
               </p>
             </section>

@@ -323,38 +323,47 @@ export function BookingForm({
     return (
       <div
         id={id}
-        className="w-full max-w-full overflow-x-clip border border-[#DCE3EA] bg-white rounded-lg p-5 sm:p-8"
+        className="w-full max-w-full overflow-x-clip rounded-lg border-2 border-[var(--state-success-border)] bg-[var(--state-success-bg)] p-6 sm:p-8"
         role="status"
         aria-live="polite"
       >
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 shrink-0 text-[#0F7E69] mt-0.5" aria-hidden="true" />
+        <div className="flex items-start gap-4">
+          <CheckCircle2
+            className="h-8 w-8 shrink-0 text-[var(--state-success-text)]"
+            aria-hidden="true"
+          />
           <div className="min-w-0">
-            <h2 className="text-xl font-semibold text-[#10243A]">
+            <h2 className="font-bold text-[var(--color-secondary)]">
               Enquiry Received for Manual Quotation
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072]">
+            <p className="mt-2 text-[var(--text-muted)]">
               Thank you, {snapshot.customerName}. Your reference is{' '}
-              <strong className="text-[#10243A] tabular-nums">{submitted.reference}</strong>. No
-              payment has been taken, this is not yet a confirmed booking, and no driver has been
-              assigned. Our team will review fleet availability and follow up with a written
+              <strong className="text-[var(--color-secondary)] tabular-nums">
+                {submitted.reference}
+              </strong>
+              . No payment has been taken, this is not yet a confirmed booking, and no driver has
+              been assigned. Our team will review fleet availability and follow up with a written
               fixed-fare quotation.
             </p>
           </div>
         </div>
 
-        <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-b border-[#DCE3EA] py-4 text-sm">
+        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-b border-[var(--border-hairline)] py-4 sm:grid-cols-2">
           <div className="min-w-0">
-            <dt className="text-[#506072]">Pickup</dt>
-            <dd className="font-medium text-[#10243A] break-words">{snapshot.pickupLocation}</dd>
+            <dt className="text-[var(--text-muted)]">Pickup</dt>
+            <dd className="font-semibold text-[var(--color-secondary)] break-words">
+              {snapshot.pickupLocation}
+            </dd>
           </div>
           <div className="min-w-0">
-            <dt className="text-[#506072]">Destination</dt>
-            <dd className="font-medium text-[#10243A] break-words">{snapshot.destination}</dd>
+            <dt className="text-[var(--text-muted)]">Destination</dt>
+            <dd className="font-semibold text-[var(--color-secondary)] break-words">
+              {snapshot.destination}
+            </dd>
           </div>
           <div className="min-w-0">
-            <dt className="text-[#506072]">Journey (UK time)</dt>
-            <dd className="font-medium text-[#10243A]">
+            <dt className="text-[var(--text-muted)]">Journey (UK time)</dt>
+            <dd className="font-semibold text-[var(--color-secondary)]">
               {snapshot.journeyType === 'return' ? 'Return' : 'One-way'} ·{' '}
               <span className="tabular-nums">
                 {snapshot.pickupDate} at {snapshot.pickupTime}
@@ -363,44 +372,46 @@ export function BookingForm({
           </div>
           {snapshot.journeyType === 'return' && snapshot.returnDate && (
             <div className="min-w-0">
-              <dt className="text-[#506072]">Return Pickup (UK time)</dt>
-              <dd className="font-medium text-[#10243A] tabular-nums">
+              <dt className="text-[var(--text-muted)]">Return Pickup (UK time)</dt>
+              <dd className="font-semibold text-[var(--color-secondary)] tabular-nums">
                 {snapshot.returnDate} at {snapshot.returnTime}
               </dd>
             </div>
           )}
           <div className="min-w-0">
-            <dt className="text-[#506072]">Group &amp; Luggage</dt>
-            <dd className="font-medium text-[#10243A] tabular-nums">
+            <dt className="text-[var(--text-muted)]">Group &amp; Luggage</dt>
+            <dd className="font-semibold text-[var(--color-secondary)] tabular-nums">
               {snapshot.passengers} passengers · {snapshot.suitcases} suitcases ·{' '}
               {snapshot.handLuggage} hand bags
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="text-[#506072]">Vehicle Preference</dt>
-            <dd className="font-medium text-[#10243A]">
+            <dt className="text-[var(--text-muted)]">Vehicle Preference</dt>
+            <dd className="font-semibold text-[var(--color-secondary)]">
               {getVehicleLabel(snapshot.vehiclePreference)}
             </dd>
           </div>
         </dl>
 
-        <p className="mt-4 text-xs text-[#506072]">
+        <p className="mt-4 text-[var(--text-muted)]">
           Please keep your reference number{' '}
-          <strong className="text-[#10243A] tabular-nums">{submitted.reference}</strong> handy if
-          you need to follow up about this enquiry.
+          <strong className="text-[var(--color-secondary)] tabular-nums">
+            {submitted.reference}
+          </strong>{' '}
+          handy if you need to follow up about this enquiry.
         </p>
 
-        <div className="mt-5 flex flex-col sm:flex-row gap-3">
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row">
           <button
             type="button"
             onClick={resetForm}
-            className="h-11 rounded-md bg-[#10243A] px-5 text-sm font-semibold text-white hover:bg-[#1A3654] transition-colors whitespace-nowrap"
+            className="ui-btn min-h-[48px] rounded-lg bg-[var(--color-secondary)] px-6 py-2 font-semibold text-[var(--color-dominant)] hover:bg-[var(--color-accent)] hover:text-[var(--color-secondary)] whitespace-nowrap cursor-pointer"
           >
             Submit another enquiry
           </button>
           <Link
             to="/our-fleet"
-            className="inline-flex h-11 items-center justify-center rounded-md border border-[#DCE3EA] bg-white px-5 text-sm font-semibold text-[#10243A] hover:bg-[#F3F6F8] transition-colors whitespace-nowrap"
+            className="ui-btn inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--color-dominant)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--surface-band)] whitespace-nowrap"
           >
             Explore our fleet
           </Link>
@@ -410,27 +421,27 @@ export function BookingForm({
   }
 
   const getFieldClass = (hasError: boolean) =>
-    `box-border mt-1.5 block h-11 w-full max-w-full min-w-0 rounded-md border bg-white px-2.5 sm:px-3 text-base sm:text-sm text-[#202B38] placeholder:text-[#78889A] transition-colors focus:outline-none focus:ring-2 ${
+    `box-border mt-2 block w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-65)] ${
       hasError
-        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
-        : 'border-[#CFD8E3] hover:border-[#B4C1D0] focus:border-[#0F7E69] focus:ring-[#16A58A]/20'
+        ? 'border-2 border-[var(--state-error-border)] bg-[var(--state-error-bg)]'
+        : 'border-[var(--border-strong)] hover:border-[var(--color-accent)]'
     }`;
 
   const getSelectCountClass = (hasError: boolean) =>
-    `${getFieldClass(hasError)} tabular-nums pl-2.5 pr-8 sm:pl-3 sm:pr-9`;
+    `${getFieldClass(hasError)} tabular-nums`;
 
   const textareaClass = (hasError: boolean) =>
-    `box-border mt-1.5 block min-h-[5rem] w-full max-w-full min-w-0 rounded-md border bg-white px-3 py-2.5 text-base sm:text-sm text-[#202B38] placeholder:text-[#78889A] transition-colors focus:outline-none focus:ring-2 ${
+    `box-border mt-2 block min-h-[96px] w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-65)] ${
       hasError
-        ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
-        : 'border-[#CFD8E3] hover:border-[#B4C1D0] focus:border-[#0F7E69] focus:ring-[#16A58A]/20'
+        ? 'border-2 border-[var(--state-error-border)] bg-[var(--state-error-bg)]'
+        : 'border-[var(--border-strong)] hover:border-[var(--color-accent)]'
     }`;
 
-  const labelBase = 'block text-xs font-semibold text-[#10243A] leading-tight';
-  const compactLabelBase =
-    'block text-[11px] sm:text-xs font-semibold text-[#10243A] leading-tight whitespace-nowrap';
-  const legendBase = 'text-xs font-semibold uppercase tracking-wide text-[#0F7E69] mb-2.5';
-  const errorText = 'mt-1 text-xs font-medium text-[#B42318] leading-snug';
+  const labelBase = 'block font-semibold text-[var(--color-secondary)]';
+  const compactLabelBase = 'block font-semibold text-[var(--color-secondary)]';
+  const legendBase = 'font-bold text-[var(--color-secondary)] mb-2';
+  const errorText =
+    'mt-2 flex items-center gap-2 font-semibold text-[var(--state-error-text)]';
   const hasJourneySummary =
     pickupLocation.trim().length > 0 && destination.trim().length > 0;
 
@@ -439,37 +450,35 @@ export function BookingForm({
       id={id}
       onSubmit={handleSubmit}
       noValidate
-      className={`box-border w-full max-w-full overflow-x-clip rounded-lg border border-[#D4DDE6] bg-white shadow-[0_1px_4px_rgba(16,36,58,0.06)] ${
-        heroMode ? 'p-4 sm:p-5' : 'p-4 sm:p-6'
+      className={`box-border w-full max-w-full overflow-x-clip rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] shadow-[var(--shadow-card)] ${
+        heroMode ? 'p-4 sm:p-6' : 'p-6 sm:p-8'
       }`}
     >
       {/* Header + One-Way / Return Segmented Control */}
-      <div className="flex flex-col gap-3 border-b border-[#E4EBF1] pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h2 className="text-base sm:text-lg font-semibold text-[#10243A] leading-snug">
-            {heading}
-          </h2>
+          <h2 className="font-bold text-[var(--color-secondary)]">{heading}</h2>
           {intro ? (
-            <p className="mt-1 text-sm leading-relaxed text-[#506072]">{intro}</p>
+            <p className="mt-2 text-[var(--text-muted)]">{intro}</p>
           ) : (
             !heroMode && (
-              <p className="mt-0.5 text-xs text-[#506072]">No payment taken · Manual quotation</p>
+              <p className="mt-2 text-[var(--text-muted)]">No payment taken · Manual quotation</p>
             )
           )}
         </div>
 
         <div
-          className="grid grid-cols-2 sm:inline-flex items-center gap-1 rounded-md border border-[#DDE4EC] bg-[#EEF2F6] p-1 w-full sm:w-auto shrink-0"
+          className="grid w-full shrink-0 grid-cols-2 items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-band)] p-2 sm:inline-flex sm:w-auto"
           role="group"
           aria-label="Journey type"
         >
           <button
             type="button"
             onClick={() => setJourneyType('one-way')}
-            className={`min-h-[44px] sm:min-h-0 sm:h-9 rounded-[5px] px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[48px] rounded-lg px-4 py-2 font-semibold whitespace-nowrap cursor-pointer ${
               journeyType === 'one-way'
-                ? 'bg-white text-[#10243A] shadow-[0_1px_2px_rgba(16,36,58,0.08)]'
-                : 'text-[#506072] hover:text-[#10243A]'
+                ? 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--color-secondary)]'
             }`}
             aria-pressed={journeyType === 'one-way'}
           >
@@ -478,10 +487,10 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setJourneyType('return')}
-            className={`min-h-[44px] sm:min-h-0 sm:h-9 rounded-[5px] px-4 text-sm font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[48px] rounded-lg px-4 py-2 font-semibold whitespace-nowrap cursor-pointer ${
               journeyType === 'return'
-                ? 'bg-white text-[#10243A] shadow-[0_1px_2px_rgba(16,36,58,0.08)]'
-                : 'text-[#506072] hover:text-[#10243A]'
+                ? 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--color-secondary)]'
             }`}
             aria-pressed={journeyType === 'return'}
           >
@@ -509,7 +518,7 @@ export function BookingForm({
       <div
         className={`${
           groupedLayout ? '' : 'mt-4 '
-        }grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-2.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-start sm:gap-3`}
+        }grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-start sm:gap-4`}
       >
         <div className="col-start-1 row-start-1 min-w-0 sm:col-start-1 sm:row-start-1">
           <label htmlFor={`${id}-pickup`} className={labelBase}>
@@ -537,17 +546,17 @@ export function BookingForm({
           )}
         </div>
 
-        {/* One-hand friendly swap control (tucked beside stacked fields on mobile, centered on desktop) */}
-        <div className="col-start-2 row-start-1 row-span-2 flex items-center justify-center self-center pt-4 shrink-0 sm:col-start-2 sm:row-start-1 sm:row-span-1 sm:self-start sm:pt-[1.25rem]">
+        {/* One-hand friendly swap control */}
+        <div className="col-start-2 row-start-1 row-span-2 flex items-center justify-center self-center pt-6 shrink-0 sm:col-start-2 sm:row-start-1 sm:row-span-1 sm:self-start sm:pt-8">
           <button
             type="button"
             onClick={handleSwapLocations}
             aria-label="Swap pickup and destination locations"
             title="Swap pickup and destination"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#CFD8E3] bg-[#F3F6F8] text-[#10243A] hover:border-[#16A58A] hover:bg-white hover:text-[#0F7E69] transition-colors shrink-0"
+            className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-band)] text-[var(--color-secondary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-dominant)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)]"
           >
-            <ArrowUpDown className="h-4 w-4 sm:hidden" aria-hidden="true" />
-            <ArrowLeftRight className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+            <ArrowUpDown className="h-5 w-5 sm:hidden" aria-hidden="true" />
+            <ArrowLeftRight className="hidden h-5 w-5 sm:block" aria-hidden="true" />
           </button>
         </div>
 
@@ -580,13 +589,13 @@ export function BookingForm({
 
       {/* Pickup Date & Time (+ Return Date & Time when Return selected) */}
       <div
-        className={`mt-3.5 grid grid-cols-2 items-start gap-2.5 sm:gap-3 ${
-          journeyType === 'return' ? 'lg:grid-cols-4' : 'sm:grid-cols-2'
+        className={`mt-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 ${
+          journeyType === 'return' ? 'lg:grid-cols-2' : ''
         }`}
       >
         <div className="min-w-0">
           <label htmlFor={`${id}-date`} className={compactLabelBase}>
-            Pickup date * <span className="font-normal text-[#506072]">(UK time)</span>
+            Pickup date * <span className="font-normal text-[var(--color-secondary-75)]">(UK time)</span>
           </label>
           <input
             id={`${id}-date`}
@@ -613,7 +622,7 @@ export function BookingForm({
 
         <div className="min-w-0">
           <label htmlFor={`${id}-time`} className={compactLabelBase}>
-            Pickup time * <span className="font-normal text-[#506072]">(UK)</span>
+            Pickup time * <span className="font-normal text-[var(--color-secondary-75)]">(UK)</span>
           </label>
           <input
             id={`${id}-time`}
@@ -640,7 +649,7 @@ export function BookingForm({
           <>
             <div className="min-w-0">
               <label htmlFor={`${id}-return-date`} className={compactLabelBase}>
-                Return date * <span className="font-normal text-[#506072]">(UK time)</span>
+                Return date * <span className="font-normal text-[var(--color-secondary-75)]">(UK time)</span>
               </label>
               <input
                 id={`${id}-return-date`}
@@ -666,7 +675,7 @@ export function BookingForm({
 
             <div className="min-w-0">
               <label htmlFor={`${id}-return-time`} className={compactLabelBase}>
-                Return time * <span className="font-normal text-[#506072]">(UK)</span>
+                Return time * <span className="font-normal text-[var(--color-secondary-75)]">(UK)</span>
               </label>
               <input
                 id={`${id}-return-time`}
@@ -693,16 +702,16 @@ export function BookingForm({
 
       {/* Passengers, Luggage & Vehicle Category */}
       {groupedLayout && (
-        <p className={`mt-4 pt-3.5 border-t border-[#E4EBF1] ${legendBase}`}>
+        <p className={`mt-6 border-t border-[var(--border-hairline)] pt-4 ${legendBase}`}>
           Passengers and luggage
         </p>
       )}
       <div
         className={`${
-          groupedLayout ? '' : 'mt-3.5 '
-        }grid grid-cols-3 items-start gap-2 sm:grid-cols-12 sm:gap-3`}
+          groupedLayout ? '' : 'mt-4 '
+        }grid grid-cols-1 items-start gap-4 sm:grid-cols-3`}
       >
-        <div className="min-w-0 sm:col-span-2">
+        <div className="min-w-0">
           <label htmlFor={`${id}-passengers`} className={compactLabelBase}>
             Passengers *
           </label>
@@ -730,7 +739,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div className="min-w-0 sm:col-span-2">
+        <div className="min-w-0">
           <label htmlFor={`${id}-suitcases`} className={compactLabelBase}>
             Suitcases
           </label>
@@ -757,7 +766,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div className="min-w-0 sm:col-span-2">
+        <div className="min-w-0">
           <label htmlFor={`${id}-hand`} className={compactLabelBase}>
             Hand bags
           </label>
@@ -784,7 +793,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div className="col-span-3 min-w-0 sm:col-span-6">
+        <div className="min-w-0 sm:col-span-3">
           <label htmlFor={`${id}-vehicle`} className={labelBase}>
             Vehicle category
           </label>
@@ -827,20 +836,22 @@ export function BookingForm({
       {!errors.vehiclePreference && luggageAdvisory && (
         <div
           role="note"
-          className="mt-2.5 flex items-start gap-2 rounded-md border border-[#DCE3EA] bg-[#F3F6F8] px-3 py-2 text-xs text-[#344252]"
+          className="mt-4 flex items-start gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-band)] p-4 text-[var(--color-secondary)]"
         >
-          <Info className="h-3.5 w-3.5 shrink-0 text-[#0F7E69] mt-0.5" aria-hidden="true" />
+          <Info className="h-5 w-5 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
           <span>{luggageAdvisory}</span>
         </div>
       )}
 
       {/* Contact Details */}
       {groupedLayout && (
-        <p className={`mt-4 pt-3.5 border-t border-[#E4EBF1] ${legendBase}`}>Your details</p>
+        <p className={`mt-6 border-t border-[var(--border-hairline)] pt-4 ${legendBase}`}>
+          Your details
+        </p>
       )}
       <div
-        className={`${groupedLayout ? '' : 'mt-4 pt-3.5 border-t border-[#E4EBF1] '}grid grid-cols-1 gap-3 ${
-          compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-3'
+        className={`${groupedLayout ? '' : 'mt-6 border-t border-[var(--border-hairline)] pt-4 '}grid grid-cols-1 gap-4 ${
+          compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
         }`}
       >
         <div className="min-w-0">
@@ -927,12 +938,12 @@ export function BookingForm({
 
       {/* Optional Flight Number & Notes */}
       {heroMode && (
-        <div className="mt-2.5 sm:mt-3">
+        <div className="mt-2 sm:mt-4">
           <button
             type="button"
             onClick={() => setShowExtras((prev) => !prev)}
             aria-expanded={showExtras}
-            className="inline-flex min-h-[40px] sm:min-h-0 items-center text-xs font-semibold text-[#0F7E69] hover:text-[#10243A] underline underline-offset-4"
+            className="inline-flex min-h-[40px] sm:min-h-0 items-center text-xs font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:text-[var(--color-secondary)] underline underline-offset-4"
           >
             {showExtras
               ? 'Hide flight number & notes'
@@ -942,7 +953,7 @@ export function BookingForm({
       )}
 
       {showExtras && (
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12">
           <div className="min-w-0 sm:col-span-4">
             <label htmlFor={`${id}-flight`} className={labelBase}>
               Flight number (optional)
@@ -986,7 +997,7 @@ export function BookingForm({
               className={textareaClass(!!errors.additionalRequirements)}
             />
             {notesHelperText && (
-              <p id={`${id}-notes-help`} className="mt-1 text-xs text-[#506072]">
+              <p id={`${id}-notes-help`} className="mt-2 text-xs text-[var(--color-secondary-75)]">
                 {notesHelperText}
               </p>
             )}
@@ -1001,13 +1012,13 @@ export function BookingForm({
 
       {/* Compact Live Enquiry Summary */}
       {(!heroMode || hasJourneySummary) && (
-        <div className="mt-3.5 rounded-md border border-[#E4EBF1] bg-[#F6F8FA] px-3.5 py-2.5 text-xs sm:text-sm">
-          <p className="text-[#506072] leading-relaxed break-words">
-            <span className="font-semibold text-[#10243A]">
+        <div className="mt-4 rounded-md border border-[var(--color-secondary-10)] bg-[var(--color-secondary-04)] px-4 py-2 text-xs sm:text-sm">
+          <p className="text-[var(--color-secondary-75)] leading-relaxed break-words">
+            <span className="font-semibold text-[var(--color-secondary)]">
               {pickupLocation.trim() || 'Pickup'}
             </span>{' '}
             &rarr;{' '}
-            <span className="font-semibold text-[#10243A]">
+            <span className="font-semibold text-[var(--color-secondary)]">
               {destination.trim() || 'Destination'}
             </span>
             <span aria-hidden="true"> · </span>
@@ -1033,25 +1044,29 @@ export function BookingForm({
       {submitError && (
         <div
           role="alert"
-          className="mt-3 flex items-center gap-2 rounded-md border border-[#F2C6C2] bg-[#FEF3F2] px-3.5 py-2.5 text-sm text-[#B42318]"
+          className="mt-4 flex items-center gap-2 rounded-lg border-2 border-[var(--state-error-border)] bg-[var(--state-error-bg)] p-4 text-[var(--state-error-text)]"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{submitError}</span>
         </div>
       )}
 
       {/* Submit Action */}
-      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={submitting}
-          className="h-12 w-full sm:w-auto rounded-md bg-[#0F7E69] px-7 text-sm font-semibold text-white hover:bg-[#0C6957] disabled:opacity-60 transition-colors whitespace-nowrap"
+          className="ui-btn inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] disabled:cursor-not-allowed disabled:opacity-70 whitespace-nowrap sm:w-auto"
         >
-          {submitting ? 'Submitting enquiry…' : ctaLabel}
+          {submitting && <span className="ui-spinner" aria-hidden="true" />}
+          <span>{submitting ? 'Submitting enquiry…' : ctaLabel}</span>
         </button>
-        <p className="text-center text-xs text-[#506072] sm:text-left">
+        <p className="text-center text-[var(--text-muted)] sm:text-left">
           No payment taken · Written quote to follow ·{' '}
-          <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-[#10243A]">
+          <Link
+            to="/privacy-policy"
+            className="underline underline-offset-4 hover:text-[var(--color-secondary)]"
+          >
             Privacy Policy
           </Link>
         </p>

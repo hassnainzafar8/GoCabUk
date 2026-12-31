@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { AIRPORTS } from '../data/airports';
 import { HOMEPAGE_FAQS } from '../data/faqs';
@@ -7,6 +8,9 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { FleetGrid } from '../components/FleetGrid';
 import { buildOrganizationSchema, SeoHead } from '../components/SeoHead';
 import { Link } from '../router/RouterContext';
+
+// Lazy-load Three.js frosted glass cards strictly on homepage after first paint
+const HeroGlassCanvas = lazy(() => import('../components/HeroGlassCanvas'));
 
 const PAGE_TITLE = 'Affordable Heathrow & UK Airport Transfers | GO CAB UK';
 const PAGE_DESCRIPTION =
@@ -94,9 +98,55 @@ const UK_PRIVATE_HIRE_LINKS = [
 ];
 
 const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7E69] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cta-focus-ring)] focus-visible:ring-offset-2';
+
+function HeroGlassFallback() {
+  return (
+    <div aria-hidden="true" className="hero-glass-fallback">
+      <div className="hero-glass-pane hero-glass-pane--1" />
+      <div className="hero-glass-pane hero-glass-pane--2" />
+      <div className="hero-glass-pane hero-glass-pane--3" />
+    </div>
+  );
+}
 
 export default function HomePage() {
+  const [mountThreeHero, setMountThreeHero] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let cancelled = false;
+    const schedule = () => {
+      if (!cancelled) setMountThreeHero(true);
+    };
+
+    const idleWin =
+      typeof window !== 'undefined'
+        ? (window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+            cancelIdleCallback?: (id: number) => void;
+          })
+        : null;
+
+    if (idleWin?.requestIdleCallback) {
+      const idleId = idleWin.requestIdleCallback(schedule, { timeout: 1200 });
+      return () => {
+        cancelled = true;
+        idleWin.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(schedule, 300);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, []);
+
   const otherAirports = AIRPORTS.filter((a) => a.slug !== 'heathrow-airport');
   const orgSchema = buildOrganizationSchema();
   const baseUrl = `${SITE_CONFIG.domain}/`;
@@ -163,36 +213,43 @@ export default function HomePage() {
         jsonLd={homeSchema}
       />
 
-      {/* A. Hero Section */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <div className="max-w-3xl">
-            <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[#10243A] sm:text-4xl lg:text-[2.5rem]">
+      {/* A. Hero Section with Lazy-Loaded 3D Frosted Glass Cards Behind Headline & Booking Area */}
+      <section className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--surface-band)]">
+        <HeroGlassFallback />
+        {mountThreeHero && (
+          <Suspense fallback={null}>
+            <HeroGlassCanvas />
+          </Suspense>
+        )}
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+          <div className="max-w-full">
+            <h1 className="font-extrabold text-[var(--color-secondary)]">
               Affordable Heathrow and UK Airport Transfers
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <p className="mt-4 max-w-[65ch] text-[var(--text-muted)]">
               GO CAB UK provides affordable Heathrow and UK airport transfers with our own fleet
               and drivers. Tell us your journey and receive a written fixed-fare quote before you
               book.
             </p>
           </div>
 
-          <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#202B38] sm:text-sm">
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 shrink-0 text-[#0F7E69]" aria-hidden="true" />
+          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-secondary)]">
+            <li className="inline-flex items-center gap-2">
+              <Check className="h-5 w-5 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
               <span>Written quote before you confirm</span>
             </li>
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 shrink-0 text-[#0F7E69]" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2">
+              <Check className="h-5 w-5 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
               <span>Our own fleet and drivers</span>
             </li>
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 shrink-0 text-[#0F7E69]" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2">
+              <Check className="h-5 w-5 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
               <span>No payment taken on enquiry</span>
             </li>
           </ul>
 
-          <div className="mt-6 scroll-mt-20 [&_[id=home-booking-form]]:scroll-mt-20">
+          <div className="mt-8 scroll-mt-24">
             <BookingForm
               id="home-booking-form"
               heading="Get Your Fixed-Fare Quote"
@@ -201,7 +258,10 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-lg border border-[#DCE3EA] bg-white">
+          <div
+            data-parallax="hero-media"
+            className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]"
+          >
             <picture>
               <source
                 type="image/avif"
@@ -216,17 +276,17 @@ export default function HomePage() {
               <img
                 src={SITE_CONFIG.heroImage}
                 alt={SITE_CONFIG.heroImageAlt}
-                    title={SITE_CONFIG.heroImageAlt}
+                title={SITE_CONFIG.heroImageAlt}
                 width={1200}
                 height={670}
                 fetchPriority="high"
                 decoding="sync"
                 referrerPolicy="no-referrer"
-                className="h-36 w-full object-cover object-[center_58%] sm:h-48 lg:h-52"
+                className="aspect-[1200/670] max-h-[320px] w-full object-cover object-[center_58%]"
               />
             </picture>
           </div>
-          <p className="mt-2.5 text-xs text-[#506072] sm:text-sm">
+          <p className="mt-4 text-[var(--text-muted)]">
             Heathrow Airport transfers are our main focus, with private hire across England, Wales
             and Scotland.
           </p>
@@ -234,27 +294,25 @@ export default function HomePage() {
       </section>
 
       {/* B. Heathrow Airport Transfers */}
-      <section className="border-b border-[#DCE3EA] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Heathrow Airport Transfers
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <h2 className="text-[var(--color-secondary)]">Heathrow Airport Transfers</h2>
+            <p className="mt-4 text-[var(--text-muted)]">
               Heathrow is the centre of what we do. Book a direct, door-to-door journey to catch
               your flight or to get home after landing, in a vehicle chosen for your passengers and
               luggage.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {HEATHROW_FEATURES.map((item) => (
               <div
                 key={item.title}
-                className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                className="ui-card-tilt rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6"
               >
-                <h3 className="text-base font-semibold text-[#10243A]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">{item.detail}</p>
+                <h3 className="text-[var(--color-secondary)]">{item.title}</h3>
+                <p className="mt-2 text-[var(--text-muted)]">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -262,25 +320,25 @@ export default function HomePage() {
           <div className="mt-6">
             <Link
               to="/heathrow-airport-transfers/"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#0F7E69] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F7E69] transition-colors hover:bg-[#F3F6F8] hover:text-[#10243A] sm:w-auto ${FOCUS_RING}`}
+              className={`ui-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-accent)] bg-[var(--color-dominant)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--surface-band)] hover:text-[var(--color-secondary)] sm:w-auto ${FOCUS_RING}`}
             >
               Read our Heathrow Airport transfers guide
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-8 border-t border-[#DCE3EA] pt-6">
-            <h3 className="text-lg font-semibold text-[#10243A]">Popular Heathrow routes</h3>
-            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
+            <h3 className="text-[var(--color-secondary)]">Popular Heathrow routes</h3>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
               {POPULAR_HEATHROW_ROUTES.map((route) => (
                 <Link
                   key={route.to}
                   to={route.to}
-                  className={`group flex min-h-[44px] items-center justify-between gap-3 rounded-lg border border-[#DCE3EA] bg-white p-4 text-sm font-semibold text-[#10243A] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] ${FOCUS_RING}`}
+                  className={`ui-card-tilt group flex min-h-[48px] items-center justify-between gap-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 font-semibold text-[var(--color-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] ${FOCUS_RING}`}
                 >
                   <span>{route.label}</span>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[#0F7E69]"
+                    className="h-5 w-5 shrink-0 text-[var(--color-secondary)]"
                     aria-hidden="true"
                   />
                 </Link>
@@ -288,10 +346,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-8">
             <a
               href="#home-booking-form"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] sm:w-auto ${FOCUS_RING}`}
+              className={`ui-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[var(--color-accent)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] sm:w-auto ${FOCUS_RING}`}
             >
               Get a Heathrow quote
             </a>
@@ -300,36 +358,34 @@ export default function HomePage() {
       </section>
 
       {/* C. Airport Transfers Across the UK */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-band)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Airport Transfers Across the UK
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <h2 className="text-[var(--color-secondary)]">Airport Transfers Across the UK</h2>
+            <p className="mt-4 text-[var(--text-muted)]">
               We also arrange transfers for these airports. Each guide covers pickup, terminal and
               road-access information.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {otherAirports.map((airport) => (
               <Link
                 key={airport.slug}
                 to={airport.routePath}
-                className={`group flex min-h-[44px] flex-col justify-between rounded-lg border border-[#DCE3EA] bg-white p-4 transition-colors hover:border-[#0F7E69] ${FOCUS_RING}`}
+                className={`ui-card-tilt group flex min-h-[48px] flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 hover:border-[var(--color-accent)] ${FOCUS_RING}`}
               >
                 <div>
-                  <p className="text-xs font-medium text-[#506072] tabular-nums">
+                  <p className="text-[var(--text-muted)] tabular-nums">
                     {airport.iata} · {airport.region}
                   </p>
-                  <h3 className="mt-1 text-base font-semibold text-[#10243A] group-hover:text-[#0F7E69]">
+                  <h3 className="mt-2 text-[var(--color-secondary)] group-hover:underline group-hover:decoration-[var(--color-accent)] group-hover:decoration-2 group-hover:underline-offset-4">
                     {airport.name}
                   </h3>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0F7E69]">
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-[var(--color-secondary)]">
                   {airport.name} transfers{' '}
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -338,48 +394,46 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               to="/airport-transfers"
-              className={`inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0F7E69] underline-offset-4 hover:text-[#10243A] hover:underline ${FOCUS_RING}`}
+              className={`nav-link-animated min-h-[48px] gap-2 font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               View all airport transfers{' '}
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Link>
             <Link
               to="/routes/gatwick-to-brighton"
-              className={`inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0F7E69] underline-offset-4 hover:text-[#10243A] hover:underline ${FOCUS_RING}`}
+              className={`nav-link-animated min-h-[48px] gap-2 font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
             >
               Gatwick Airport to Brighton{' '}
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* D. Why Choose GO CAB UK */}
-      <section className="border-b border-[#DCE3EA] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Why Choose GO CAB UK
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <h2 className="text-[var(--color-secondary)]">Why Choose GO CAB UK</h2>
+            <p className="mt-4 text-[var(--text-muted)]">
               A direct operator, not a broker.{' '}
               <Link
                 to="/about-us"
-                className={`inline-flex min-h-[44px] items-center font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                className={`inline-flex min-h-[48px] items-center font-semibold text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 underline underline-offset-4 hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
               >
                 About GO CAB UK
               </Link>
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
             {WHY_CHOOSE_ITEMS.map((item) => (
               <div
                 key={item.title}
-                className="rounded-lg border border-[#DCE3EA] bg-white p-5"
+                className="ui-card-tilt rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6"
               >
-                <h3 className="text-base font-semibold text-[#10243A]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#506072]">{item.detail}</p>
+                <h3 className="text-[var(--color-secondary)]">{item.title}</h3>
+                <p className="mt-2 text-[var(--text-muted)]">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -387,13 +441,11 @@ export default function HomePage() {
       </section>
 
       {/* E. Vehicles for Your Airport Journey */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-band)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Vehicles for Your Airport Journey
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <h2 className="text-[var(--color-secondary)]">Vehicles for Your Airport Journey</h2>
+            <p className="mt-4 text-[var(--text-muted)]">
               Choose a saloon, executive, estate, MPV 6, MPV 7 or 8 seater minibus. Count every
               suitcase and hand bag, as luggage can matter as much as seats.
             </p>
@@ -406,39 +458,35 @@ export default function HomePage() {
           <div className="mt-6">
             <Link
               to="/our-fleet"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#0F7E69] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F7E69] transition-colors hover:bg-[#F3F6F8] hover:text-[#10243A] sm:w-auto ${FOCUS_RING}`}
+              className={`ui-btn inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-accent)] bg-[var(--color-dominant)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--surface-band)] hover:text-[var(--color-secondary)] sm:w-auto ${FOCUS_RING}`}
             >
-              Compare our fleet <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Compare our fleet <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* F. How to Book Your Transfer */}
-      <section className="bg-[#10243A] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-[1.75rem]">
-            How to Book Your Transfer
-          </h2>
+      <section className="bg-[var(--color-secondary)] text-[var(--color-dominant)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+          <h2 className="text-[var(--color-dominant)]">How to Book Your Transfer</h2>
 
-          <ol className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
             {HOW_IT_WORKS_STEPS.map((item) => (
-              <li key={item.step} className="border-t border-white/25 pt-3.5">
-                <span className="text-sm font-semibold text-[#4FE0C3] tabular-nums">
+              <li key={item.step} className="border-t border-[var(--border-on-dark)] pt-4">
+                <span className="font-bold text-[var(--color-dominant-75)] tabular-nums">
                   {item.step}.
                 </span>
-                <h3 className="mt-1 text-base font-semibold text-white">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#C7D3DF]">
-                  {item.description}
-                </p>
+                <h3 className="mt-2 text-[var(--color-dominant)]">{item.title}</h3>
+                <p className="mt-2 text-[var(--color-dominant-75)]">{item.description}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-7">
+          <div className="mt-8">
             <a
               href="#home-booking-form"
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16A58A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FE0C3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#10243A] sm:w-auto"
+              className="ui-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[var(--color-accent)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-dominant)] hover:text-[var(--color-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-dominant)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-secondary)] sm:w-auto"
             >
               Get My Quote
             </a>
@@ -447,25 +495,25 @@ export default function HomePage() {
       </section>
 
       {/* G. Private Hire Across England, Wales and Scotland */}
-      <section className="border-b border-[#DCE3EA] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
+            <h2 className="text-[var(--color-secondary)]">
               Private Hire Across England, Wales and Scotland
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <p className="mt-4 text-[var(--text-muted)]">
               Beyond the airports, we take enquiries for long-distance, city-to-city, family and
               business journeys. Send us your postcode and date and we will confirm availability
               before quoting.
             </p>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-2.5">
+          <ul className="mt-6 flex flex-wrap gap-4">
             {UK_PRIVATE_HIRE_LINKS.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className={`inline-flex min-h-[44px] items-center rounded-lg border border-[#DCE3EA] bg-white px-4 py-2 text-sm font-medium text-[#10243A] transition-colors hover:border-[#0F7E69] hover:text-[#0F7E69] ${FOCUS_RING}`}
+                  className={`ui-btn inline-flex min-h-[48px] items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-2 font-medium text-[var(--color-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-secondary)] hover:decoration-[var(--color-accent)] ${FOCUS_RING}`}
                 >
                   {link.label}
                 </Link>
@@ -476,26 +524,24 @@ export default function HomePage() {
       </section>
 
       {/* I. Airport Transfer Questions */}
-      <section className="border-b border-[#DCE3EA] bg-[#F3F6F8]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-band)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-                Airport Transfer Questions
-              </h2>
-              <p className="mt-2 text-sm text-[#506072] sm:text-base">
+              <h2 className="text-[var(--color-secondary)]">Airport Transfer Questions</h2>
+              <p className="mt-2 text-[var(--text-muted)]">
                 Booking, airport pickups, luggage and changes.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link
                   to="/cancellation-policy"
-                  className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`nav-link-animated min-h-[48px] font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   Cancellation Policy
                 </Link>
                 <Link
                   to="/contact-us"
-                  className={`inline-flex min-h-[44px] items-center text-sm font-semibold text-[#0F7E69] underline underline-offset-4 hover:text-[#10243A] ${FOCUS_RING}`}
+                  className={`nav-link-animated min-h-[48px] font-semibold text-[var(--color-secondary)] hover:text-[var(--color-secondary)] ${FOCUS_RING}`}
                 >
                   Contact us
                 </Link>
@@ -510,20 +556,18 @@ export default function HomePage() {
       </section>
 
       {/* J. Closing Call to Action */}
-      <section className="bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-14">
+      <section className="bg-[var(--surface-canvas)]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight text-[#10243A] sm:text-[1.75rem]">
-              Plan Your Airport Transfer
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#506072] sm:text-base">
+            <h2 className="text-[var(--color-secondary)]">Plan Your Airport Transfer</h2>
+            <p className="mt-2 text-[var(--text-muted)]">
               Send your journey details and review your written quote before deciding.
             </p>
           </div>
           <div className="shrink-0">
             <a
               href="#home-booking-form"
-              className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F7E69] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#10243A] sm:w-auto ${FOCUS_RING}`}
+              className={`ui-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[var(--color-accent)] px-6 py-2 font-semibold text-[var(--color-secondary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-dominant)] sm:w-auto ${FOCUS_RING}`}
             >
               Get My Quote
             </a>
