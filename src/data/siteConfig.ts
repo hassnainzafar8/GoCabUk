@@ -17,12 +17,12 @@ export const SITE_CONFIG = {
   defaultOgImage: DEFAULT_OG_IMAGE,
   defaultOgImageAlt:
     'Dark blue private hire saloon parked outside a modern UK airport terminal arrivals area',
-  contactPlaceholders: {
+  contact: {
     email: 'booking@gocabuk.co.uk',
     corporateEmail: 'booking@gocabuk.co.uk',
-    phoneNotice: 'UK contact telephone number to be added before launch',
-    addressNotice: 'Registered UK business address to be published prior to launch',
-    hoursNotice: 'Booking enquiries reviewed manually during published launch hours',
+    phone: '' as string,
+    address: '' as string,
+    operatorLicenceNumber: '' as string,
   },
   navLinks: [
     { label: 'Home', path: '/' },

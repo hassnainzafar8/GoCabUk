@@ -4,7 +4,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: 'How do I get a quote for a Heathrow airport transfer?',
     answer:
-      'Enter your journey, passenger and luggage details in the form at the top of this page. Our team checks availability and sends a written fixed-fare quote for you to approve.',
+      'Enter your pickup and destination in the box at the top of this page, click Continue, then add your journey, passenger and luggage details in the form that opens. Our team checks availability and sends a written fixed-fare quote for you to approve.',
   },
   {
     question: 'Will I be charged when I submit the form?',

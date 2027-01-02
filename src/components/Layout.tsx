@@ -42,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`flex min-h-screen flex-col bg-[var(--surface-canvas)] text-[var(--text-body)] ${
+      className={`flex min-h-screen flex-col bg-[var(--surface-canvas)] text-[var(--text-body-color)] ${
         isAdmin ? '' : 'site-shell'
       }`}
     >
@@ -187,23 +187,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li>
                   <span>For Enquiries: </span>
                   <a
-                    href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`}
+                    href={`mailto:${SITE_CONFIG.contact.email}`}
                     className="underline underline-offset-4 hover:text-[var(--color-dominant)] break-words"
                   >
-                    {SITE_CONFIG.contactPlaceholders.email}
+                    {SITE_CONFIG.contact.email}
                   </a>
                 </li>
-                {pathname !== '/heathrow-airport-transfers' &&
-                  pathname !== '/london-city-airport-transfers' && (
-                    <>
-                      <li className="text-[var(--color-dominant-75)]">
-                        {SITE_CONFIG.contactPlaceholders.phoneNotice}
-                      </li>
-                      <li className="text-[var(--color-dominant-75)]">
-                        {SITE_CONFIG.contactPlaceholders.addressNotice}
-                      </li>
-                    </>
-                  )}
+                {SITE_CONFIG.contact.phone.trim() !== '' && (
+                  <li>
+                    <a
+                      href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}
+                      className="underline underline-offset-4 hover:text-[var(--color-dominant)]"
+                    >
+                      {SITE_CONFIG.contact.phone}
+                    </a>
+                  </li>
+                )}
+                {SITE_CONFIG.contact.address.trim() !== '' && (
+                  <li className="text-[var(--color-dominant-75)]">
+                    {SITE_CONFIG.contact.address}
+                  </li>
+                )}
+                {SITE_CONFIG.contact.operatorLicenceNumber.trim() !== '' && (
+                  <li className="text-[var(--color-dominant-75)]">
+                    Operator licence: {SITE_CONFIG.contact.operatorLicenceNumber}
+                  </li>
+                )}
                 <li className="pt-2"><Link to="/about-us" className="nav-link-animated hover:text-[var(--color-dominant)]">About Us</Link></li>
                 <li><Link to="/contact-us" className="nav-link-animated hover:text-[var(--color-dominant)]">Contact Us</Link></li>
                 <li><Link to="/privacy-policy" className="nav-link-animated hover:text-[var(--color-dominant)]">Privacy Policy</Link></li>

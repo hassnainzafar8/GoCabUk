@@ -78,7 +78,7 @@ export function FleetGrid({
                   </span>
                 )}
               </p>
-              <p className="mt-4 text-[var(--text-body)]">
+              <p className="mt-4 text-[var(--text-body-color)]">
                 {compact ? vehicle.idealFor : vehicle.description}
               </p>
               {!compact && (

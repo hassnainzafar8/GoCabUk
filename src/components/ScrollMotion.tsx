@@ -38,61 +38,36 @@ export function ScrollMotion({ pathname }: ScrollMotionProps) {
     try {
       ctx = gsap.context(() => {
         if (isHome) {
-          // 1. Progress line & moving car along the homepage scroll story
+          // 1. Progress line & moving cab locked together along the homepage scroll story
+          const progressTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: mainEl,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.25,
+              invalidateOnRefresh: true,
+            },
+          });
+
           if (progressLineRef.current) {
-            gsap.fromTo(
+            progressTl.fromTo(
               progressLineRef.current,
               { scaleX: 0 },
-              {
-                scaleX: 1,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: mainEl,
-                  start: 'top top',
-                  end: 'bottom bottom',
-                  scrub: 0.25,
-                },
-              }
+              { scaleX: 1, ease: 'none' },
+              0
             );
           }
 
           if (progressCarRef.current) {
-            gsap.fromTo(
+            progressTl.fromTo(
               progressCarRef.current,
-              { x: '0vw' },
-              {
-                x: 'calc(100vw - 48px)',
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: mainEl,
-                  start: 'top top',
-                  end: 'bottom bottom',
-                  scrub: 0.25,
-                },
-              }
+              { x: 0 },
+              { x: () => Math.max(0, window.innerWidth - 32), ease: 'none' },
+              0
             );
           }
 
-          // 2. Light parallax on hero image (transform only)
-          const heroMedia = mainEl.querySelector<HTMLElement>('[data-parallax="hero-media"]');
-          if (heroMedia) {
-            gsap.fromTo(
-              heroMedia,
-              { y: 0 },
-              {
-                y: 24,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: heroMedia,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          // 3. Homepage section reveals (never hides section 0 hero)
+          // 2. Homepage section reveals (never hides or animates section 0 hero)
           const sections = Array.from(mainEl.querySelectorAll<HTMLElement>('section')).slice(1);
           sections.forEach((sec) => {
             gsap.from(sec, {
@@ -155,6 +130,7 @@ export function ScrollMotion({ pathname }: ScrollMotionProps) {
       <div
         ref={progressCarRef}
         className="scroll-story-car"
+        style={{ transform: 'translate3d(0, 0, 0)' }}
       >
         <svg
           width="32"
@@ -166,15 +142,15 @@ export function ScrollMotion({ pathname }: ScrollMotionProps) {
         >
           <path
             d="M3 10.5L5.5 5.2C6.1 3.9 7.4 3 8.9 3H19.4C20.9 3 22.3 3.8 23 5.1L25.2 9H28.5C29.9 9 31 10.1 31 11.5V12H1V11.5C1 10.9 1.4 10.5 2 10.5H3Z"
-            fill="#0B1F3A"
+            fill="#0F3D2E"
           />
           <path
             d="M8.5 5H18.5C19.2 5 19.9 5.4 20.3 6L21.8 8.5H6.8L8.5 5Z"
-            fill="#F8F7F3"
+            fill="#F5FAF7"
             fillOpacity="0.88"
           />
-          <circle cx="8" cy="12.5" r="2.5" fill="#FFB81C" stroke="#0B1F3A" strokeWidth="1" />
-          <circle cx="24" cy="12.5" r="2.5" fill="#FFB81C" stroke="#0B1F3A" strokeWidth="1" />
+          <circle cx="8" cy="12.5" r="2.5" fill="#B5E550" stroke="#0F3D2E" strokeWidth="1" />
+          <circle cx="24" cy="12.5" r="2.5" fill="#B5E550" stroke="#0F3D2E" strokeWidth="1" />
         </svg>
       </div>
     </div>

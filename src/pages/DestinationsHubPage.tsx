@@ -377,7 +377,7 @@ export default function DestinationsHubPage() {
             </div>
 
             <div className="lg:col-span-12">
-              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(11,31,58,0.06)]">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(15,61,46,0.06)]">
                 <picture>
                   <source
                     type="image/avif"
@@ -468,7 +468,7 @@ export default function DestinationsHubPage() {
               </p>
 
               {/* Desktop / Tablet Table */}
-              <div className="mt-6 hidden overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_2px_rgba(11,31,58,0.04)] sm:block">
+              <div className="mt-6 hidden overflow-x-auto rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_2px_rgba(15,61,46,0.04)] sm:block">
                 <table className="w-full border-collapse text-left text-sm">
                   <caption className="sr-only">Airports commonly requested by city</caption>
                   <thead className="bg-[var(--color-secondary-04)] text-[var(--color-secondary)]">

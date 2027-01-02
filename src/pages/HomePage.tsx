@@ -1,16 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { AIRPORTS } from '../data/airports';
 import { HOMEPAGE_FAQS } from '../data/faqs';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { BookingForm } from '../components/BookingForm';
+import { HomeBookingWidget } from '../components/HomeBookingWidget';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { FleetGrid } from '../components/FleetGrid';
 import { buildOrganizationSchema, SeoHead } from '../components/SeoHead';
 import { Link } from '../router/RouterContext';
-
-// Lazy-load Three.js frosted glass cards strictly on homepage after first paint
-const HeroGlassCanvas = lazy(() => import('../components/HeroGlassCanvas'));
 
 const PAGE_TITLE = 'Affordable Heathrow & UK Airport Transfers | GO CAB UK';
 const PAGE_DESCRIPTION =
@@ -100,52 +96,7 @@ const UK_PRIVATE_HIRE_LINKS = [
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cta-focus-ring)] focus-visible:ring-offset-2';
 
-function HeroGlassFallback() {
-  return (
-    <div aria-hidden="true" className="hero-glass-fallback">
-      <div className="hero-glass-pane hero-glass-pane--1" />
-      <div className="hero-glass-pane hero-glass-pane--2" />
-      <div className="hero-glass-pane hero-glass-pane--3" />
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const [mountThreeHero, setMountThreeHero] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let cancelled = false;
-    const schedule = () => {
-      if (!cancelled) setMountThreeHero(true);
-    };
-
-    const idleWin =
-      typeof window !== 'undefined'
-        ? (window as Window & {
-            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-            cancelIdleCallback?: (id: number) => void;
-          })
-        : null;
-
-    if (idleWin?.requestIdleCallback) {
-      const idleId = idleWin.requestIdleCallback(schedule, { timeout: 1200 });
-      return () => {
-        cancelled = true;
-        idleWin.cancelIdleCallback?.(idleId);
-      };
-    }
-
-    const timerId = window.setTimeout(schedule, 300);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timerId);
-    };
-  }, []);
 
   const otherAirports = AIRPORTS.filter((a) => a.slug !== 'heathrow-airport');
   const orgSchema = buildOrganizationSchema();
@@ -213,16 +164,9 @@ export default function HomePage() {
         jsonLd={homeSchema}
       />
 
-      {/* A. Hero Section with Lazy-Loaded 3D Frosted Glass Cards Behind Headline & Booking Area */}
-      <section className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--surface-band)]">
-        <HeroGlassFallback />
-        {mountThreeHero && (
-          <Suspense fallback={null}>
-            <HeroGlassCanvas />
-          </Suspense>
-        )}
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      {/* A. Minimal Hero Section — flat brand background, zero 3D/glass/blur/motion */}
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-12">
           <div className="max-w-full">
             <h1 className="font-extrabold text-[var(--color-secondary)]">
               Affordable Heathrow and UK Airport Transfers
@@ -250,18 +194,10 @@ export default function HomePage() {
           </ul>
 
           <div className="mt-8 scroll-mt-24">
-            <BookingForm
-              id="home-booking-form"
-              heading="Get Your Fixed-Fare Quote"
-              ctaLabel="Get My Quote"
-              heroMode
-            />
+            <HomeBookingWidget />
           </div>
 
-          <div
-            data-parallax="hero-media"
-            className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]"
-          >
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             <picture>
               <source
                 type="image/avif"

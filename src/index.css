@@ -2,11 +2,11 @@
 @import "./styles/tokens.css";
 
 @theme {
-  --color-dominant: #f8f7f3;
-  --color-secondary: #0b1f3a;
-  --color-accent: #ffb81c;
-  --color-brand-navy: #0b1f3a;
-  --color-brand-green: #ffb81c;
+  --color-dominant: #f5faf7;
+  --color-secondary: #0f3d2e;
+  --color-accent: #b5e550;
+  --color-brand-navy: #0f3d2e;
+  --color-brand-green: #b5e550;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -24,7 +24,7 @@
   html,
   body {
     font-family: var(--font-body);
-    color: var(--text-body);
+    color: var(--text-body-color);
     background-color: var(--surface-canvas);
     -webkit-text-size-adjust: 100%;
     max-width: 100%;
@@ -81,7 +81,7 @@
     appearance: none;
     min-height: 48px;
     background-color: var(--color-dominant);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B1F3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F3D2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
     background-size: 16px 16px;
@@ -111,17 +111,17 @@
   }
 }
 
-/* ── Site-wide 3-size Type Scale & Strict 3-Colour Token Enforcement ─────
+/* ── Site-wide Fluid 3-Token Type Scale & Strict 3-Colour Enforcement ────
    Scoped to .site-shell so the CMS admin console remains unaffected.
-   Desktop (1280px+): headline 124px | body 30px | label 26px
-   Tablet (768–1279px): headline 72px | body 22px | label 18px
-   Mobile (< 768px): headline 48px | body 18px | label 16px
+   --text-headline: clamp(2.25rem, min(4.5vw, 8vh), 4rem) | line-height 1.1
+   --text-body:     clamp(1.0625rem, 1rem + 0.25vw, 1.25rem) | line-height 1.6
+   --text-label:    1rem | line-height 1.4
 */
 .site-shell {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  color: var(--text-body);
+  color: var(--text-body-color);
   background-color: var(--surface-canvas);
   overflow-x: clip;
 }
@@ -136,7 +136,7 @@
   overflow-wrap: break-word;
   word-break: normal;
   min-width: 0;
-  max-width: 100%;
+  max-width: 20ch;
 }
 
 @media (max-width: 479px) {
@@ -146,20 +146,13 @@
   }
 }
 
-.site-shell h2 {
-  font-family: var(--font-heading);
-  font-size: var(--text-body);
-  line-height: 1.2;
-  font-weight: 700;
-  overflow-wrap: break-word;
-}
-
+.site-shell h2,
 .site-shell h3,
 .site-shell h4 {
   font-family: var(--font-heading);
   font-size: var(--text-body);
-  line-height: 1.28;
-  font-weight: 600;
+  line-height: var(--leading-body);
+  font-weight: 700;
   overflow-wrap: break-word;
 }
 
@@ -170,6 +163,10 @@
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+}
+
+.site-shell p {
+  max-width: 65ch;
 }
 
 .site-shell button,
@@ -302,9 +299,9 @@
   transform: scaleX(1);
 }
 
-/* Compact sticky header on scroll */
+/* Compact sticky header on scroll (solid opaque background so content never bleeds through) */
 .site-header {
-  background-color: var(--color-dominant-95);
+  background-color: var(--color-dominant);
   border-bottom: 1px solid var(--border-hairline);
   transition:
     transform var(--duration-base) var(--ease-standard),
@@ -336,54 +333,18 @@
   }
 }
 
-/* ── Homepage Static Frosted-Glass Fallback (shown before Three.js or without WebGL) */
-.hero-glass-fallback {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+/* Simple opacity fade for the homepage booking modal (no glass or motion effects) */
+.booking-modal-fade {
+  animation: booking-modal-fade-in 180ms ease-out;
 }
 
-.hero-glass-pane {
-  position: absolute;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: linear-gradient(
-    135deg,
-    var(--color-dominant-88) 0%,
-    var(--color-secondary-06) 100%
-  );
-  box-shadow: var(--shadow-card);
-  opacity: 0.72;
-}
-
-.hero-glass-pane--1 {
-  width: 34%;
-  height: 44%;
-  top: 6%;
-  left: -4%;
-  transform: rotate(-8deg);
-}
-
-.hero-glass-pane--2 {
-  width: 30%;
-  height: 40%;
-  top: 10%;
-  right: -3%;
-  transform: rotate(9deg);
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-10) 0%,
-    var(--color-dominant-75) 100%
-  );
-}
-
-.hero-glass-pane--3 {
-  width: 28%;
-  height: 30%;
-  bottom: 8%;
-  right: 12%;
-  transform: rotate(-4deg);
+@keyframes booking-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ── Homepage GSAP ScrollTrigger Story Track ──────────────────────────── */
@@ -400,9 +361,9 @@
 .scroll-story-car {
   position: absolute;
   top: 2px;
-  left: var(--space-1);
+  left: 0;
   will-change: transform;
-  filter: drop-shadow(0 2px 4px rgba(11, 31, 58, 0.2));
+  filter: drop-shadow(0 2px 4px rgba(15, 61, 46, 0.2));
 }
 
 .tabular-nums {

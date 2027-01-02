@@ -32,12 +32,12 @@ const POLICY_CONTENT: Record<
         body: 'Your journey details are handled directly by the GO CAB UK team to check availability across our own fleet, prepare your written quotation, and manage confirmed bookings. We do not sell customer data to third-party advertisers.',
       },
       {
-        heading: '3. Data Retention & Pre-Launch Notice',
-        body: 'This frontend preview stores submitted enquiries locally in your browser until live backend hosting is connected. Prior to public launch, final UK GDPR controller details, registered address, retention schedules, and contact channels will be published here.',
+        heading: '3. How Enquiries Are Stored',
+        body: 'When you submit a booking quote enquiry, your journey details and contact information are saved in our server-side MySQL database under a booking reference, along with linked customer, journey leg, and status history records. When you submit a message through the contact form, your message and contact details are saved in our server-side MySQL database under a message reference. Both forms apply spam protection and rate limiting, and record a submission audit entry. Your enquiries are not stored locally in your browser.',
       },
       {
         heading: '4. Your Rights',
-        body: 'Under UK GDPR, individuals have the right to request access, correction, or deletion of personal information held about them. Contact details for data protection enquiries will be published prior to commercial launch.',
+        body: `Under UK GDPR, individuals have the right to request access, correction, or deletion of personal information held about them. To make a data request, email ${SITE_CONFIG.contact.email}.`,
       },
       {
         heading: '5. Enquiries & Third Parties',
@@ -69,11 +69,7 @@ const POLICY_CONTENT: Record<
         body: 'Applicable airport drop-off charges, short-stay car park fees, London Congestion Charge, or crossing tolls are specified clearly inside your written quotation before confirmation.',
       },
       {
-        heading: '5. Legal Review Notice',
-        body: 'These terms provide a structured launch draft and must be reviewed and completed with registered UK company details prior to accepting paid customer bookings.',
-      },
-      {
-        heading: '6. Changes to Travel Details',
+        heading: '5. Changes to Travel Details',
         body: 'If your pickup address, flight number, arrival time, passenger count, or luggage total changes after receiving a quote, tell the GO CAB UK team as early as possible so availability and vehicle suitability can be checked again before travel.',
       },
     ],
@@ -126,9 +122,6 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
         <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-secondary)] sm:text-4xl lg:text-[2.5rem]">
           {content.title}
         </h1>
-        <p className="mt-4 text-sm text-[var(--color-secondary-75)]">
-          Draft policy structure ready for final legal review before commercial launch.
-        </p>
 
         <div className="mt-12 divide-y divide-[var(--color-secondary-16)] border-t border-[var(--color-secondary-16)]">
           {content.sections.map((section) => (

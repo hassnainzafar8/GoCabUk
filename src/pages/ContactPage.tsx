@@ -175,31 +175,57 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-lg bg-[var(--color-secondary-04)] p-6 space-y-4 text-sm">
               <h2 className="text-lg font-semibold text-[var(--color-secondary)]">
-                Contact Details (Pre-Launch Placeholders)
+                Contact Details
               </h2>
               <div>
                 <p className="font-medium text-[var(--color-secondary)]">Booking &amp; General Email</p>
                 <a
-                  href={`mailto:${SITE_CONFIG.contactPlaceholders.email}`}
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
                   className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:underline"
                 >
-                  {SITE_CONFIG.contactPlaceholders.email}
+                  {SITE_CONFIG.contact.email}
                 </a>
               </div>
               <div>
                 <p className="font-medium text-[var(--color-secondary)]">Corporate Enquiries</p>
                 <a
-                  href={`mailto:${SITE_CONFIG.contactPlaceholders.corporateEmail}`}
+                  href={`mailto:${SITE_CONFIG.contact.corporateEmail}`}
                   className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:underline"
                 >
-                  {SITE_CONFIG.contactPlaceholders.corporateEmail}
+                  {SITE_CONFIG.contact.corporateEmail}
                 </a>
               </div>
-              <div className="border-t border-[var(--color-secondary-16)] pt-4 text-xs text-[var(--color-secondary-75)] space-y-2">
-                <p>{SITE_CONFIG.contactPlaceholders.phoneNotice}</p>
-                <p>{SITE_CONFIG.contactPlaceholders.addressNotice}</p>
-                <p>{SITE_CONFIG.contactPlaceholders.hoursNotice}</p>
-              </div>
+              {(SITE_CONFIG.contact.phone.trim() !== '' ||
+                SITE_CONFIG.contact.address.trim() !== '' ||
+                SITE_CONFIG.contact.operatorLicenceNumber.trim() !== '') && (
+                <div className="border-t border-[var(--color-secondary-16)] pt-4 text-xs text-[var(--color-secondary-75)] space-y-2">
+                  {SITE_CONFIG.contact.phone.trim() !== '' && (
+                    <p>
+                      <span className="font-medium text-[var(--color-secondary)]">Telephone: </span>
+                      <a
+                        href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, '')}`}
+                        className="text-[var(--color-secondary)] decoration-[var(--color-accent)] decoration-2 hover:underline"
+                      >
+                        {SITE_CONFIG.contact.phone}
+                      </a>
+                    </p>
+                  )}
+                  {SITE_CONFIG.contact.address.trim() !== '' && (
+                    <p>
+                      <span className="font-medium text-[var(--color-secondary)]">Address: </span>
+                      {SITE_CONFIG.contact.address}
+                    </p>
+                  )}
+                  {SITE_CONFIG.contact.operatorLicenceNumber.trim() !== '' && (
+                    <p>
+                      <span className="font-medium text-[var(--color-secondary)]">
+                        Operator licence:{' '}
+                      </span>
+                      {SITE_CONFIG.contact.operatorLicenceNumber}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] p-6 text-sm text-[var(--color-secondary-75)] space-y-4">

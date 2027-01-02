@@ -533,7 +533,7 @@ export const KEYWORD_MAP: KeywordMapEntry[] = [
     secondaryKeywords: ['BHX taxi quotes', 'Birmingham Airport to NEC', 'Nottingham to BHX'],
     semanticTerms: ['BHX', 'M42 Junction 6', 'A45', 'Air-Rail Link'],
     searchIntent: 'transactional',
-    seoTitle: 'Birmingham Airport Transfers (BHX)',
+    seoTitle: 'Birmingham Airport Transfers (BHX) | GO CAB UK',
     metaDescription:
       'Birmingham Airport transfers with our own fleet and drivers. Request a written BHX quote for the city, NEC, Solihull, Coventry and beyond.',
     h1: 'Birmingham Airport Transfers',

@@ -143,7 +143,7 @@ export default function BristolDestinationPage() {
             </div>
 
             <div className="lg:col-span-12">
-              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(11,31,58,0.06)]">
+              <div className="overflow-hidden rounded-lg border border-[var(--color-secondary-16)] bg-[var(--color-dominant)] shadow-[0_1px_3px_rgba(15,61,46,0.06)]">
                 <picture>
                   <source
                     type="image/avif"

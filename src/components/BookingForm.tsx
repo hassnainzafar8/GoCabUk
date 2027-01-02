@@ -23,6 +23,12 @@ export interface BookingFormProps {
   id?: string;
   groupedLayout?: boolean;
   notesHelperText?: string;
+  pickupLocationValue?: string;
+  destinationValue?: string;
+  onPickupLocationChange?: (value: string) => void;
+  onDestinationChange?: (value: string) => void;
+  flat?: boolean;
+  hideHeading?: boolean;
 }
 
 type FormErrors = Partial<Record<string, string>>;
@@ -43,12 +49,33 @@ export function BookingForm({
   id = 'booking-form',
   groupedLayout = false,
   notesHelperText,
+  pickupLocationValue,
+  destinationValue,
+  onPickupLocationChange,
+  onDestinationChange,
+  flat = false,
+  hideHeading = false,
 }: BookingFormProps) {
   const { pathname } = useRouter();
   const submitLockRef = useRef(false);
 
-  const [pickupLocation, setPickupLocation] = useState(initialPickup);
-  const [destination, setDestination] = useState(initialDestination);
+  const [internalPickupLocation, setInternalPickupLocation] = useState(initialPickup);
+  const [internalDestination, setInternalDestination] = useState(initialDestination);
+
+  const isPickupControlled = pickupLocationValue !== undefined;
+  const isDestinationControlled = destinationValue !== undefined;
+  const pickupLocation = isPickupControlled ? pickupLocationValue : internalPickupLocation;
+  const destination = isDestinationControlled ? destinationValue : internalDestination;
+
+  const setPickupLocation = (value: string) => {
+    if (!isPickupControlled) setInternalPickupLocation(value);
+    onPickupLocationChange?.(value);
+  };
+
+  const setDestination = (value: string) => {
+    if (!isDestinationControlled) setInternalDestination(value);
+    onDestinationChange?.(value);
+  };
   const [journeyType, setJourneyType] = useState<JourneyType>('one-way');
   const [pickupDate, setPickupDate] = useState('');
   const [pickupTime, setPickupTime] = useState('09:00');
@@ -77,12 +104,12 @@ export function BookingForm({
   }, []);
 
   useEffect(() => {
-    if (initialPickup) setPickupLocation(initialPickup);
-  }, [initialPickup]);
+    if (!isPickupControlled && initialPickup) setInternalPickupLocation(initialPickup);
+  }, [initialPickup, isPickupControlled]);
 
   useEffect(() => {
-    if (initialDestination) setDestination(initialDestination);
-  }, [initialDestination]);
+    if (!isDestinationControlled && initialDestination) setInternalDestination(initialDestination);
+  }, [initialDestination, isDestinationControlled]);
 
   useEffect(() => {
     if (initialVehicle) setVehiclePreference(initialVehicle);
@@ -421,7 +448,7 @@ export function BookingForm({
   }
 
   const getFieldClass = (hasError: boolean) =>
-    `box-border mt-2 block w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-65)] ${
+    `box-border mt-2 block w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-75)] ${
       hasError
         ? 'border-2 border-[var(--state-error-border)] bg-[var(--state-error-bg)]'
         : 'border-[var(--border-strong)] hover:border-[var(--color-accent)]'
@@ -431,7 +458,7 @@ export function BookingForm({
     `${getFieldClass(hasError)} tabular-nums`;
 
   const textareaClass = (hasError: boolean) =>
-    `box-border mt-2 block min-h-[96px] w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-65)] ${
+    `box-border mt-2 block min-h-[96px] w-full max-w-full min-w-0 rounded-lg border bg-[var(--color-dominant)] px-4 py-2 text-[var(--color-secondary)] placeholder:text-[var(--color-secondary-75)] ${
       hasError
         ? 'border-2 border-[var(--state-error-border)] bg-[var(--state-error-bg)]'
         : 'border-[var(--border-strong)] hover:border-[var(--color-accent)]'
@@ -450,19 +477,27 @@ export function BookingForm({
       id={id}
       onSubmit={handleSubmit}
       noValidate
-      className={`box-border w-full max-w-full overflow-x-clip rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] shadow-[var(--shadow-card)] ${
-        heroMode ? 'p-4 sm:p-6' : 'p-6 sm:p-8'
-      }`}
+      className={
+        flat
+          ? 'box-border w-full max-w-full overflow-x-clip bg-[var(--color-dominant)] p-4 sm:p-6'
+          : `box-border w-full max-w-full overflow-x-clip rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-glass)] shadow-[var(--shadow-card)] ${
+              heroMode ? 'p-4 sm:p-6' : 'p-6 sm:p-8'
+            }`
+      }
     >
       {/* Header + One-Way / Return Segmented Control */}
       <div className="flex flex-col gap-4 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h2 className="font-bold text-[var(--color-secondary)]">{heading}</h2>
+          {!hideHeading && (
+            <h2 className="font-bold text-[var(--color-secondary)]">{heading}</h2>
+          )}
           {intro ? (
-            <p className="mt-2 text-[var(--text-muted)]">{intro}</p>
+            <p className={`${hideHeading ? '' : 'mt-2 '}text-[var(--text-muted)]`}>{intro}</p>
           ) : (
             !heroMode && (
-              <p className="mt-2 text-[var(--text-muted)]">No payment taken · Manual quotation</p>
+              <p className={`${hideHeading ? '' : 'mt-2 '}text-[var(--text-muted)]`}>
+                No payment taken · Manual quotation
+              </p>
             )
           )}
         </div>
@@ -477,7 +512,9 @@ export function BookingForm({
             onClick={() => setJourneyType('one-way')}
             className={`min-h-[48px] rounded-lg px-4 py-2 font-semibold whitespace-nowrap cursor-pointer ${
               journeyType === 'one-way'
-                ? 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
+                ? flat
+                  ? 'border border-[var(--border-hairline)] bg-[var(--color-dominant)] text-[var(--color-secondary)]'
+                  : 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--color-secondary)]'
             }`}
             aria-pressed={journeyType === 'one-way'}
@@ -489,7 +526,9 @@ export function BookingForm({
             onClick={() => setJourneyType('return')}
             className={`min-h-[48px] rounded-lg px-4 py-2 font-semibold whitespace-nowrap cursor-pointer ${
               journeyType === 'return'
-                ? 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
+                ? flat
+                  ? 'border border-[var(--border-hairline)] bg-[var(--color-dominant)] text-[var(--color-secondary)]'
+                  : 'bg-[var(--color-dominant)] text-[var(--color-secondary)] shadow-[var(--shadow-card)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--color-secondary)]'
             }`}
             aria-pressed={journeyType === 'return'}
