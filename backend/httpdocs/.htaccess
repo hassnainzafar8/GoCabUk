@@ -58,7 +58,7 @@ ErrorDocument 404 /404.html
     # 2. Static assets, images, favicons, sitemap, robots, and uploaded media served directly
     #    Narrowed from broad `src/` to `src/assets/` to match Vite's copied image folder only.
     RewriteRule ^(?:assets|images|src/assets|uploads)/(.*)$ - [L]
-    RewriteRule ^(?:favicon\.svg|favicon-32x32\.png|apple-touch-icon\.png|robots\.txt|sitemap\.xml|manifest\.webmanifest|sw\.js)$ - [L]
+    RewriteRule ^(?:favicon\.ico|favicon\.svg|favicon-32x32\.png|apple-touch-icon\.png|robots\.txt|sitemap\.xml|manifest\.webmanifest|sw\.js)$ - [L]
 
     # 3. Companion Admin & PWA SPAs
     #    - Staff Admin (`/admin` and `/admin/`): actively handled by `index.php` (below),
