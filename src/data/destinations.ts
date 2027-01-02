@@ -5,12 +5,12 @@ export const DESTINATIONS: DestinationPageData[] = [
     slug: 'london',
     city: 'London',
     region: 'Greater London',
-    h1: 'Private Hire Taxi Transfers in London',
-    seoTitle: 'London Airport Transfers & Heathrow Taxis | GO CAB UK',
+    h1: 'Pre-Booked Minicab in London',
+    seoTitle: 'Minicab in London | Fixed-Fare Pre-Booking | GO CAB UK',
     metaDescription:
-      'Direct London private hire and Heathrow Airport transfers with the GO CAB UK fleet. Covering Central London, Mayfair & Canary Wharf. Request a quote.',
+      'Book a minicab in London with a written fixed fare before you travel. Airport, station and long-distance journeys in our own fleet. Request a quote.',
     intro:
-      'London connects five major airports with distinct hotel districts, financial hubs, and mainline rail termini. GO CAB UK operates its own fleet and drivers for direct private hire journeys across Greater London, with Heathrow Airport transfers as our primary focus. Pre-booking gives you a confirmed vehicle category, exact postcode pickup details, and a clear written quotation before you travel.',
+      'Need a minicab in London? GO CAB UK arranges pre-booked journeys across the capital using our own fleet and drivers. You send us your pickup, destination and luggage details, and we reply with a written fixed fare. As a result, you know the price before you decide to book.',
     travelContext:
       'Journeys through Central London must allow for Transport for London (TfL) Congestion Charge hours, Ultra Low Emission Zone (ULEZ) compliance, red-route stopping limits, and weekday commuter congestion. Our team factors known zone rules into your manual written quote before you confirm.',
     nearbyAirportSlugs: ['heathrow-airport', 'gatwick-airport', 'luton-airport', 'stansted-airport', 'london-city-airport'],

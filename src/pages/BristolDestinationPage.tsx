@@ -395,7 +395,7 @@ export default function BristolDestinationPage() {
                 .
               </p>
               <p>
-                For airport pick-ups we offer meet and greet, flight tracking and 50 minutes of free
+                For airport pick-ups we offer meet and greet, flight tracking and 60 minutes of free
                 waiting time. Cover is available 24 hours a day, seven days a week.
               </p>
             </div>

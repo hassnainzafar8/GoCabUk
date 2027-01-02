@@ -290,7 +290,7 @@ export default function CorporateTravelPage() {
             <div>
               <h3 className="text-lg font-semibold text-[var(--color-secondary)]">Arrivals</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-secondary-75)]">
-                We offer meet and greet, and we track your flight. Airport pick-ups also include 50
+                We offer meet and greet, and we track your flight. Airport pick-ups also include 60
                 minutes of free waiting time. Tell us if your visitor has not travelled to the UK
                 before, so that we can make the meeting instructions especially clear.
               </p>

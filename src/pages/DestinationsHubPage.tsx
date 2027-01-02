@@ -665,7 +665,7 @@ export default function DestinationsHubPage() {
                   .
                 </p>
                 <p>
-                  Meet and greet, flight tracking and child seats are available, and we include 50
+                  Meet and greet, flight tracking and child seats are available, and we include 60
                   minutes of free waiting time. Cover runs 24 hours a day, seven days a week.
                 </p>
                 <p>

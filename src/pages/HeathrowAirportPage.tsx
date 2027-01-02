@@ -277,7 +277,7 @@ export default function HeathrowAirportPage({ airport }: { airport: AirportPageD
               </p>
               <p>
                 If you would rather be met inside, ask for meet and greet and we will confirm the
-                meeting place in writing. We also track your flight, and airport pick-ups include 50
+                meeting place in writing. We also track your flight, and airport pick-ups include 60
                 minutes of free waiting time. Even so, do contact us if baggage or border queues are
                 holding you up.
               </p>

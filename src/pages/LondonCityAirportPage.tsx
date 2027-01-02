@@ -262,7 +262,7 @@ export default function LondonCityAirportPage({ airport }: { airport: AirportPag
               </p>
               <p>
                 If you would like meet and greet, ask when you enquire and we will confirm where to
-                find your driver. We also track your flight, and airport pick-ups include 50 minutes
+                find your driver. We also track your flight, and airport pick-ups include 60 minutes
                 of free waiting time. Even so, do tell us if something is holding you up.
               </p>
               <p className="text-sm">

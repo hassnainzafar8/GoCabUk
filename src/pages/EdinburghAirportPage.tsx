@@ -266,7 +266,7 @@ export default function EdinburghAirportPage({ airport }: { airport: AirportPage
               <p>
                 So, collect your bags first and check our message before you head outside. If you
                 would like meet and greet, ask when you enquire and we will confirm the arrangement
-                in writing. For airport pick-ups we also offer flight tracking and 50 minutes of
+                in writing. For airport pick-ups we also offer flight tracking and 60 minutes of
                 free waiting time.
               </p>
             </div>

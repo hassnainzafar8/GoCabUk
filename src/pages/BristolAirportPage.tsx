@@ -351,7 +351,7 @@ export default function BristolAirportPage({ airport }: { airport: AirportPageDa
             </p>
             <p>
               We offer meet and greet, and we also track your flight, so please give us the correct
-              flight number. In addition, airport pick-ups include 50 minutes of free waiting time.
+              flight number. In addition, airport pick-ups include 60 minutes of free waiting time.
             </p>
             <p>
               If your flight is delayed or your plans change, let us know as early as you can. We

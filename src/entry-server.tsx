@@ -18,6 +18,7 @@ import CorporateTravelPage from './pages/CorporateTravelPage';
 import BirminghamDestinationPage from './pages/BirminghamDestinationPage';
 import BristolDestinationPage from './pages/BristolDestinationPage';
 import CambridgeDestinationPage from './pages/CambridgeDestinationPage';
+import LondonDestinationPage from './pages/LondonDestinationPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
 import DestinationsHubPage from './pages/DestinationsHubPage';
 import EdinburghAirportPage from './pages/EdinburghAirportPage';
@@ -104,6 +105,10 @@ function resolvePageElement(rawUrl: string) {
 
   if (pathname === '/destinations/cambridge') {
     return <CambridgeDestinationPage />;
+  }
+
+  if (pathname === '/destinations/london') {
+    return <LondonDestinationPage />;
   }
 
   if (pathname.startsWith('/destinations/')) {

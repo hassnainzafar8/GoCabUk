@@ -245,7 +245,7 @@ export default function CambridgeDestinationPage() {
                 <p>
                   A private hire car is often more practical with several large cases, young
                   children, a late departure or a pick-up away from Parkside. For airport pick-ups,
-                  we operate 24/7 with flight tracking, meet and greet, and 50 minutes of free
+                  we operate 24/7 with flight tracking, meet and greet, and 60 minutes of free
                   waiting time — include your terminal and flight number so we can monitor your
                   arrival. Both directions can go in one request. For terminal access and meeting
                   point notes, read our{' '}
@@ -450,7 +450,7 @@ export default function CambridgeDestinationPage() {
                 day, seven days a week.
               </p>
               <p>
-                Your written quote confirms the fixed fare, 50 minutes of free waiting time on
+                Your written quote confirms the fixed fare, 60 minutes of free waiting time on
                 airport pick-ups, and any airport car park or drop-off charges before you decide.
                 Once confirmed, you receive written meeting instructions and pick-up contact
                 details, including meet and greet arrangements for incoming flights.

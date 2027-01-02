@@ -763,7 +763,7 @@ export const AIRPORTS: AirportPageData[] = [
     iata: 'BHX',
     region: 'Midlands & North',
     h1: 'Birmingham Airport Transfers',
-    seoTitle: 'Birmingham Airport Transfers (BHX) – Quotes | GO CAB UK',
+    seoTitle: 'Birmingham Airport Transfers (BHX) | GO CAB UK',
     metaDescription:
       'Request affordable Birmingham Airport (BHX) private hire quotes across the West Midlands, NEC, Coventry, Nottingham, Oxford, and Leicester.',
     cardExcerpt:
